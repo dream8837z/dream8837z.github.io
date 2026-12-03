@@ -63,6 +63,7 @@ def _build_sparkline_svg(values: List[float], color: str = "var(--accent)", heig
 
 
 def _render_portfolio_cards(repos: List[Dict[str, Any]], vembit: Optional[Dict[str, Any]]) -> str:
+    repos = [r for r in repos if not r.get("private")]
     cards: List[str] = []
     for r in repos:
         health = r.get("health") or "HEALTHY"
@@ -139,6 +140,8 @@ def _render_deployment_rows(deployments: List[Dict[str, Any]]) -> str:
 
 
 def _render_workflow_rows(repos: List[Dict[str, Any]]) -> str:
+    # H-06: private repositories are never named on this public page
+    repos = [r for r in repos if not r.get("private")]
     rows: List[str] = []
     for r in repos:
         health = r.get("health") or "HEALTHY"
@@ -174,7 +177,7 @@ def _render_workflow_rows(repos: List[Dict[str, Any]]) -> str:
                 job_pills.append(f'<span class="job-pill {jcls} mono">{_esc(jname)}{dur}</span>')
         jobs_html = "".join(job_pills[:4]) or '<span class="muted-sm">Job 기록 대기</span>'
 
-        vis = "Private" if r.get("private") else "Public"
+        vis = "Public"
         pass_pct = r.get("pass_rate_recent_pct")
         pass_disp = f"{pass_pct:.0f}%" if isinstance(pass_pct, (int, float)) else "—"
 
@@ -371,7 +374,8 @@ def build_dashboard(
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Revenue &amp; MLOps Command Center — 통합 수익화·자동화 관제</title>
+  <meta name="robots" content="noindex,nofollow">
+  <title>운영 현황(내부)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Fira+Sans:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -815,7 +819,7 @@ def build_dashboard(
         <article class="card kpi">
           <div class="kpi-label">클라우드 자동화 통과율</div>
           <div class="kpi-value mono">{pass_rate:.1f}%</div>
-          <div class="kpi-sub mono">플릿 건강도 {health_score:.1f}% · Gen {int(policy.get('generation', 1))}</div>
+          <div class="kpi-sub mono">Gen {int(policy.get('generation', 1))}</div>
         </article>
         <article class="card kpi">
           <div class="kpi-label">유튜브 쇼츠 누적 조회 · 채널</div>

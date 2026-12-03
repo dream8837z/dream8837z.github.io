@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import re
+
 import html
 import json
 from pathlib import Path
@@ -13,6 +15,17 @@ from agency_engine.config import VIDEO_FORENSIC_AUDIT, VIDEO_SOURCE
 def _esc(val: Any) -> str:
     return html.escape(str(val), quote=True)
 
+
+
+_LOCAL_PATH = re.compile(r"(?:/home|/Users)/[^/\s\"'<>\\]+/(?:\.gemini/antigravity/scratch/[^/\s\"'<>\\]+/|[^\s\"'<>\\]*?/(?=output/|data/|assets/))?")
+
+
+def _public_safe(doc: str, title: str) -> str:
+    """H-06: noindex, plain internal title, no absolute local paths in a page that may sit in the public tree."""
+    doc = _LOCAL_PATH.sub("", doc)
+    if 'name="robots"' not in doc:
+        doc = re.sub(r"(<head[^>]*>)", r'\1\n<meta name="robots" content="noindex,nofollow">', doc, count=1, flags=re.I)
+    return re.sub(r"<title>.*?</title>", f"<title>{title}</title>", doc, count=1, flags=re.S | re.I)
 
 class AgencyStudioBuilder:
     """Builds `output/studio/index.html` with XSS-safe DOM rendering, Safe-Zone X-Ray, and 1-Click ZIP Handoff."""
@@ -691,5 +704,6 @@ class AgencyStudioBuilder:
 </body>
 </html>
 """
+        doc = _public_safe(doc, "업무 현황(내부)")
         out_html.write_text(doc, encoding="utf-8")
         return out_html

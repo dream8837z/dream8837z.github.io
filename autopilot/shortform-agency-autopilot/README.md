@@ -25,7 +25,7 @@
 ## 빠른 실행
 
 ```bash
-cd /home/dream8837/.gemini/antigravity/scratch/shortform-agency-autopilot
+cd autopilot/shortform-agency-autopilot
 
 # 1. 전체 B2B 쇼폼 자동화 파이프라인 실행 (140 훅 + 3개 클라이언트 MP4/SRT/CapCut/Premiere + 웹 스튜디오)
 .venv/bin/python -m agency_engine run

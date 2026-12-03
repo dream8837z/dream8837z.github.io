@@ -26,7 +26,7 @@
 ## 빠른 실행
 
 ```bash
-cd /home/dream8837/.gemini/antigravity/scratch/ai-company-autopilot
+cd autopilot/ai-company-autopilot
 
 # 1. AI 직원 5명 + 총괄 마스터 전체 일일 무인 파이프라인 실행
 .venv/bin/python -m company_engine run
