@@ -1,0 +1,24 @@
+# H-20: paths copied into _site/ by scripts/build_site.sh (everything else stays out of the Pages artifact).
+# One path per line, relative to the repo root; a trailing / means the whole folder. "!path" excludes inside a folder.
+# Internal dashboards (H-06) are left out so the artifact deploy makes them private (switch is U-12).
+# mlops-hq/index.html is owner-frozen (plan 0, 3a): published unchanged, exactly as today.
+index.html
+404.html
+about.html
+contact.html
+privacy.html
+favicon.svg
+robots.txt
+ads.txt
+sitemap.xml
+llms.txt
+llms-full.txt
+.nojekyll
+shortformstudiopro2026indexnowkey.txt
+assets/css/
+assets/ds/
+shortform-agency/
+!shortform-agency/studio/
+kaira-admath-autopilot/
+boring-marketing-studio/videos/
+mlops-hq/index.html
