@@ -726,10 +726,23 @@
 
     // Parse pSEO / Paid UTM Deep-Link Parameters & Server-Side Pro Entitlement Verification
     let MONETIZATION_CFG = {};
-    fetch(`${WORKER_API}/api/v1/monetization/config`).then(r => r.json()).then(d => { if (d && d.config) MONETIZATION_CFG = d.config; }).catch(() => {});
-    fetch(`${WORKER_API}/api/v1/entitlement?user_id=${encodeURIComponent(uid)}`).then(r => r.json()).then(d => {
-      if (d && d.ok && d.pro && !state.subscribed) { state.subscribed = true; save(); render(); }
-    }).catch(() => {});
+    // L-15: no third-party request before first paint; the worker calls wait for load + two frames.
+    function afterPaint(fn) {
+      let done = false;
+      const go = () => { if (!done) { done = true; setTimeout(fn, 0); } };
+      if (performance.getEntriesByName('first-contentful-paint').length) return go();
+      try {
+        const po = new PerformanceObserver(l => { if (l.getEntriesByName('first-contentful-paint').length) { po.disconnect(); go(); } });
+        po.observe({ type: 'paint', buffered: true });
+      } catch (e) { addEventListener('load', go, { once: true }); }
+      setTimeout(go, 4000);
+    }
+    afterPaint(() => {
+      fetch(`${WORKER_API}/api/v1/monetization/config`).then(r => r.json()).then(d => { if (d && d.config) MONETIZATION_CFG = d.config; }).catch(() => {});
+      fetch(`${WORKER_API}/api/v1/entitlement?user_id=${encodeURIComponent(uid)}`).then(r => r.json()).then(d => {
+        if (d && d.ok && d.pro && !state.subscribed) { state.subscribed = true; save(); render(); }
+      }).catch(() => {});
+    });
 
     (() => {
       const sp = new URLSearchParams(location.search);
@@ -755,7 +768,8 @@
     function trackStep(stepIndex, stepName) {
       const dur = Math.min(300000, Date.now() - stepEnteredAt);
       stepEnteredAt = Date.now();
-      fetch(`${WORKER_API}/api/v1/onboarding/events`, {
+      const sent = { goal: state.goal, frictions: state.frictions, wake: state.wakeMinutes, intensity: state.intensity, lang: state.lang };
+      afterPaint(() => fetch(`${WORKER_API}/api/v1/onboarding/events`, {
         method: 'POST', keepalive: true,
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -763,9 +777,9 @@
           market: state.lang === 'ko' ? 'KR' : 'US',
           acquisition_channel: state.attribution?.channel || 'organic',
           campaign_id: state.attribution?.campaign_id || null,
-          metadata: { goal: state.goal, frictions: state.frictions, wake: state.wakeMinutes, intensity: state.intensity, lang: state.lang }
+          metadata: sent
         })
-      }).catch(() => {});
+      }).catch(() => {}));
     }
 
     async function fetchLiveCoach(bypassCache = false) {

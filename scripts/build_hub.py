@@ -167,7 +167,7 @@ class Hub:
                 '<nav class="ft-info" aria-labelledby="ft-info"><h2 id="ft-info">사이트 정보</h2><ul>'
                 '<li><a href="/about.html">소개</a></li><li><a href="/contact.html">문의</a></li>'
                 '<li><a href="/privacy.html">개인정보처리방침</a></li><li><a href="/about.html#disclaimer">면책</a></li></ul></nav>\n'
-                '<p class="ft-meta">일부 링크는 제휴 링크이며 수수료를 받을 수 있습니다. <a href="/about.html#affiliate">자세히 보기</a></p>\n'
+                '<p class="ft-meta">일부 링크는 제휴 링크이며 수수료를 받을 수 있습니다. <a href="/about.html#affiliate">제휴 링크 안내</a></p>\n'
                 + (f"<p>{E(note)}</p>\n" if note else f'<p>출처: 금융감독원, 국토교통부, 국세청 · 기준일 {E(self.c["data_date"])}</p>\n')
                 + "</footer>")
 
@@ -192,7 +192,7 @@ class Hub:
         ds = f' data-slug="{E(slug)}"' if slug else ""
         title_html = E(title) + (f" {ICON_EXT}<span class=\"sr-only\">(새 창)</span>" if ext else "")
         tag_html = f'<span class="tag">{E(tag)}</span>' if tag else ""
-        return (f'<a class="card card--{kind}" href="{E(href)}"{attrs}{ds} aria-labelledby="{cid}-t" aria-describedby="{cid}-d">'
+        return (f'<a class="card card--{kind}" href="{E(href)}"{attrs}{ds}>'
                 f'<span class="card__title" id="{cid}-t"{la}>{title_html}</span>'
                 f'<span class="card__desc" id="{cid}-d"{la}>{E(desc)}</span>{tag_html}</a>')
 
@@ -221,8 +221,7 @@ class Hub:
             cards = []
             f = c["featured"]
             if f["slug"] == sec["slug"]:
-                cards.append(f'<a class="card card--featured" href="{E(f["href"])}" data-slug="{sec["slug"]}" '
-                             f'aria-labelledby="{sid}-f-t" aria-describedby="{sid}-f-d">'
+                cards.append(f'<a class="card card--featured" href="{E(f["href"])}" data-slug="{sec["slug"]}">'
                              f'<span class="card__title" id="{sid}-f-t">{E(f["title"])}</span>'
                              f'<span class="card__preview" id="{sid}-f-d">{E(f["preview"])}</span>'
                              f'<span class="card__meta">{E(f["meta"])}</span></a>')

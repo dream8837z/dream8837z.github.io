@@ -9,3 +9,5 @@ This folder mirrors the external KAIRA app (canonical home: kaira-admath.pages.d
   size; ad images have WebP copies; every JPEG was re-encoded in place under 200 KB (URLs unchanged,
   `scripts/to_webp.py`). Studio videos use `preload="none"` with the poster image. Text under 13px was raised to 13px
   and header pill buttons are 44x44 (L-06, L-07).
+- 2026-12-03 (stage 3, L-15): worker calls (monetization config, entitlement, onboarding step events) wait for the
+  first-contentful-paint entry (4 s fallback), so no third-party request starts before first paint.
