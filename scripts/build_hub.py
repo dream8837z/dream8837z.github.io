@@ -103,7 +103,7 @@ class Hub:
 
     # ---- partials -------------------------------------------------------------------------------------------
     def head(self, title: str, desc: str, path: str, noindex: bool = False, jsonld: list | None = None,
-             adsense_meta: bool = False) -> str:
+             adsense_meta: bool = False, extra_head: str = "", og_type: str = "website") -> str:
         out = ['<!doctype html>', '<html lang="ko">', '<head>', '<meta charset="utf-8">',
                '<meta name="viewport" content="width=device-width,initial-scale=1">',
                f"<title>{E(title)}</title>", f'<meta name="description" content="{E(desc)}">']
@@ -111,7 +111,7 @@ class Hub:
             out.append('<meta name="robots" content="noindex,follow">')
         else:
             url = self.origin + path
-            out += [f'<link rel="canonical" href="{url}">', '<meta property="og:type" content="website">',
+            out += [f'<link rel="canonical" href="{url}">', f'<meta property="og:type" content="{og_type}">',
                     '<meta property="og:site_name" content="핀툴랩">', '<meta property="og:locale" content="ko_KR">',
                     f'<meta property="og:title" content="{E(title)}">', f'<meta property="og:description" content="{E(desc)}">',
                     f'<meta property="og:url" content="{url}">', '<meta name="twitter:card" content="summary">']
@@ -123,7 +123,7 @@ class Hub:
         if adsense_meta:
             out.append('<meta name="google-adsense-account" content="ca-pub-9014872001634608">')
         out += ['<link rel="icon" href="/favicon.svg" type="image/svg+xml">', THEME_INIT,
-                f'<link rel="stylesheet" href="{self.css_href}">']
+                f'<link rel="stylesheet" href="{self.css_href}">', extra_head]
         for block in jsonld or []:
             out.append('<script type="application/ld+json">' + json.dumps(block, ensure_ascii=False, separators=(",", ":"))
                        + "</script>")
@@ -142,7 +142,7 @@ class Hub:
                 f'<button type="button" class="theme-toggle" aria-label="다크 모드" aria-pressed="false">{ICON_MOON}</button>\n'
                 "</header>")
 
-    def footer(self) -> str:
+    def footer(self, note: str = "") -> str:
         svc = "".join(f'<li><a href="{n["href"]}">{E(n["nav_label"])}</a></li>' for n in self.nav)
         svc += ('<li><a href="/shortform-agency/">숏폼랩</a></li>'
                 '<li><a href="/passive-income-microsaas-autopilot/" lang="en">WealthStack</a></li>'
@@ -154,17 +154,18 @@ class Hub:
                 '<li><a href="/privacy.html">개인정보처리방침</a></li><li><a href="/about.html#disclaimer">면책</a></li></ul></nav>\n'
                 '<p class="ft-meta">일부 링크는 제휴 링크이며 수수료를 받을 수 있습니다. <a href="/about.html#affiliate">자세히 보기</a></p>\n'
                 f'<p>출처: 금융감독원, 국토교통부, 국세청 · 기준일 {E(self.c["data_date"])}</p>\n'
-                "</footer>")
+                + (f"<p>{E(note)}</p>\n" if note else "") + "</footer>")
 
     def search(self, sid: str, label: str = "계산기 검색") -> str:
         return (f'<div class="ygg-search" data-ygg-search><label for="{sid}" class="sr-only">{E(label)}</label>'
                 f'<input id="{sid}" class="ygg-search__input" type="text"></div>')
 
-    def page(self, head: str, body: str, current: str | None = None, search: bool = False) -> str:
-        tail = [self.footer(), UI_SCRIPT]
+    def page(self, head: str, body: str, current: str | None = None, search: bool = False, footer_note: str = "",
+             scripts: str = "") -> str:
+        tail = [self.footer(footer_note), UI_SCRIPT, scripts]
         if search:
             tail.append('<script src="/assets/ds/search.js" defer></script>')
-        return "\n".join([head, "<body>", self.header(current), body, *tail, "</body>", "</html>"]) + "\n"
+        return "\n".join(x for x in [head, "<body>", self.header(current), body, *tail, "</body>", "</html>"] if x) + "\n"
 
     # ---- components -----------------------------------------------------------------------------------------
     @staticmethod
