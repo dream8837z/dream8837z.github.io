@@ -1,8 +1,8 @@
 {
   "platform": "Vembit",
   "symbol": "BTCUSD",
-  "updated_at_utc": "2026-12-03T15:39:15+00:00",
-  "updated_at_kst": "2026-12-04T00:39:15+09:00",
+  "updated_at_utc": "2026-12-03T15:48:50+00:00",
+  "updated_at_kst": "2026-12-04T00:48:50+09:00",
   "live_enabled_flag": true,
   "execution_mode": "PAPER_FALLBACK",
   "execution_reason": "Account available balance ($0.00) below minimum margin ($1.00) — running paper learning mode",
@@ -22,27 +22,53 @@
     ]
   },
   "ticker": {
-    "price": 53964.80729,
-    "change24h": -9.150691384815076,
+    "price": 54441.62015,
+    "change24h": -8.482467702534505,
     "high24h": 60199.28,
-    "low24h": 50855.0
+    "low24h": 50855.0,
+    "recent_closes": [
+      59757.05,
+      59565.89,
+      59406.87,
+      59804.01,
+      59650.79,
+      59171.02,
+      59208.87,
+      58934.71,
+      59261.8,
+      59519.79,
+      59311.6,
+      59378.47,
+      58704.01,
+      56836.31,
+      56997.46,
+      56177.54,
+      55909.1,
+      53038.51,
+      52920.65,
+      52513.21,
+      51430.55,
+      52485.55,
+      52840.06,
+      54440.77
+    ]
   },
   "signal": {
     "action": "long",
     "confidence": 0.63,
-    "entry_price": 53978.64,
-    "sl_price": 51485.3,
-    "tp_price": 58134.2,
+    "entry_price": 54440.77,
+    "sl_price": 51947.37,
+    "tp_price": 58596.44,
     "rr_ratio": 1.67,
     "regime": "TREND_DOWN",
     "indicators": {
-      "ema_fast": 53855.54,
-      "ema_slow": 55730.59,
-      "rsi_14": 25.02,
-      "atr_14": 1385.19,
-      "ema_spread_pct": -3.364
+      "ema_fast": 53947.97,
+      "ema_slow": 55772.61,
+      "rsi_14": 28.02,
+      "atr_14": 1385.22,
+      "ema_spread_pct": -3.272
     },
-    "reason": "Oversold RSI mean-reversion trigger (25.02 <= 32.0)"
+    "reason": "Oversold RSI mean-reversion trigger (28.02 <= 32.0)"
   },
   "risk_limits": {
     "hard_max_leverage": 5,
@@ -62,13 +88,13 @@
       "tp_price": 58237.86,
       "leverage": 3,
       "opened_at_kst": "2026-12-04T00:36:56+09:00",
-      "age_cycles": 2
+      "age_cycles": 3
     }
   },
   "policy": {
-    "policy_version": 4,
-    "generation": 3,
-    "updated_at_kst": "2026-12-04T00:39:15+09:00",
+    "policy_version": 5,
+    "generation": 4,
+    "updated_at_kst": "2026-12-04T00:48:50+09:00",
     "ema_fast": 9,
     "ema_slow": 21,
     "rsi_low": 32.0,

@@ -80,6 +80,7 @@ def run_cycle(live_enabled: bool = True, state_path: Path | None = None) -> Dict
             "change24h": float(ticker.get("change24h") or 0.0),
             "high24h": float(ticker.get("high24h") or 0.0),
             "low24h": float(ticker.get("low24h") or 0.0),
+            "recent_closes": [round(float(c["c"]), 2) for c in candles[-24:]],
         },
         "signal": signal,
         "risk_limits": {

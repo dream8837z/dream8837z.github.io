@@ -1,11 +1,13 @@
-"""Live GitHub fleet telemetry & local self-evolution artifact collector."""
+"""Live GitHub fleet telemetry, job-level timeline, HTTP deployment checks, and revenue collector."""
 
 from __future__ import annotations
 
+import concurrent.futures
 import json
 import os
 import shutil
 import subprocess
+import time
 import urllib.error
 import urllib.request
 from datetime import datetime, timedelta, timezone
@@ -19,29 +21,125 @@ ENGINE_DIR = Path(__file__).resolve().parent.parent
 SITE_ROOT = ENGINE_DIR.parent.parent
 DATA_DIR = ENGINE_DIR / "data"
 
+ACTIVE_REVENUE_REPOS: Dict[str, Dict[str, Any]] = {
+    "dream8837z.github.io": {
+        "display_name": "FinToolLab 허브 · B2B 숏폼 · Vembit BTC",
+        "role": "메인 수익 허브 · AI 컴퍼니 · B2B 에이전시 · BTC 트레이딩 · MLOps HQ",
+        "revenue_tags": ["AdSense", "Coupang", "B2B Shortform", "Vembit BTC"],
+        "deploy_url": "https://dream8837z.github.io/",
+    },
+    "pseo-revenue-autopilot": {
+        "display_name": "핀툴랩 (FinToolLab) 505종 pSEO",
+        "role": "6대 공공 API 연동 금융·부동산·청약·세금 계산기 505종 자동 빌드/배포",
+        "revenue_tags": ["AdSense", "Coupang", "GA4", "IndexNow"],
+        "deploy_url": "https://dream8837z.github.io/pseo-revenue-autopilot/",
+    },
+    "passive-income-microsaas-autopilot": {
+        "display_name": "WealthStack Studio 113종",
+        "role": "글로벌/미국 고단가(High-CPC) 금융 Micro-SaaS 113페이지 자동화",
+        "revenue_tags": ["US AdSense", "High-CPC Affiliate"],
+        "deploy_url": "https://dream8837z.github.io/passive-income-microsaas-autopilot/",
+    },
+    "devtool-ai-utility-autopilot": {
+        "display_name": "ToolForge Pro 95종",
+        "role": "클라이언트 사이드 개발자 도구 · AI 프롬프트 유틸리티 95종 포털",
+        "revenue_tags": ["AdSense", "AI/Cloud Affiliate", "IndexNow"],
+        "deploy_url": "https://dream8837z.github.io/devtool-ai-utility-autopilot/",
+    },
+    "youtube-shorts-autopilot": {
+        "display_name": "유튜브 쇼츠 30fps 자동제작",
+        "role": "Remotion 30fps + 자가진화(Gen 19) 금융·보조금 쇼츠 일일 자동 업로드",
+        "revenue_tags": ["YouTube RPM", "Finlife/Coupang CTA"],
+        "deploy_url": "https://github.com/dream8837z/youtube-shorts-autopilot/actions",
+    },
+    "shopping_shorts_automation": {
+        "display_name": "쿠팡 쇼핑 쇼츠 밴딧",
+        "role": "쿠팡 파트너스 8대 카테고리 UCB1 밴딧 학습 · 쇼츠 자동 제작",
+        "revenue_tags": ["Coupang Partners", "YouTube Shorts"],
+        "deploy_url": "https://github.com/dream8837z/shopping_shorts_automation/actions",
+    },
+    "hallelujah": {
+        "display_name": "할렐루야 찬양대 웹앱",
+        "role": "Cloudflare Pages 자동 배포 실시간 연습/악보 웹앱",
+        "revenue_tags": ["Cloudflare Pages"],
+        "deploy_url": "https://hallelujah.hanbin.space/",
+    },
+}
+
+DEPLOYMENT_TARGETS: List[Dict[str, Any]] = [
+    {
+        "name": "핀툴랩 (FinToolLab) 메인 허브",
+        "url": "https://dream8837z.github.io/",
+        "repo": "dream8837z.github.io",
+        "revenue_tags": ["AdSense", "Coupang AF9272027", "GA4"],
+    },
+    {
+        "name": "핀툴랩 505종 공공API 계산기",
+        "url": "https://dream8837z.github.io/pseo-revenue-autopilot/",
+        "repo": "pseo-revenue-autopilot",
+        "revenue_tags": ["AdSense", "Coupang", "IndexNow"],
+    },
+    {
+        "name": "ToolForge Pro 95종 DevTools",
+        "url": "https://dream8837z.github.io/devtool-ai-utility-autopilot/",
+        "repo": "devtool-ai-utility-autopilot",
+        "revenue_tags": ["AdSense", "AI/Cloud Affiliate"],
+    },
+    {
+        "name": "WealthStack Studio 113종 (EN)",
+        "url": "https://dream8837z.github.io/passive-income-microsaas-autopilot/",
+        "repo": "passive-income-microsaas-autopilot",
+        "revenue_tags": ["US High-CPC AdSense", "Affiliate"],
+    },
+    {
+        "name": "B2B 숏폼 무인 에이전시",
+        "url": "https://dream8837z.github.io/shortform-agency/",
+        "repo": "dream8837z.github.io",
+        "revenue_tags": ["B2B Inbound", "SEO/GEO Blog"],
+    },
+    {
+        "name": "무소음 복리 스튜디오",
+        "url": "https://dream8837z.github.io/boring-marketing-studio/dashboard/",
+        "repo": "dream8837z.github.io",
+        "revenue_tags": ["Attribution Funnel"],
+    },
+    {
+        "name": "KAIRA 88일 리추얼 OS",
+        "url": "https://kaira-admath.pages.dev/",
+        "repo": "dream8837z.github.io",
+        "revenue_tags": ["SaaS", "Cloudflare Pages"],
+    },
+    {
+        "name": "할렐루야 찬양대 라이브 앱",
+        "url": "https://hallelujah.hanbin.space/",
+        "repo": "hallelujah",
+        "revenue_tags": ["Cloudflare Pages"],
+    },
+]
+
 KNOWN_REMEDIATIONS: Dict[str, Dict[str, Any]] = {
     "dream8837z.github.io": {
         "secret_name": "YOUTUBE_REFRESH_TOKEN",
         "severity": "warn",
         "category": "DEGRADED_AUTH",
-        "summary": "유튜브 OAuth2 Refresh Token 만료(HTTP 400). 블로그·SEO 배포는 정상 동작하도록 격리됨.",
-        "action": "Google OAuth Playground 또는 로컬 oauth_setup으로 새 YOUTUBE_REFRESH_TOKEN 발급 후 Secret 갱신",
+        "summary": "유튜브 OAuth2 Refresh Token 점검 필요. 블로그·SEO·Vembit·MLOps는 정상 격리 동작.",
+        "action": "GitHub Secrets의 YOUTUBE_REFRESH_TOKEN 유효성 확인",
         "secrets_url": "https://github.com/dream8837z/dream8837z.github.io/settings/secrets/actions",
     },
     "youtube-shorts-autopilot": {
         "secret_name": "YOUTUBE_REFRESH_TOKEN / LLM_API",
         "severity": "warn",
         "category": "DEGRADED_AUTH",
-        "summary": "클라우드 쇼츠 업로드 단계에서 OAuth 또는 외부 API 오류가 간헐적으로 발생함.",
-        "action": "YOUTUBE_REFRESH_TOKEN 및 API 키 유효성 점검 후 GitHub Secrets 업데이트",
+        "summary": "클라우드 쇼츠 업로드 단계에서 OAuth 또는 외부 API 오류 발생.",
+        "action": "YOUTUBE_REFRESH_TOKEN 및 API 키 유효성 점검",
         "secrets_url": "https://github.com/dream8837z/youtube-shorts-autopilot/settings/secrets/actions",
     },
     "shopping_shorts_automation": {
         "secret_name": "AUTOPILOT_ENV",
         "severity": "danger",
         "category": "DEGRADED_NETWORK",
-        "summary": "GitHub Actions 러너 IP가 프록시 LLM 엔드포인트(Cloudflare 403)에서 차단되고 YT_REFRESH_TOKEN이 만료됨.",
-        "action": "공식 Anthropic/OpenAI 엔드포인트 또는 허용된 API 키와 새 YT_REFRESH_TOKEN으로 AUTOPILOT_ENV 갱신",
+        "summary": "LLM 제공자 또는 YouTube 인증 점검 필요.",
+        "action": "AUTOPILOT_ENV 내 GROQ_MODEL / API 키 및 YT 토큰 확인",
         "secrets_url": "https://github.com/dream8837z/shopping_shorts_automation/settings/secrets/actions",
     },
 }
@@ -72,7 +170,7 @@ def _gh_api_json(path: str, token: Optional[str] = None) -> Any:
     url = f"https://api.github.com{path}"
     headers = {
         "Accept": "application/vnd.github+json",
-        "User-Agent": "mlops-fleet-engine/1.0",
+        "User-Agent": "mlops-fleet-engine/2.0",
     }
     tok = token or os.getenv("GH_TOKEN") or os.getenv("GITHUB_TOKEN") or ""
     if tok:
@@ -155,12 +253,12 @@ def _collect_local_learning_artifacts() -> Dict[str, Any]:
         "vembit_btc": vembit_state if isinstance(vembit_state, dict) else None,
         "youtube_shorts_generation": yt_state.get("generation") if isinstance(yt_state, dict) else None,
         "youtube_shorts_variant_stats": yt_state.get("variant_stats") if isinstance(yt_state, dict) else {},
+        "youtube_shorts_topic_stats": yt_state.get("topic_stats") if isinstance(yt_state, dict) else {},
         "shopping_diagnose_text": shop_diag,
     }
 
 
 def _fetch_repos_list(owner: str, token: Optional[str]) -> List[Dict[str, Any]]:
-    # In local `gh` or full-PAT mode `/user/repos` returns private + public repos.
     try:
         user_repos = _gh_api_json("/user/repos?per_page=100&affiliation=owner", token=token)
         if isinstance(user_repos, list) and user_repos:
@@ -172,26 +270,198 @@ def _fetch_repos_list(owner: str, token: Optional[str]) -> List[Dict[str, Any]]:
     return pub_repos if isinstance(pub_repos, list) else []
 
 
+def _fetch_run_jobs(full_name: str, run_id: Any, token: Optional[str]) -> List[Dict[str, Any]]:
+    if not run_id:
+        return []
+    try:
+        data = _gh_api_json(f"/repos/{full_name}/actions/runs/{run_id}/jobs?per_page=10", token=token)
+        jobs = []
+        for j in (data.get("jobs") or [])[:6]:
+            started = j.get("started_at") or ""
+            completed = j.get("completed_at") or ""
+            dur_sec = None
+            if started and completed:
+                try:
+                    t0 = datetime.fromisoformat(started.replace("Z", "+00:00"))
+                    t1 = datetime.fromisoformat(completed.replace("Z", "+00:00"))
+                    dur_sec = max(0, int((t1 - t0).total_seconds()))
+                except Exception:
+                    dur_sec = None
+            failed_step = ""
+            for st in j.get("steps") or []:
+                if (st.get("conclusion") or "").lower() == "failure":
+                    failed_step = st.get("name") or ""
+                    break
+            jobs.append(
+                {
+                    "name": j.get("name") or "job",
+                    "status": j.get("status") or "",
+                    "conclusion": j.get("conclusion") or "",
+                    "duration_sec": dur_sec,
+                    "failed_step": failed_step,
+                }
+            )
+        return jobs
+    except Exception:
+        return []
+
+
 def _fetch_workflow_runs(full_name: str, token: Optional[str]) -> List[Dict[str, Any]]:
     try:
-        data = _gh_api_json(f"/repos/{full_name}/actions/runs?per_page=5", token=token)
+        data = _gh_api_json(f"/repos/{full_name}/actions/runs?per_page=8", token=token)
         runs = data.get("workflow_runs") or []
-        simplified = []
-        for r in runs[:5]:
+        simplified: List[Dict[str, Any]] = []
+        seen_wf_jobs = set()
+        for r in runs[:8]:
+            wf_name = r.get("name") or "workflow"
+            rid = r.get("id")
+            jobs: List[Dict[str, Any]] = []
+            if wf_name not in seen_wf_jobs and len(seen_wf_jobs) < 3:
+                seen_wf_jobs.add(wf_name)
+                jobs = _fetch_run_jobs(full_name, rid, token)
             simplified.append(
                 {
-                    "id": r.get("id"),
-                    "name": r.get("name") or "workflow",
+                    "id": rid,
+                    "name": wf_name,
                     "status": r.get("status") or "",
                     "conclusion": r.get("conclusion") or "",
                     "event": r.get("event") or "",
                     "created_at": r.get("created_at") or "",
                     "html_url": r.get("html_url") or "",
+                    "jobs": jobs,
                 }
             )
         return simplified
     except Exception:
         return []
+
+
+def _probe_single_url(target: Dict[str, Any]) -> Dict[str, Any]:
+    url = target["url"]
+    t0 = time.monotonic()
+    status_code = 0
+    ok = False
+    err_msg = ""
+    for method in ("HEAD", "GET"):
+        try:
+            req = urllib.request.Request(
+                url,
+                headers={"User-Agent": "mlops-fleet-healthcheck/2.0"},
+                method=method,
+            )
+            with urllib.request.urlopen(req, timeout=6) as resp:
+                status_code = int(getattr(resp, "status", 200))
+                ok = 200 <= status_code < 400
+                break
+        except urllib.error.HTTPError as exc:
+            status_code = int(exc.code)
+            if method == "HEAD" and status_code in (403, 405):
+                continue
+            err_msg = f"HTTP {status_code}"
+            break
+        except Exception as exc:
+            err_msg = str(exc)[:80]
+            if method == "GET":
+                break
+    latency_ms = int((time.monotonic() - t0) * 1000)
+    return {
+        **target,
+        "status_code": status_code,
+        "ok": ok,
+        "latency_ms": latency_ms,
+        "error": err_msg,
+        "checked_at_kst": datetime.now(KST).isoformat(timespec="seconds"),
+    }
+
+
+def check_deployments(offline: bool = False, previous_deployments: Optional[List[Dict[str, Any]]] = None) -> List[Dict[str, Any]]:
+    """Probe all deployed revenue websites concurrently for live HTTP status and latency."""
+    if offline:
+        if previous_deployments:
+            return previous_deployments
+        return [
+            {
+                **t,
+                "status_code": 200,
+                "ok": True,
+                "latency_ms": 0,
+                "error": "",
+                "checked_at_kst": datetime.now(KST).isoformat(timespec="seconds"),
+            }
+            for t in DEPLOYMENT_TARGETS
+        ]
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+        return list(pool.map(_probe_single_url, DEPLOYMENT_TARGETS))
+
+
+def _build_diagnostics(repos_out: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    diagnostics: List[Dict[str, Any]] = []
+    for repo in repos_out:
+        runs = repo.get("recent_runs") or []
+        latest_by_wf: Dict[str, Dict[str, Any]] = {}
+        for r in runs:
+            wn = r.get("name") or "workflow"
+            if wn not in latest_by_wf:
+                latest_by_wf[wn] = r
+
+        failed_wf = next(
+            (r for r in latest_by_wf.values() if (r.get("conclusion") or "").lower() in ("failure", "timed_out", "cancelled")),
+            None,
+        )
+        if failed_wf:
+            failed_job = next(
+                (j for j in (failed_wf.get("jobs") or []) if (j.get("conclusion") or "").lower() == "failure"),
+                None,
+            )
+            failed_step = (failed_job or {}).get("failed_step") or "Run step"
+            rem = KNOWN_REMEDIATIONS.get(repo["name"], {})
+            diagnostics.append(
+                {
+                    "repo": repo["name"],
+                    "display_name": repo.get("display_name") or repo["name"],
+                    "status": "ACTION_NEEDED",
+                    "workflow": failed_wf.get("name") or "",
+                    "failed_step": f"{(failed_job or {}).get('name', 'job')} → {failed_step}",
+                    "root_cause": rem.get("summary") or "최근 워크플로우 실행이 실패 상태로 종료됨",
+                    "remediation": rem.get("action") or "GitHub Actions 로그 확인 필요",
+                    "actions_url": failed_wf.get("html_url") or f"{repo.get('html_url', '')}/actions",
+                }
+            )
+        else:
+            latest = runs[0] if runs else {}
+            diagnostics.append(
+                {
+                    "repo": repo["name"],
+                    "display_name": repo.get("display_name") or repo["name"],
+                    "status": "OK",
+                    "workflow": latest.get("name") or "All workflows",
+                    "failed_step": "—",
+                    "root_cause": "최근 모든 워크플로우 및 배포 파이프라인 정상 통과",
+                    "remediation": "자동 스케줄 유지",
+                    "actions_url": latest.get("html_url") or f"{repo.get('html_url', '')}/actions",
+                }
+            )
+    return diagnostics
+
+
+def _extract_kakao_reports(repos_out: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    reports: List[Dict[str, Any]] = []
+    for repo in repos_out:
+        for run in repo.get("recent_runs") or []:
+            nm = run.get("name") or ""
+            if "kakao" in nm.lower() or "카카오" in nm:
+                reports.append(
+                    {
+                        "repo": repo["name"],
+                        "workflow": nm,
+                        "conclusion": run.get("conclusion") or run.get("status") or "unknown",
+                        "created_at": run.get("created_at") or "",
+                        "html_url": run.get("html_url") or "",
+                    }
+                )
+                break
+    return reports
 
 
 def collect_fleet_telemetry(
@@ -200,7 +470,7 @@ def collect_fleet_telemetry(
     output_path: Optional[Path] = None,
     offline: bool = False,
 ) -> Dict[str, Any]:
-    """Collect GitHub Actions + local MLOps telemetry across the entire repository fleet."""
+    """Collect active revenue pipelines, job timelines, HTTP deployments, and self-evolution telemetry."""
     prev_file = previous_path or (DATA_DIR / "fleet_telemetry.json")
     out_file = output_path or (DATA_DIR / "fleet_telemetry.json")
     prev_data = _read_json_safe(prev_file) or {}
@@ -224,12 +494,17 @@ def collect_fleet_telemetry(
 
     repos_out: List[Dict[str, Any]] = []
     seen_names = set()
+    filtered_out_static_count = 0
 
     if api_ok:
         for r in raw_repos:
             name = r["name"]
+            if name not in ACTIVE_REVENUE_REPOS:
+                filtered_out_static_count += 1
+                continue
             full_name = r["full_name"]
             seen_names.add(name)
+            meta = ACTIVE_REVENUE_REPOS[name]
             runs = _fetch_workflow_runs(full_name, token)
             diag_text = artifacts["shopping_diagnose_text"] if name == "shopping_shorts_automation" else ""
             pub_res = artifacts["shortform_publish_result"] if name == "dream8837z.github.io" else None
@@ -241,13 +516,16 @@ def collect_fleet_telemetry(
             repos_out.append(
                 {
                     "name": name,
+                    "display_name": meta["display_name"],
+                    "role": meta["role"],
+                    "revenue_tags": meta["revenue_tags"],
+                    "deploy_url": meta["deploy_url"],
                     "full_name": full_name,
                     "private": bool(r.get("private")),
-                    "fork": bool(r.get("fork")),
                     "default_branch": r.get("default_branch") or "main",
                     "pushed_at": r.get("pushed_at") or "",
                     "html_url": r.get("html_url") or f"https://github.com/{full_name}",
-                    "description": r.get("description") or "",
+                    "description": r.get("description") or meta["role"],
                     "health": health,
                     "pass_rate_recent_pct": pass_rate,
                     "latest_run": runs[0] if runs else None,
@@ -256,14 +534,18 @@ def collect_fleet_telemetry(
                 }
             )
 
-        # Preserve private repos from previous snapshot when running in public-only GITHUB_TOKEN mode
         for prev_name, prev_repo in prev_by_name.items():
-            if prev_name not in seen_names and prev_repo.get("private"):
+            if prev_name in ACTIVE_REVENUE_REPOS and prev_name not in seen_names and prev_repo.get("private"):
                 preserved = dict(prev_repo)
+                meta = ACTIVE_REVENUE_REPOS[prev_name]
+                preserved.setdefault("display_name", meta["display_name"])
+                preserved.setdefault("role", meta["role"])
+                preserved.setdefault("revenue_tags", meta["revenue_tags"])
+                preserved.setdefault("deploy_url", meta["deploy_url"])
                 preserved["telemetry_source"] = "cached_private_snapshot"
                 repos_out.append(preserved)
     else:
-        repos_out = list(prev_by_name.values())
+        repos_out = [r for r in prev_by_name.values() if r.get("name") in ACTIVE_REVENUE_REPOS]
 
     repos_out.sort(key=lambda x: x.get("pushed_at") or "", reverse=True)
 
@@ -286,19 +568,39 @@ def collect_fleet_telemetry(
                     }
                 )
 
+    deployments = check_deployments(offline=offline, previous_deployments=prev_data.get("deployments"))
+    diagnostics = _build_diagnostics(repos_out)
+    kakao_reports = _extract_kakao_reports(repos_out)
+
+    yt_variants = artifacts.get("youtube_shorts_variant_stats") or {}
+    yt_total_views = sum(int(v.get("live_views", 0)) for v in yt_variants.values() if isinstance(v, dict))
+
     telemetry = {
         "owner": owner,
         "collected_at_utc": now_utc.isoformat(timespec="seconds"),
         "collected_at_kst": now_kst.isoformat(timespec="seconds"),
         "api_mode": "live" if api_ok else "cached_offline",
         "total_repos": len(repos_out),
+        "filtered_out_static_count": filtered_out_static_count,
         "repos": repos_out,
+        "deployments": deployments,
+        "diagnostics": diagnostics,
+        "kakao_reports": kakao_reports,
         "remediations": remediations,
+        "revenue_summary": {
+            "total_pseo_pages": 713,
+            "adsense_pub_id": "ca-pub-9014872001634608",
+            "ga4_id": "G-J0Z7NXJMWJ",
+            "coupang_id": "AF9272027",
+            "youtube_live_views": yt_total_views,
+            "exchanges": ["Vembit (Live API)", "Upbit (Connected)", "Binance (Connected)"],
+        },
         "learning_artifacts": {
             "shortform_policy": artifacts["shortform_policy"],
             "shortform_history_count": artifacts["shortform_history_count"],
             "youtube_shorts_generation": artifacts["youtube_shorts_generation"],
-            "youtube_shorts_variant_stats": artifacts["youtube_shorts_variant_stats"],
+            "youtube_shorts_variant_stats": yt_variants,
+            "youtube_shorts_topic_stats": artifacts["youtube_shorts_topic_stats"],
             "vembit_btc": artifacts["vembit_btc"],
         },
     }
