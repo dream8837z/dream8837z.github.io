@@ -1,0 +1,83 @@
+{
+  "platform": "Vembit",
+  "symbol": "BTCUSD",
+  "updated_at_utc": "2026-12-03T15:36:56+00:00",
+  "updated_at_kst": "2026-12-04T00:36:56+09:00",
+  "live_enabled_flag": true,
+  "execution_mode": "PAPER_FALLBACK",
+  "execution_reason": "Account available balance ($0.00) below minimum margin ($1.00) — running paper learning mode",
+  "live_order_result": null,
+  "account": {
+    "cash": 0.0,
+    "equity": 0.0,
+    "available": 0.0,
+    "unrealisedPnl": 0.0,
+    "marginMode": "cross",
+    "openPositions": 0,
+    "tradingHalted": false,
+    "apiKeyName": "1",
+    "scopes": [
+      "read",
+      "trade"
+    ]
+  },
+  "ticker": {
+    "price": 54065.55,
+    "change24h": -9.063225350691285,
+    "high24h": 60199.28,
+    "low24h": 50855.0
+  },
+  "signal": {
+    "action": "long",
+    "confidence": 0.63,
+    "entry_price": 54082.3,
+    "sl_price": 51588.96,
+    "tp_price": 58237.86,
+    "rr_ratio": 1.67,
+    "regime": "TREND_DOWN",
+    "indicators": {
+      "ema_fast": 53876.27,
+      "ema_slow": 55740.02,
+      "rsi_14": 25.72,
+      "atr_14": 1385.19,
+      "ema_spread_pct": -3.344
+    },
+    "reason": "Oversold RSI mean-reversion trigger (25.72 <= 32.0)"
+  },
+  "risk_limits": {
+    "hard_max_leverage": 5,
+    "hard_max_margin_usd": 50.0,
+    "policy_leverage": 3,
+    "policy_margin_usd": 10.0,
+    "sl_tp_mandatory": true
+  },
+  "paper_stats": {
+    "wins": 0,
+    "losses": 0,
+    "total_pnl_pct": 0.0,
+    "open_paper": {
+      "side": "long",
+      "entry_price": 54082.3,
+      "sl_price": 51588.96,
+      "tp_price": 58237.86,
+      "leverage": 3,
+      "opened_at_kst": "2026-12-04T00:36:56+09:00",
+      "age_cycles": 0
+    }
+  },
+  "policy": {
+    "policy_version": 2,
+    "generation": 1,
+    "updated_at_kst": "2026-12-04T00:36:56+09:00",
+    "ema_fast": 9,
+    "ema_slow": 21,
+    "rsi_low": 32.0,
+    "rsi_high": 68.0,
+    "atr_sl_mult": 1.8,
+    "atr_tp_mult": 3.0,
+    "min_confidence": 0.62,
+    "leverage": 3,
+    "margin_usd": 10.0,
+    "last_rationale": "초기/안정 구간(승률 0.0%, 표본 0건) — 안전 가드레일(3x, R:R 1.67) 유지"
+  }
+}

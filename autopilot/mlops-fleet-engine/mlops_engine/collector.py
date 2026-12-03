@@ -137,6 +137,9 @@ def _collect_local_learning_artifacts() -> Dict[str, Any]:
     shortform_pub = _read_json_safe(
         SITE_ROOT / "autopilot" / "shortform-agency-autopilot" / "output" / "publish_queue" / "last_publish_result.json"
     )
+    vembit_state = _read_json_safe(
+        SITE_ROOT / "autopilot" / "vembit-btc-autopilot" / "data" / "vembit_state.json"
+    )
 
     projects_root = SITE_ROOT.parent
     yt_state = _read_json_safe(
@@ -149,6 +152,7 @@ def _collect_local_learning_artifacts() -> Dict[str, Any]:
         "shortform_policy": shortform_policy if isinstance(shortform_policy, dict) else {},
         "shortform_history_count": len(shortform_history) if isinstance(shortform_history, list) else 0,
         "shortform_publish_result": shortform_pub if isinstance(shortform_pub, dict) else None,
+        "vembit_btc": vembit_state if isinstance(vembit_state, dict) else None,
         "youtube_shorts_generation": yt_state.get("generation") if isinstance(yt_state, dict) else None,
         "youtube_shorts_variant_stats": yt_state.get("variant_stats") if isinstance(yt_state, dict) else {},
         "shopping_diagnose_text": shop_diag,
@@ -295,6 +299,7 @@ def collect_fleet_telemetry(
             "shortform_history_count": artifacts["shortform_history_count"],
             "youtube_shorts_generation": artifacts["youtube_shorts_generation"],
             "youtube_shorts_variant_stats": artifacts["youtube_shorts_variant_stats"],
+            "vembit_btc": artifacts["vembit_btc"],
         },
     }
 

@@ -1,0 +1,52 @@
+name: Vembit BTCUSD Live Autopilot & Bounded MLOps (Hourly)
+
+on:
+  schedule:
+    - cron: "5 * * * *"
+  workflow_dispatch:
+    inputs:
+      live_enabled:
+        description: "Enable live order placement when account has available USD balance"
+        required: false
+        default: "true"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: vembit-btc-autopilot
+  cancel-in-progress: false
+
+jobs:
+  trade-and-evolve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run Vembit BTCUSD Autopilot Cycle
+        working-directory: autopilot/vembit-btc-autopilot
+        env:
+          VEMBIT_API_KEY: ${{ secrets.VEMBIT_API_KEY }}
+          VEMBIT_LIVE_ENABLED: ${{ github.event.inputs.live_enabled || 'true' }}
+        run: python -m vembit_engine run
+
+      - name: Verification Gate (Vembit Strategy & Risk Guard Unit Tests)
+        working-directory: autopilot/vembit-btc-autopilot
+        run: python -m unittest discover -s tests -t . -v
+
+      - name: Rebuild MLOps HQ Dashboard
+        working-directory: autopilot/mlops-fleet-engine
+        run: python -m mlops_engine build-ui
+
+      - name: Persist Vembit Learning State & Updated HQ
+        run: |
+          git config user.name "vembit-autopilot-bot"
+          git config user.email "vembit-autopilot-bot@users.noreply.github.com"
+          git add autopilot/vembit-btc-autopilot/data/ mlops-hq/index.html
+          git diff --cached --quiet || git commit -m "chore(vembit): hourly BTCUSD signal, learning & HQ sync"
+          git pull --rebase --autostash origin main || true
+          git push origin HEAD

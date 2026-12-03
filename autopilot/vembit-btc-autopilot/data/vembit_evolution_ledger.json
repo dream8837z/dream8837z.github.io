@@ -1,0 +1,20 @@
+[
+  {
+    "generation": 2,
+    "policy_version": 3,
+    "evolved_at_kst": "2026-12-04T00:37:58+09:00",
+    "win_rate_pct": 0.0,
+    "settled_trades": 0,
+    "total_pnl_pct": 0.0,
+    "rationale": "초기/안정 구간(승률 0.0%, 표본 0건) — 안전 가드레일(3x, R:R 1.67) 유지"
+  },
+  {
+    "generation": 1,
+    "policy_version": 2,
+    "evolved_at_kst": "2026-12-04T00:36:56+09:00",
+    "win_rate_pct": 0.0,
+    "settled_trades": 0,
+    "total_pnl_pct": 0.0,
+    "rationale": "초기/안정 구간(승률 0.0%, 표본 0건) — 안전 가드레일(3x, R:R 1.67) 유지"
+  }
+]

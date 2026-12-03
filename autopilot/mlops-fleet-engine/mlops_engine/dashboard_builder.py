@@ -22,6 +22,7 @@ SVG_ICONS = {
     "dna": '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 16 1.5 1.5"/><path d="m14 8-1.5-1.5"/><path d="M15 2c-1.798 1.998-2.518 3.995-2.807 5.993"/><path d="m16.5 10.5 1 1"/><path d="m17 6-2.891-2.891"/><path d="M2 15c6.667-6 13.333 0 20-6"/><path d="m20 9 .891.891"/><path d="M3.109 14.109 4 15"/><path d="m6.5 12.5 1 1"/><path d="m7 18 2.891 2.891"/><path d="M9 22c1.798-1.998 2.518-3.995 2.807-5.993"/></svg>',
     "wrench": '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>',
     "terminal": '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg>',
+    "activity": '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>',
 }
 
 HEALTH_META = {
@@ -165,6 +166,57 @@ def _render_remediations(remediations: List[Dict[str, Any]]) -> str:
     return "\n".join(cards)
 
 
+def _render_vembit_panel(vembit: Optional[Dict[str, Any]]) -> str:
+    if not vembit:
+        return '<div class="panel"><p class="muted">Vembit BTCUSD 텔레메트리 대기 중입니다.</p></div>'
+
+    acct = vembit.get("account") or {}
+    ticker = vembit.get("ticker") or {}
+    sig = vembit.get("signal") or {}
+    limits = vembit.get("risk_limits") or {}
+    paper = vembit.get("paper_stats") or {}
+    pol = vembit.get("policy") or {}
+
+    mode = vembit.get("execution_mode") or "PAPER_FALLBACK"
+    mode_badge = "badge-healthy" if mode == "LIVE_APPROVED" else ("badge-danger" if mode == "BLOCKED" else "badge-warn")
+    price = float(ticker.get("price") or 0.0)
+    chg = float(ticker.get("change24h") or 0.0)
+    chg_sign = "+" if chg >= 0 else ""
+
+    return f"""
+    <div class="kpi-grid" style="margin-bottom:14px;">
+      <article class="kpi-card">
+        <div class="kpi-label">Vembit BTCUSD 현재가</div>
+        <div class="kpi-value mono">${price:,.2f}</div>
+        <div class="kpi-sub mono">24h {chg_sign}{chg:.2f}% · 레짐 {_esc(sig.get('regime', '—'))}</div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-label">실행 모드 &amp; 계좌 잔고</div>
+        <div class="kpi-value mono">${float(acct.get('available', 0.0)):,.2f}</div>
+        <div class="kpi-sub"><span class="badge {mode_badge} mono">{_esc(mode)}</span></div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-label">최신 1h AI 시그널</div>
+        <div class="kpi-value accent mono">{_esc((sig.get('action') or 'hold').upper())}</div>
+        <div class="kpi-sub mono">신뢰도 {float(sig.get('confidence', 0.0)):.2f} · R:R {float(sig.get('rr_ratio', 0.0)):.2f}</div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-label">리스크 가드 &amp; 학습 세대</div>
+        <div class="kpi-value mono">Gen {int(pol.get('generation', 0))}</div>
+        <div class="kpi-sub mono">최대 {int(limits.get('policy_leverage', 3))}x · 한도 ${float(limits.get('policy_margin_usd', 10.0)):.0f} · 승 {int(paper.get('wins', 0))}/패 {int(paper.get('losses', 0))}</div>
+      </article>
+    </div>
+    <div class="panel">
+      <div class="remedy-top" style="margin-bottom:8px;">
+        <strong>실시간 판단 근거 &amp; SL/TP 설정</strong>
+        <span class="mono muted-sm">갱신: {_esc((vembit.get('updated_at_kst') or '')[:19].replace('T', ' '))} KST</span>
+      </div>
+      <p class="muted" style="margin-bottom:6px;">{_esc(vembit.get('execution_reason') or '')}</p>
+      <p class="mono muted-sm" style="margin:0;">{_esc(sig.get('reason') or '')} · SL=${_esc(sig.get('sl_price') or '—')} · TP=${_esc(sig.get('tp_price') or '—')} · 하드캡(≤{int(limits.get('hard_max_leverage', 5))}x / ≤${float(limits.get('hard_max_margin_usd', 50.0)):.0f} / SL·TP 필수)</p>
+    </div>
+    """
+
+
 def build_dashboard(
     telemetry: Dict[str, Any],
     policy: Dict[str, Any],
@@ -180,6 +232,13 @@ def build_dashboard(
     remediations = telemetry.get("remediations") or []
     learning = telemetry.get("learning_artifacts") or {}
     shortform_policy = learning.get("shortform_policy") or {}
+    vembit_btc = learning.get("vembit_btc")
+    vembit_state_file = SITE_ROOT / "autopilot" / "vembit-btc-autopilot" / "data" / "vembit_state.json"
+    if vembit_state_file.exists():
+        try:
+            vembit_btc = json.loads(vembit_state_file.read_text(encoding="utf-8"))
+        except Exception:
+            pass
 
     collected_utc = telemetry.get("collected_at_utc") or ""
     collected_kst = (telemetry.get("collected_at_kst") or "").replace("T", " ")[:19]
@@ -733,6 +792,11 @@ def build_dashboard(
           </div>
         </div>
       </div>
+    </section>
+
+    <section aria-labelledby="vembit-heading">
+      <h2 id="vembit-heading">{SVG_ICONS['activity']}<span>Vembit BTCUSD 자율 트레이딩 &amp; 리스크 가드</span></h2>
+      {_render_vembit_panel(vembit_btc)}
     </section>
 
     <section aria-labelledby="remedy-heading">

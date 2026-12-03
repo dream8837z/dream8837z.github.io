@@ -1,10 +1,10 @@
 {
-  "policy_version": 3,
-  "generation": 3,
-  "updated_at_kst": "2026-12-04T00:29:48+09:00",
-  "retry_backoff_sec": 80,
+  "policy_version": 4,
+  "generation": 4,
+  "updated_at_kst": "2026-12-04T00:38:15+09:00",
+  "retry_backoff_sec": 70,
   "stale_threshold_hours": 12,
-  "health_target_pct": 85.5,
+  "health_target_pct": 86.0,
   "evolution_cadence_hours": 6,
   "auto_degrade_on_oauth_error": true,
   "priority_remediation_order": [],
@@ -14,9 +14,9 @@
     "healthy_pipelines": 8,
     "attention_count": 0,
     "static_or_local_count": 7,
-    "pass_rate_recent_pct": 73.7,
-    "fleet_health_score": 84.2,
+    "pass_rate_recent_pct": 81.6,
+    "fleet_health_score": 89.0,
     "total_recent_runs_sampled": 38
   },
-  "last_rationale": "전체 클라우드 파이프라인 정상 → 백오프 80s 최적화 및 목표 건강도 85.5% 상향"
+  "last_rationale": "전체 클라우드 파이프라인 정상 → 백오프 70s 최적화 및 목표 건강도 86.0% 상향"
 }
