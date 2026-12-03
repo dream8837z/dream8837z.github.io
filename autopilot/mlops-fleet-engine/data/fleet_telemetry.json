@@ -1,36 +1,132 @@
 {
   "owner": "dream8837z",
-  "collected_at_utc": "2026-12-03T15:07:23+00:00",
-  "collected_at_kst": "2026-12-04T00:07:23+09:00",
+  "collected_at_utc": "2026-12-03T15:29:32+00:00",
+  "collected_at_kst": "2026-12-04T00:29:32+09:00",
   "api_mode": "live",
   "total_repos": 15,
   "repos": [
+    {
+      "name": "shopping_shorts_automation",
+      "full_name": "dream8837z/shopping_shorts_automation",
+      "private": true,
+      "fork": false,
+      "default_branch": "main",
+      "pushed_at": "2026-12-03T15:29:07Z",
+      "html_url": "https://github.com/dream8837z/shopping_shorts_automation",
+      "description": "",
+      "health": "HEALTHY",
+      "pass_rate_recent_pct": 40.0,
+      "latest_run": {
+        "id": 47138954139,
+        "name": "shorts-autopilot",
+        "status": "completed",
+        "conclusion": "success",
+        "event": "workflow_dispatch",
+        "created_at": "2026-12-03T15:28:26Z",
+        "html_url": "https://github.com/dream8837z/shopping_shorts_automation/actions/runs/47138954139"
+      },
+      "recent_runs": [
+        {
+          "id": 47138954139,
+          "name": "shorts-autopilot",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "workflow_dispatch",
+          "created_at": "2026-12-03T15:28:26Z",
+          "html_url": "https://github.com/dream8837z/shopping_shorts_automation/actions/runs/47138954139"
+        },
+        {
+          "id": 47138379424,
+          "name": "shorts-autopilot",
+          "status": "completed",
+          "conclusion": "failure",
+          "event": "workflow_dispatch",
+          "created_at": "2026-12-03T15:25:30Z",
+          "html_url": "https://github.com/dream8837z/shopping_shorts_automation/actions/runs/47138379424"
+        },
+        {
+          "id": 46933269565,
+          "name": "shorts-autopilot",
+          "status": "completed",
+          "conclusion": "failure",
+          "event": "schedule",
+          "created_at": "2026-12-02T17:25:56Z",
+          "html_url": "https://github.com/dream8837z/shopping_shorts_automation/actions/runs/46933269565"
+        },
+        {
+          "id": 46630391245,
+          "name": "shorts-autopilot",
+          "status": "completed",
+          "conclusion": "failure",
+          "event": "schedule",
+          "created_at": "2026-12-01T10:49:21Z",
+          "html_url": "https://github.com/dream8837z/shopping_shorts_automation/actions/runs/46630391245"
+        },
+        {
+          "id": 46353460781,
+          "name": "shorts-autopilot",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "schedule",
+          "created_at": "2026-11-30T04:28:18Z",
+          "html_url": "https://github.com/dream8837z/shopping_shorts_automation/actions/runs/46353460781"
+        }
+      ],
+      "telemetry_source": "live_api"
+    },
     {
       "name": "dream8837z.github.io",
       "full_name": "dream8837z/dream8837z.github.io",
       "private": false,
       "fork": false,
       "default_branch": "main",
-      "pushed_at": "2026-12-03T15:07:10Z",
+      "pushed_at": "2026-12-03T15:25:13Z",
       "html_url": "https://github.com/dream8837z/dream8837z.github.io",
       "description": "Unified 713+ page hub of free finance calculators, B2B Micro-SaaS web apps, and client-side developer & AI utilities.",
       "health": "HEALTHY",
-      "pass_rate_recent_pct": 40.0,
+      "pass_rate_recent_pct": 60.0,
       "latest_run": {
-        "id": 47134692317,
-        "name": "MLOps Fleet Telemetry, Self-Evolution & HQ Deploy (Every 6h)",
+        "id": 47138389119,
+        "name": "Daily Autonomous Cloud Autopilot & Promo (KST 09:00 — 24/365 PC-OFF)",
         "status": "in_progress",
         "conclusion": "",
         "event": "workflow_dispatch",
-        "created_at": "2026-12-03T15:07:14Z",
-        "html_url": "https://github.com/dream8837z/dream8837z.github.io/actions/runs/47134692317"
+        "created_at": "2026-12-03T15:25:34Z",
+        "html_url": "https://github.com/dream8837z/dream8837z.github.io/actions/runs/47138389119"
       },
       "recent_runs": [
         {
-          "id": 47134692317,
-          "name": "MLOps Fleet Telemetry, Self-Evolution & HQ Deploy (Every 6h)",
+          "id": 47138389119,
+          "name": "Daily Autonomous Cloud Autopilot & Promo (KST 09:00 — 24/365 PC-OFF)",
           "status": "in_progress",
           "conclusion": "",
+          "event": "workflow_dispatch",
+          "created_at": "2026-12-03T15:25:34Z",
+          "html_url": "https://github.com/dream8837z/dream8837z.github.io/actions/runs/47138389119"
+        },
+        {
+          "id": 47138327554,
+          "name": "pages build and deployment",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "dynamic",
+          "created_at": "2026-12-03T15:25:15Z",
+          "html_url": "https://github.com/dream8837z/dream8837z.github.io/actions/runs/47138327554"
+        },
+        {
+          "id": 47134749586,
+          "name": "pages build and deployment",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "dynamic",
+          "created_at": "2026-12-03T15:07:31Z",
+          "html_url": "https://github.com/dream8837z/dream8837z.github.io/actions/runs/47134749586"
+        },
+        {
+          "id": 47134692317,
+          "name": "MLOps Fleet Telemetry, Self-Evolution & HQ Deploy (Every 6h)",
+          "status": "completed",
+          "conclusion": "success",
           "event": "workflow_dispatch",
           "created_at": "2026-12-03T15:07:14Z",
           "html_url": "https://github.com/dream8837z/dream8837z.github.io/actions/runs/47134692317"
@@ -38,38 +134,11 @@
         {
           "id": 47134683845,
           "name": "pages build and deployment",
-          "status": "in_progress",
-          "conclusion": "",
+          "status": "completed",
+          "conclusion": "cancelled",
           "event": "dynamic",
           "created_at": "2026-12-03T15:07:12Z",
           "html_url": "https://github.com/dream8837z/dream8837z.github.io/actions/runs/47134683845"
-        },
-        {
-          "id": 47134216924,
-          "name": "Daily Autonomous Cloud Autopilot & Promo (KST 09:00 — 24/365 PC-OFF)",
-          "status": "in_progress",
-          "conclusion": "",
-          "event": "workflow_dispatch",
-          "created_at": "2026-12-03T15:04:53Z",
-          "html_url": "https://github.com/dream8837z/dream8837z.github.io/actions/runs/47134216924"
-        },
-        {
-          "id": 47134127066,
-          "name": "pages build and deployment",
-          "status": "completed",
-          "conclusion": "success",
-          "event": "dynamic",
-          "created_at": "2026-12-03T15:04:27Z",
-          "html_url": "https://github.com/dream8837z/dream8837z.github.io/actions/runs/47134127066"
-        },
-        {
-          "id": 47119123305,
-          "name": "pages build and deployment",
-          "status": "completed",
-          "conclusion": "success",
-          "event": "dynamic",
-          "created_at": "2026-12-03T13:45:48Z",
-          "html_url": "https://github.com/dream8837z/dream8837z.github.io/actions/runs/47119123305"
         }
       ],
       "telemetry_source": "live_api"
@@ -80,21 +149,30 @@
       "private": true,
       "fork": false,
       "default_branch": "main",
-      "pushed_at": "2026-12-03T10:40:01Z",
+      "pushed_at": "2026-12-03T15:03:25Z",
       "html_url": "https://github.com/dream8837z/youtube-shorts-autopilot",
       "description": "Remotion 30fps + Opus 5.5 + ElevenLabs Daily 4-Shorts Autopilot",
-      "health": "DEGRADED_AUTH",
+      "health": "HEALTHY",
       "pass_rate_recent_pct": 60.0,
       "latest_run": {
-        "id": 47088279563,
-        "name": "Daily 18:00 KST KakaoTalk Report",
-        "status": "completed",
-        "conclusion": "success",
-        "event": "schedule",
-        "created_at": "2026-12-03T10:39:47Z",
-        "html_url": "https://github.com/dream8837z/youtube-shorts-autopilot/actions/runs/47088279563"
+        "id": 47138398168,
+        "name": "Daily YouTube Shorts Autopilot (Remotion 30fps + Self-Improve)",
+        "status": "in_progress",
+        "conclusion": "",
+        "event": "workflow_dispatch",
+        "created_at": "2026-12-03T15:25:37Z",
+        "html_url": "https://github.com/dream8837z/youtube-shorts-autopilot/actions/runs/47138398168"
       },
       "recent_runs": [
+        {
+          "id": 47138398168,
+          "name": "Daily YouTube Shorts Autopilot (Remotion 30fps + Self-Improve)",
+          "status": "in_progress",
+          "conclusion": "",
+          "event": "workflow_dispatch",
+          "created_at": "2026-12-03T15:25:37Z",
+          "html_url": "https://github.com/dream8837z/youtube-shorts-autopilot/actions/runs/47138398168"
+        },
         {
           "id": 47088279563,
           "name": "Daily 18:00 KST KakaoTalk Report",
@@ -130,87 +208,9 @@
           "event": "schedule",
           "created_at": "2026-12-02T21:34:18Z",
           "html_url": "https://github.com/dream8837z/youtube-shorts-autopilot/actions/runs/46975751853"
-        },
-        {
-          "id": 46887863634,
-          "name": "Daily YouTube Shorts Autopilot (Remotion 30fps + Self-Improve)",
-          "status": "completed",
-          "conclusion": "failure",
-          "event": "schedule",
-          "created_at": "2026-12-02T13:05:53Z",
-          "html_url": "https://github.com/dream8837z/youtube-shorts-autopilot/actions/runs/46887863634"
         }
       ],
-      "telemetry_source": "cached_private_snapshot"
-    },
-    {
-      "name": "shopping_shorts_automation",
-      "full_name": "dream8837z/shopping_shorts_automation",
-      "private": true,
-      "fork": false,
-      "default_branch": "main",
-      "pushed_at": "2026-12-02T17:26:36Z",
-      "html_url": "https://github.com/dream8837z/shopping_shorts_automation",
-      "description": "",
-      "health": "DEGRADED_NETWORK",
-      "pass_rate_recent_pct": 20.0,
-      "latest_run": {
-        "id": 46933269565,
-        "name": "shorts-autopilot",
-        "status": "completed",
-        "conclusion": "failure",
-        "event": "schedule",
-        "created_at": "2026-12-02T17:25:56Z",
-        "html_url": "https://github.com/dream8837z/shopping_shorts_automation/actions/runs/46933269565"
-      },
-      "recent_runs": [
-        {
-          "id": 46933269565,
-          "name": "shorts-autopilot",
-          "status": "completed",
-          "conclusion": "failure",
-          "event": "schedule",
-          "created_at": "2026-12-02T17:25:56Z",
-          "html_url": "https://github.com/dream8837z/shopping_shorts_automation/actions/runs/46933269565"
-        },
-        {
-          "id": 46630391245,
-          "name": "shorts-autopilot",
-          "status": "completed",
-          "conclusion": "failure",
-          "event": "schedule",
-          "created_at": "2026-12-01T10:49:21Z",
-          "html_url": "https://github.com/dream8837z/shopping_shorts_automation/actions/runs/46630391245"
-        },
-        {
-          "id": 46353460781,
-          "name": "shorts-autopilot",
-          "status": "completed",
-          "conclusion": "success",
-          "event": "schedule",
-          "created_at": "2026-11-30T04:28:18Z",
-          "html_url": "https://github.com/dream8837z/shopping_shorts_automation/actions/runs/46353460781"
-        },
-        {
-          "id": 46346735512,
-          "name": "shorts-autopilot",
-          "status": "completed",
-          "conclusion": "failure",
-          "event": "schedule",
-          "created_at": "2026-11-30T03:23:08Z",
-          "html_url": "https://github.com/dream8837z/shopping_shorts_automation/actions/runs/46346735512"
-        },
-        {
-          "id": 46218438099,
-          "name": "shorts-autopilot",
-          "status": "completed",
-          "conclusion": "failure",
-          "event": "schedule",
-          "created_at": "2026-11-29T03:01:20Z",
-          "html_url": "https://github.com/dream8837z/shopping_shorts_automation/actions/runs/46218438099"
-        }
-      ],
-      "telemetry_source": "cached_private_snapshot"
+      "telemetry_source": "live_api"
     },
     {
       "name": "pseo-revenue-autopilot",
@@ -294,7 +294,7 @@
       "pass_rate_recent_pct": null,
       "latest_run": null,
       "recent_runs": [],
-      "telemetry_source": "cached_private_snapshot"
+      "telemetry_source": "live_api"
     },
     {
       "name": "hallelujah",
@@ -345,7 +345,7 @@
           "html_url": "https://github.com/dream8837z/hallelujah/actions/runs/46231407822"
         }
       ],
-      "telemetry_source": "cached_private_snapshot"
+      "telemetry_source": "live_api"
     },
     {
       "name": "devtool-ai-utility-autopilot",
@@ -498,7 +498,7 @@
       "pass_rate_recent_pct": null,
       "latest_run": null,
       "recent_runs": [],
-      "telemetry_source": "cached_private_snapshot"
+      "telemetry_source": "live_api"
     },
     {
       "name": "Claude-Main-Skill",
@@ -543,7 +543,7 @@
       "pass_rate_recent_pct": null,
       "latest_run": null,
       "recent_runs": [],
-      "telemetry_source": "cached_private_snapshot"
+      "telemetry_source": "live_api"
     },
     {
       "name": "mendatory_skill_claude",
@@ -645,26 +645,7 @@
       "telemetry_source": "live_api"
     }
   ],
-  "remediations": [
-    {
-      "repo": "youtube-shorts-autopilot",
-      "secret_name": "YOUTUBE_REFRESH_TOKEN / LLM_API",
-      "severity": "warn",
-      "category": "DEGRADED_AUTH",
-      "summary": "클라우드 쇼츠 업로드 단계에서 OAuth 또는 외부 API 오류가 간헐적으로 발생함.",
-      "action": "YOUTUBE_REFRESH_TOKEN 및 API 키 유효성 점검 후 GitHub Secrets 업데이트",
-      "secrets_url": "https://github.com/dream8837z/youtube-shorts-autopilot/settings/secrets/actions"
-    },
-    {
-      "repo": "shopping_shorts_automation",
-      "secret_name": "AUTOPILOT_ENV",
-      "severity": "danger",
-      "category": "DEGRADED_NETWORK",
-      "summary": "GitHub Actions 러너 IP가 프록시 LLM 엔드포인트(Cloudflare 403)에서 차단되고 YT_REFRESH_TOKEN이 만료됨.",
-      "action": "공식 Anthropic/OpenAI 엔드포인트 또는 허용된 API 키와 새 YT_REFRESH_TOKEN으로 AUTOPILOT_ENV 갱신",
-      "secrets_url": "https://github.com/dream8837z/shopping_shorts_automation/settings/secrets/actions"
-    }
-  ],
+  "remediations": [],
   "learning_artifacts": {
     "shortform_policy": {
       "policy_version": 14,
@@ -693,7 +674,26 @@
       "last_expert_summary": "[TR-2026-Q4-01] 2026 하반기 쇼츠/릴스 피드에서 4단어 이하 초단문 카라오케와 1.16x 속도가 3초 잔존율을 +14% 개선함."
     },
     "shortform_history_count": 13,
-    "youtube_shorts_generation": null,
-    "youtube_shorts_variant_stats": {}
+    "youtube_shorts_generation": 19,
+    "youtube_shorts_variant_stats": {
+      "loss_aversion": {
+        "runs": 6,
+        "avg_score": 73.03,
+        "live_views": 0,
+        "live_engagement_pct": 0.0
+      },
+      "empathetic_chat": {
+        "runs": 6,
+        "avg_score": 93.467,
+        "live_views": 40,
+        "live_engagement_pct": 0.0
+      },
+      "data_shock": {
+        "runs": 50,
+        "avg_score": 66.685,
+        "live_views": 0,
+        "live_engagement_pct": 0.0
+      }
+    }
   }
 }
