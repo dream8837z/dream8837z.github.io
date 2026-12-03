@@ -62,7 +62,7 @@ class TestBuildSite(unittest.TestCase):
                   "shopshorts-studio", "boring-marketing-studio/dashboard", "shortform-agency/studio"):
             self.assertFalse((self.site / p).exists(), p)
         for p in ("index.html", "404.html", "robots.txt", "ads.txt", ".nojekyll", "shortform-agency/index.html",
-                  "kaira-admath-autopilot/index.html", "assets/css/hub.css", "mlops-hq/index.html", ".site-hash"):
+                  "kaira-admath-autopilot/index.html", "assets/css/hub.css", "assets/og/hub.jpg", "mlops-hq/index.html", ".site-hash"):
             self.assertTrue((self.site / p).exists(), p)
 
     def test_limits(self):  # L-19

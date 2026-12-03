@@ -89,6 +89,15 @@ def ga4_block(mid: str) -> str:
             f'<script async src="https://www.googletagmanager.com/gtag/js?id={mid}"></script>')
 
 
+def og_key(path: str) -> str:
+    """V8: one of the 7 OG images from scripts/build_og.py per page type."""
+    fixed = {"/": "hub", "/about.html": "about", "/contact.html": "contact", "/privacy.html": "privacy",
+             "/shortform-agency/": "shortform", "/shortform-agency/blog/": "shortform-blog"}
+    if path in fixed:
+        return fixed[path]
+    return "shortform-guide" if path.startswith("/shortform-agency/") else "hub"
+
+
 def aff_href(fallback: str) -> str:
     for name in ("AFF_LINK_HUB_BOTTOM", "AFF_LINK_HUB"):
         v = env(name)
@@ -117,7 +126,10 @@ class Hub:
             out += [f'<link rel="canonical" href="{url}">', f'<meta property="og:type" content="{og_type}">',
                     '<meta property="og:site_name" content="핀툴랩">', '<meta property="og:locale" content="ko_KR">',
                     f'<meta property="og:title" content="{E(title)}">', f'<meta property="og:description" content="{E(desc)}">',
-                    f'<meta property="og:url" content="{url}">', '<meta name="twitter:card" content="summary">']
+                    f'<meta property="og:url" content="{url}">',
+                    f'<meta property="og:image" content="{self.origin}/assets/og/{og_key(path)}.jpg">',
+                    '<meta property="og:image:width" content="1200">', '<meta property="og:image:height" content="630">',
+                    '<meta name="twitter:card" content="summary_large_image">']
             v = verification()
             if v.get("naver"):
                 out.append(f'<meta name="naver-site-verification" content="{E(v["naver"])}">')

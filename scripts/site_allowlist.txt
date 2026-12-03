@@ -17,6 +17,7 @@ llms-full.txt
 shortformstudiopro2026indexnowkey.txt
 assets/css/
 assets/ds/
+assets/og/
 shortform-agency/
 !shortform-agency/studio/
 kaira-admath-autopilot/
