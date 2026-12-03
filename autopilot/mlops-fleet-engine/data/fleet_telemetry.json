@@ -8,12 +8,13 @@
   "repos": [
     {
       "name": "dream8837z.github.io",
-      "display_name": "FinToolLab 허브 · B2B 숏폼",
-      "role": "메인 수익 허브 · AI 컴퍼니 · B2B 에이전시 · 운영 현황",
+      "display_name": "FinToolLab 허브 · B2B 숏폼 · Vembit BTC",
+      "role": "메인 수익 허브 · AI 컴퍼니 · B2B 에이전시 · BTC 트레이딩 · MLOps HQ",
       "revenue_tags": [
         "AdSense",
         "Coupang",
-        "B2B Shortform"
+        "B2B Shortform",
+        "Vembit BTC"
       ],
       "deploy_url": "https://dream8837z.github.io/",
       "full_name": "dream8837z/dream8837z.github.io",
@@ -1056,12 +1057,27 @@
       "latency_ms": 47,
       "error": "<urlopen error [Errno -2] Name or service not known>",
       "checked_at_kst": "2026-12-04T00:59:35+09:00"
+    },
+    {
+      "name": "QUANT AUTOBOT v8.0 (Upbit · Binance)",
+      "url": "https://quant.hanbin.space/",
+      "repo": "external-quant-server",
+      "revenue_tags": [
+        "Upbit",
+        "Binance",
+        "Live Trading"
+      ],
+      "status_code": 200,
+      "ok": true,
+      "latency_ms": 843,
+      "error": "",
+      "checked_at_kst": "2026-12-04T00:59:36+09:00"
     }
   ],
   "diagnostics": [
     {
       "repo": "dream8837z.github.io",
-      "display_name": "FinToolLab 허브 · B2B 숏폼",
+      "display_name": "FinToolLab 허브 · B2B 숏폼 · Vembit BTC",
       "status": "OK",
       "workflow": "pages build and deployment",
       "failed_step": "—",
@@ -1152,7 +1168,12 @@
     "adsense_pub_id": "ca-pub-9014872001634608",
     "ga4_id": "G-J0Z7NXJMWJ",
     "coupang_id": "AF9272027",
-    "youtube_live_views": 40
+    "youtube_live_views": 40,
+    "exchanges": [
+      "Vembit (Live API)",
+      "Upbit (Connected)",
+      "Binance (Connected)"
+    ]
   },
   "learning_artifacts": {
     "shortform_policy": {
@@ -1259,8 +1280,113 @@
       }
     },
     "vembit_btc": {
-      "status": "ok",
-      "updated_at_utc": "2026-12-03T15:48:50+00:00"
+      "platform": "Vembit",
+      "symbol": "BTCUSD",
+      "updated_at_utc": "2026-12-03T15:48:50+00:00",
+      "updated_at_kst": "2026-12-04T00:48:50+09:00",
+      "live_enabled_flag": true,
+      "execution_mode": "PAPER_FALLBACK",
+      "execution_reason": "Account available balance ($0.00) below minimum margin ($1.00) — running paper learning mode",
+      "live_order_result": null,
+      "account": {
+        "cash": 0.0,
+        "equity": 0.0,
+        "available": 0.0,
+        "unrealisedPnl": 0.0,
+        "marginMode": "cross",
+        "openPositions": 0,
+        "tradingHalted": false,
+        "apiKeyName": "1",
+        "scopes": [
+          "read",
+          "trade"
+        ]
+      },
+      "ticker": {
+        "price": 54441.62015,
+        "change24h": -8.482467702534505,
+        "high24h": 60199.28,
+        "low24h": 50855.0,
+        "recent_closes": [
+          59757.05,
+          59565.89,
+          59406.87,
+          59804.01,
+          59650.79,
+          59171.02,
+          59208.87,
+          58934.71,
+          59261.8,
+          59519.79,
+          59311.6,
+          59378.47,
+          58704.01,
+          56836.31,
+          56997.46,
+          56177.54,
+          55909.1,
+          53038.51,
+          52920.65,
+          52513.21,
+          51430.55,
+          52485.55,
+          52840.06,
+          54440.77
+        ]
+      },
+      "signal": {
+        "action": "long",
+        "confidence": 0.63,
+        "entry_price": 54440.77,
+        "sl_price": 51947.37,
+        "tp_price": 58596.44,
+        "rr_ratio": 1.67,
+        "regime": "TREND_DOWN",
+        "indicators": {
+          "ema_fast": 53947.97,
+          "ema_slow": 55772.61,
+          "rsi_14": 28.02,
+          "atr_14": 1385.22,
+          "ema_spread_pct": -3.272
+        },
+        "reason": "Oversold RSI mean-reversion trigger (28.02 <= 32.0)"
+      },
+      "risk_limits": {
+        "hard_max_leverage": 5,
+        "hard_max_margin_usd": 50.0,
+        "policy_leverage": 3,
+        "policy_margin_usd": 10.0,
+        "sl_tp_mandatory": true
+      },
+      "paper_stats": {
+        "wins": 0,
+        "losses": 0,
+        "total_pnl_pct": 0.0,
+        "open_paper": {
+          "side": "long",
+          "entry_price": 54082.3,
+          "sl_price": 51588.96,
+          "tp_price": 58237.86,
+          "leverage": 3,
+          "opened_at_kst": "2026-12-04T00:36:56+09:00",
+          "age_cycles": 3
+        }
+      },
+      "policy": {
+        "policy_version": 5,
+        "generation": 4,
+        "updated_at_kst": "2026-12-04T00:48:50+09:00",
+        "ema_fast": 9,
+        "ema_slow": 21,
+        "rsi_low": 32.0,
+        "rsi_high": 68.0,
+        "atr_sl_mult": 1.8,
+        "atr_tp_mult": 3.0,
+        "min_confidence": 0.62,
+        "leverage": 3,
+        "margin_usd": 10.0,
+        "last_rationale": "초기/안정 구간(승률 0.0%, 표본 0건) — 안전 가드레일(3x, R:R 1.67) 유지"
+      }
     }
   }
 }

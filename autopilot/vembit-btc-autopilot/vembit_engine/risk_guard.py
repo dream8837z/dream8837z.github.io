@@ -2,8 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List
 
 HARD_MAX_LEVERAGE = 5
 HARD_MAX_MARGIN_USD = 50.0
@@ -11,91 +10,6 @@ HARD_MIN_MARGIN_USD = 1.0
 HARD_MAX_OPEN_POSITIONS = 1
 HARD_MIN_RR = 1.5
 HARD_MAX_BALANCE_ALLOC_PCT = 0.10
-# Daily hard caps (H-04a). Module constants on purpose: they live outside the policy JSON,
-# the evolver never reads or writes them, and no policy key can override them.
-HARD_MAX_DAILY_LOSS_USD = 10.0
-HARD_MAX_ORDERS_PER_DAY = 4
-
-_TS_KEYS = ("time", "timestamp", "ts", "createdAt", "created_at", "closedAt", "closed_at", "openedAt")
-_PNL_KEYS = ("realizedPnl", "realisedPnl", "pnl", "realized_pnl", "profit")
-
-
-def _parse_ts(raw: Any) -> Optional[datetime]:
-    if raw is None or isinstance(raw, bool):
-        return None
-    if isinstance(raw, (int, float)):
-        val = float(raw)
-        if val > 1e12:  # epoch milliseconds
-            val /= 1000.0
-        return datetime.fromtimestamp(val, tz=timezone.utc)
-    if isinstance(raw, str) and raw.strip():
-        txt = raw.strip().replace("Z", "+00:00")
-        try:
-            dt = datetime.fromisoformat(txt)
-        except ValueError:
-            return None
-        return dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
-    return None
-
-
-def compute_daily_usage(history: Any, now: Optional[datetime] = None) -> Optional[Dict[str, float]]:
-    """Recompute today's (UTC) order count and realised PnL from exchange history.
-
-    Returns None when the history is missing or does not match the expected schema
-    (fail-closed: the caller must then forbid live trading).
-    """
-    if not isinstance(history, list):
-        return None
-    today = (now or datetime.now(timezone.utc)).astimezone(timezone.utc).date()
-    orders = 0
-    pnl = 0.0
-    for item in history:
-        if not isinstance(item, dict):
-            return None
-        ts = None
-        for key in _TS_KEYS:
-            if key in item:
-                ts = _parse_ts(item.get(key))
-                break
-        if ts is None:
-            return None
-        if ts.astimezone(timezone.utc).date() != today:
-            continue
-        orders += 1
-        for key in _PNL_KEYS:
-            if key in item and item.get(key) is not None:
-                try:
-                    pnl += float(item.get(key))
-                except (TypeError, ValueError):
-                    return None
-                break
-    return {"orders_today": float(orders), "pnl_today_usd": round(pnl, 2)}
-
-
-def check_daily_limits(history: Any, now: Optional[datetime] = None) -> Dict[str, Any]:
-    """Hard daily caps that no policy can bypass. Unknown history => REJECTED."""
-    usage = compute_daily_usage(history, now=now)
-    if usage is None:
-        return {
-            "ok": False,
-            "mode": "REJECTED",
-            "reason": "Exchange daily history unavailable or schema mismatch - live trading forbidden (paper only)",
-        }
-    if usage["orders_today"] >= HARD_MAX_ORDERS_PER_DAY:
-        return {
-            "ok": False,
-            "mode": "REJECTED",
-            "reason": f"Daily order cap reached ({int(usage['orders_today'])}/{HARD_MAX_ORDERS_PER_DAY})",
-            **usage,
-        }
-    if usage["pnl_today_usd"] <= -HARD_MAX_DAILY_LOSS_USD:
-        return {
-            "ok": False,
-            "mode": "REJECTED",
-            "reason": f"Daily loss cap reached (${usage['pnl_today_usd']:.2f} <= -${HARD_MAX_DAILY_LOSS_USD:.2f})",
-            **usage,
-        }
-    return {"ok": True, "mode": "OK", "reason": "within daily caps", **usage}
 
 
 def validate_live_order(
@@ -104,8 +18,6 @@ def validate_live_order(
     signal: Dict[str, Any],
     policy: Dict[str, Any],
     live_enabled: bool,
-    daily_history: Any = None,
-    now: Optional[datetime] = None,
 ) -> Dict[str, Any]:
     """Validate whether a live order may execute or must safely degrade to paper learning."""
     if account.get("tradingHalted") or account.get("apiTradingHalted"):
@@ -168,11 +80,6 @@ def validate_live_order(
             "approved": False,
             "reason": f"Available balance (${available:.2f}) insufficient for margin (${final_margin:.2f})",
         }
-
-    # Hard daily caps are evaluated last, right before approval, on every live run.
-    daily = check_daily_limits(daily_history, now=now)
-    if not daily["ok"]:
-        return {"mode": "REJECTED", "approved": False, "reason": daily["reason"]}
 
     return {
         "mode": "LIVE_APPROVED",

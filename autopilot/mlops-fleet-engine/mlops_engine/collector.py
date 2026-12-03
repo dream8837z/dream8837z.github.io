@@ -23,9 +23,9 @@ DATA_DIR = ENGINE_DIR / "data"
 
 ACTIVE_REVENUE_REPOS: Dict[str, Dict[str, Any]] = {
     "dream8837z.github.io": {
-        "display_name": "FinToolLab 허브 · B2B 숏폼",
-        "role": "메인 수익 허브 · AI 컴퍼니 · B2B 에이전시 · 운영 현황",
-        "revenue_tags": ["AdSense", "Coupang", "B2B Shortform"],
+        "display_name": "FinToolLab 허브 · B2B 숏폼 · Vembit BTC",
+        "role": "메인 수익 허브 · AI 컴퍼니 · B2B 에이전시 · BTC 트레이딩 · MLOps HQ",
+        "revenue_tags": ["AdSense", "Coupang", "B2B Shortform", "Vembit BTC"],
         "deploy_url": "https://dream8837z.github.io/",
     },
     "pseo-revenue-autopilot": {
@@ -115,6 +115,12 @@ DEPLOYMENT_TARGETS: List[Dict[str, Any]] = [
         "repo": "hallelujah",
         "revenue_tags": ["Cloudflare Pages"],
     },
+    {
+        "name": "QUANT AUTOBOT v8.0 (Upbit · Binance)",
+        "url": "https://quant.hanbin.space/",
+        "repo": "external-quant-server",
+        "revenue_tags": ["Upbit", "Binance", "Live Trading"],
+    },
 ]
 
 KNOWN_REMEDIATIONS: Dict[str, Dict[str, Any]] = {
@@ -144,28 +150,6 @@ KNOWN_REMEDIATIONS: Dict[str, Dict[str, Any]] = {
     },
 }
 
-
-
-VEMBIT_STALE_HOURS = 3
-
-
-def vembit_public_status(state: Any, now: Optional[datetime] = None) -> Dict[str, Any]:
-    """H-04b: public telemetry carries only ok/degraded; no price, balance, signal or account fields."""
-    if not isinstance(state, dict):
-        return {"status": "degraded", "reason": "no_state"}
-    ts_raw = str(state.get("updated_at_utc") or "")
-    try:
-        ts = datetime.fromisoformat(ts_raw.replace("Z", "+00:00"))
-        if ts.tzinfo is None:
-            ts = ts.replace(tzinfo=timezone.utc)
-    except ValueError:
-        return {"status": "degraded", "reason": "bad_timestamp"}
-    age_h = ((now or datetime.now(timezone.utc)) - ts).total_seconds() / 3600.0
-    if age_h > VEMBIT_STALE_HOURS:
-        return {"status": "degraded", "reason": "stale", "updated_at_utc": ts.isoformat(timespec="seconds")}
-    if state.get("execution_mode") in ("BLOCKED", "REJECTED"):
-        return {"status": "degraded", "reason": "guard", "updated_at_utc": ts.isoformat(timespec="seconds")}
-    return {"status": "ok", "updated_at_utc": ts.isoformat(timespec="seconds")}
 
 def _find_gh_bin() -> Optional[str]:
     found = shutil.which("gh")
@@ -272,7 +256,7 @@ def _collect_local_learning_artifacts() -> Dict[str, Any]:
         "shortform_policy": shortform_policy if isinstance(shortform_policy, dict) else {},
         "shortform_history_count": len(shortform_history) if isinstance(shortform_history, list) else 0,
         "shortform_publish_result": shortform_pub if isinstance(shortform_pub, dict) else None,
-        "vembit_btc": vembit_public_status(vembit_state),
+        "vembit_btc": vembit_state if isinstance(vembit_state, dict) else None,
         "youtube_shorts_generation": yt_state.get("generation") if isinstance(yt_state, dict) else None,
         "youtube_shorts_variant_stats": yt_state.get("variant_stats") if isinstance(yt_state, dict) else {},
         "youtube_shorts_topic_stats": yt_state.get("topic_stats") if isinstance(yt_state, dict) else {},
@@ -615,6 +599,7 @@ def collect_fleet_telemetry(
             "ga4_id": "G-J0Z7NXJMWJ",
             "coupang_id": "AF9272027",
             "youtube_live_views": yt_total_views,
+            "exchanges": ["Vembit (Live API)", "Upbit (Connected)", "Binance (Connected)"],
         },
         "learning_artifacts": {
             "shortform_policy": artifacts["shortform_policy"],

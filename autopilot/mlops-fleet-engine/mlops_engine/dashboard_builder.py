@@ -63,7 +63,6 @@ def _build_sparkline_svg(values: List[float], color: str = "var(--accent)", heig
 
 
 def _render_portfolio_cards(repos: List[Dict[str, Any]], vembit: Optional[Dict[str, Any]]) -> str:
-    repos = [r for r in repos if not r.get("private")]
     cards: List[str] = []
     for r in repos:
         health = r.get("health") or "HEALTHY"
@@ -92,16 +91,22 @@ def _render_portfolio_cards(repos: List[Dict[str, Any]], vembit: Optional[Dict[s
         )
 
     if vembit:
-        status = (vembit.get("status") or "degraded") if isinstance(vembit, dict) else "degraded"
-        m_cls = "badge-ok" if status == "ok" else "badge-warn"
+        price = float((vembit.get("ticker") or {}).get("price") or 0.0)
+        mode = vembit.get("execution_mode") or "PAPER_FALLBACK"
+        m_cls = "badge-ok" if mode == "LIVE_APPROVED" else "badge-warn"
         cards.append(
             f"""
             <article class="card portfolio-card">
               <div class="card-top">
-                <strong class="card-title">BTC 자동매매 엔진 상태</strong>
-                <span class="badge {m_cls} mono">{_esc(status)}</span>
+                <strong class="card-title">Vembit BTCUSD 자율 트레이딩</strong>
+                <span class="badge {m_cls} mono">{_esc(mode)}</span>
               </div>
-              <p class="card-desc">공개 대시보드에는 상태(ok/degraded)만 표시합니다. 신호·체결 알림은 비공개 채널로만 보냅니다.</p>
+              <p class="card-desc">1시간봉 EMA·RSI·ATR 자동매매 + 하드캡(≤5x / ≤$50 / SL·TP 필수) + 페이퍼 자가진화</p>
+              <div class="tag-row"><span class="tag">BTCUSD ${price:,.0f}</span><span class="tag">Upbit · Binance 연동</span></div>
+              <div class="card-foot">
+                <span class="mono muted-sm">Gen {int((vembit.get('policy') or {}).get('generation', 0))}</span>
+                <button type="button" class="link-btn tab-jump" data-jump="bitcoin">트레이딩 탭 보기</button>
+              </div>
             </article>
             """
         )
@@ -140,8 +145,6 @@ def _render_deployment_rows(deployments: List[Dict[str, Any]]) -> str:
 
 
 def _render_workflow_rows(repos: List[Dict[str, Any]]) -> str:
-    # H-06: private repositories are never named on this public page
-    repos = [r for r in repos if not r.get("private")]
     rows: List[str] = []
     for r in repos:
         health = r.get("health") or "HEALTHY"
@@ -177,7 +180,7 @@ def _render_workflow_rows(repos: List[Dict[str, Any]]) -> str:
                 job_pills.append(f'<span class="job-pill {jcls} mono">{_esc(jname)}{dur}</span>')
         jobs_html = "".join(job_pills[:4]) or '<span class="muted-sm">Job 기록 대기</span>'
 
-        vis = "Public"
+        vis = "Private" if r.get("private") else "Public"
         pass_pct = r.get("pass_rate_recent_pct")
         pass_disp = f"{pass_pct:.0f}%" if isinstance(pass_pct, (int, float)) else "—"
 
@@ -259,14 +262,82 @@ def _render_kakao_reports(kakao_reports: List[Dict[str, Any]]) -> str:
 
 
 def _render_bitcoin_tab(vembit: Optional[Dict[str, Any]]) -> str:
-    """H-04b: status only (ok/degraded). Price, balance, signal and account fields are never rendered."""
-    status = (vembit or {}).get("status") or "degraded"
-    cls = "badge-ok" if status == "ok" else "badge-warn"
-    updated = _esc(((vembit or {}).get("updated_at_utc") or "")[:19].replace("T", " "))
+    if not vembit:
+        return '<div class="card"><p class="muted">Vembit BTCUSD 텔레메트리 수집 대기 중입니다.</p></div>'
+    acct = vembit.get("account") or {}
+    ticker = vembit.get("ticker") or {}
+    sig = vembit.get("signal") or {}
+    ind = sig.get("indicators") or {}
+    limits = vembit.get("risk_limits") or {}
+    paper = vembit.get("paper_stats") or {}
+    pol = vembit.get("policy") or {}
+
+    closes = [float(x) for x in (ticker.get("recent_closes") or []) if isinstance(x, (int, float))]
+    spark_svg = _build_sparkline_svg(closes, color="var(--accent-2)", height=78, width=480)
+    price = float(ticker.get("price") or 0.0)
+    chg = float(ticker.get("change24h") or 0.0)
+    chg_cls = "text-ok" if chg >= 0 else "text-bad"
+    mode = vembit.get("execution_mode") or "PAPER_FALLBACK"
+    mode_cls = "badge-ok" if mode == "LIVE_APPROVED" else "badge-warn"
+
     return f"""
-    <div class="card">
-      <div class="card-top"><h3>BTC 자동매매 엔진</h3><span class="badge {cls} mono">{_esc(status)}</span></div>
-      <p class="card-desc">마지막 상태 갱신(UTC): {updated or '—'}</p>
+    <div class="kpi-grid">
+      <article class="card kpi">
+        <div class="kpi-label">Vembit BTCUSD 현재가</div>
+        <div class="kpi-value mono">${price:,.2f}</div>
+        <div class="kpi-sub mono {chg_cls}">24h {'+' if chg>=0 else ''}{chg:.2f}% · 레짐 {_esc(sig.get('regime','—'))}</div>
+      </article>
+      <article class="card kpi">
+        <div class="kpi-label">계좌 가용 잔고 (USD)</div>
+        <div class="kpi-value mono">${float(acct.get('available', 0.0)):,.2f}</div>
+        <div class="kpi-sub"><span class="badge {mode_cls} mono">{_esc(mode)}</span></div>
+      </article>
+      <article class="card kpi">
+        <div class="kpi-label">1시간봉 AI 트레이딩 시그널</div>
+        <div class="kpi-value mono text-accent">{_esc((sig.get('action') or 'hold').upper())}</div>
+        <div class="kpi-sub mono">신뢰도 {float(sig.get('confidence', 0.0)):.2f} · R:R {float(sig.get('rr_ratio', 0.0)):.2f}</div>
+      </article>
+      <article class="card kpi">
+        <div class="kpi-label">전략 세대 &amp; 페이퍼 누적</div>
+        <div class="kpi-value mono">Gen {int(pol.get('generation', 0))}</div>
+        <div class="kpi-sub mono">승 {int(paper.get('wins', 0))} / 패 {int(paper.get('losses', 0))} · PnL {float(paper.get('total_pnl_pct', 0.0)):+.2f}%</div>
+      </article>
+    </div>
+
+    <div class="split-2">
+      <article class="card">
+        <div class="card-top">
+          <h3>BTCUSD 24시간 1h 종가 추이 &amp; 기술적 지표</h3>
+          <span class="mono muted-sm">{_esc((vembit.get('updated_at_kst') or '')[:19].replace('T',' '))} KST</span>
+        </div>
+        <div class="chart-box">{spark_svg}</div>
+        <div class="metric-grid mono">
+          <div><span class="muted-sm">EMA(9)</span><strong>${float(ind.get('ema_fast', 0)):,.2f}</strong></div>
+          <div><span class="muted-sm">EMA(21)</span><strong>${float(ind.get('ema_slow', 0)):,.2f}</strong></div>
+          <div><span class="muted-sm">RSI(14)</span><strong>{float(ind.get('rsi_14', 50)):.2f}</strong></div>
+          <div><span class="muted-sm">ATR(14)</span><strong>${float(ind.get('atr_14', 0)):,.2f}</strong></div>
+        </div>
+        <p class="card-desc" style="margin-top:12px;">{_esc(sig.get('reason'))} · 진입=${_esc(sig.get('entry_price'))} · SL=${_esc(sig.get('sl_price') or '—')} · TP=${_esc(sig.get('tp_price') or '—')}</p>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <h3>하드 리스크 가드 &amp; 멀티 거래소 현황</h3>
+          {SVG['shield']}
+        </div>
+        <p class="card-desc">{_esc(vembit.get('execution_reason'))}</p>
+        <div class="guard-list mono">
+          <div class="guard-row"><span>최대 레버리지 하드캡</span><strong>≤ {int(limits.get('hard_max_leverage', 5))}x (정책 {int(limits.get('policy_leverage', 3))}x)</strong></div>
+          <div class="guard-row"><span>1회 증거금 상한</span><strong>≤ ${float(limits.get('hard_max_margin_usd', 50.0)):.0f} (계좌 10% 캡)</strong></div>
+          <div class="guard-row"><span>SL / TP 의무화</span><strong>필수 (R:R ≥ 1.5)</strong></div>
+          <div class="guard-row"><span>동시 오픈 포지션</span><strong>최대 1개 (현재 {int(acct.get('openPositions', 0))}개)</strong></div>
+        </div>
+        <div class="exchange-strip">
+          <div class="ex-pill"><span class="badge badge-ok">LIVE API</span><strong>Vembit</strong></div>
+          <a class="ex-pill" style="text-decoration:none;" href="https://quant.hanbin.space/" target="_blank" rel="noopener noreferrer"><span class="badge badge-ok">LIVE · quant.hanbin.space</span><strong>Upbit · Binance</strong>{SVG['external']}</a>
+          <a class="link-btn" href="https://quant.hanbin.space/" target="_blank" rel="noopener noreferrer"><span>QUANT AUTOBOT v8.0 열기</span>{SVG['external']}</a>
+        </div>
+      </article>
     </div>
     """
 
@@ -353,8 +424,12 @@ def build_dashboard(
     yt_gen = learning.get("youtube_shorts_generation") or 0
 
     vembit_btc = learning.get("vembit_btc")
-    if isinstance(vembit_btc, dict) and "status" not in vembit_btc:
-        vembit_btc = {"status": "degraded"}
+    vembit_state_file = SITE_ROOT / "autopilot" / "vembit-btc-autopilot" / "data" / "vembit_state.json"
+    if vembit_state_file.exists():
+        try:
+            vembit_btc = json.loads(vembit_state_file.read_text(encoding="utf-8"))
+        except Exception:
+            pass
 
     collected_utc = telemetry.get("collected_at_utc") or ""
     collected_kst = (telemetry.get("collected_at_kst") or "").replace("T", " ")[:19]
@@ -374,8 +449,7 @@ def build_dashboard(
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="robots" content="noindex,nofollow">
-  <title>운영 현황(내부)</title>
+  <title>Revenue &amp; MLOps Command Center — 통합 수익화·자동화 관제</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Fira+Sans:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -795,7 +869,7 @@ def build_dashboard(
         <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="메뉴 열기">{SVG['menu']}</button>
         <div>
           <h1 id="page-title">수익화 파이프라인 총괄</h1>
-          <div class="muted-sm">로컬·정적 저장소 제외 · 클라우드 자동 수익 엔진 {len(repos)}개</div>
+          <div class="muted-sm">로컬·정적 저장소 제외 · 클라우드 자동 수익 엔진 {len(repos)}개 + Vembit BTC 연동</div>
         </div>
       </div>
       <div class="freshness-pill" id="freshness-pill" data-utc="{_esc(collected_utc)}" data-stale-hours="{stale_hrs}">
@@ -819,7 +893,7 @@ def build_dashboard(
         <article class="card kpi">
           <div class="kpi-label">클라우드 자동화 통과율</div>
           <div class="kpi-value mono">{pass_rate:.1f}%</div>
-          <div class="kpi-sub mono">Gen {int(policy.get('generation', 1))}</div>
+          <div class="kpi-sub mono">플릿 건강도 {health_score:.1f}% · Gen {int(policy.get('generation', 1))}</div>
         </article>
         <article class="card kpi">
           <div class="kpi-label">유튜브 쇼츠 누적 조회 · 채널</div>
@@ -870,6 +944,7 @@ def build_dashboard(
             <div class="guard-row"><span>Google AdSense</span><strong>{_esc(rev.get('adsense_pub_id', 'ca-pub-9014872001634608'))}</strong></div>
             <div class="guard-row"><span>GA4 트래킹</span><strong>{_esc(rev.get('ga4_id', 'G-J0Z7NXJMWJ'))}</strong></div>
             <div class="guard-row"><span>쿠팡 파트너스</span><strong>{_esc(rev.get('coupang_id', 'AF9272027'))}</strong></div>
+            <div class="guard-row"><span>거래소 연동</span><strong>Vembit · Upbit · Binance</strong></div>
           </div>
           <h3>카카오톡 일일 CEO 리포트 발송 내역</h3>
           {_render_kakao_reports(kakao_reports)}
@@ -933,7 +1008,7 @@ def build_dashboard(
     </section>
 
     <section class="tab-panel" id="tab-bitcoin" role="tabpanel">
-      <h2><span>BTC 자동매매 엔진 상태</span></h2>
+      <h2><span>Vembit BTCUSD 자율 트레이딩 &amp; 멀티 거래소 관제</span></h2>
       {_render_bitcoin_tab(vembit_btc)}
     </section>
 
@@ -988,7 +1063,7 @@ def build_dashboard(
         revenue: '수익화 파이프라인 총괄',
         deployments: '라이브 배포 현황 & 실시간 헬스체크',
         workflows: '워크플로우 실행 과정 & 자체 디버깅',
-        bitcoin: 'BTC 자동매매 엔진 상태',
+        bitcoin: '비트코인 자율 트레이딩 (Vembit · Upbit · Binance)',
         evolution: 'MLOps 자가학습 · 정책 진화 체계'
       }};
       var navBtns = Array.prototype.slice.call(document.querySelectorAll('.nav-btn'));

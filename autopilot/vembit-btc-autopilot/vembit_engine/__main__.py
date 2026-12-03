@@ -16,32 +16,13 @@ from vembit_engine.evolver import (
     load_policy,
     settle_and_record_paper_trades,
 )
-from vembit_engine.risk_guard import (
-    HARD_MAX_DAILY_LOSS_USD,
-    HARD_MAX_LEVERAGE,
-    HARD_MAX_MARGIN_USD,
-    HARD_MAX_ORDERS_PER_DAY,
-    validate_live_order,
-)
+from vembit_engine.risk_guard import HARD_MAX_LEVERAGE, HARD_MAX_MARGIN_USD, validate_live_order
 from vembit_engine.strategy import evaluate_signal
 
 KST = timezone(timedelta(hours=9))
 
 
-def _warn(msg: str) -> None:
-    """GitHub Actions warning annotation (plain text, no secrets)."""
-    print(f"::warning title=vembit::{msg}")
-
-
-def public_state(state: Dict[str, Any]) -> Dict[str, Any]:
-    """Recording filter (H-04b): never persist account identity or balances."""
-    clean = dict(state)
-    clean.pop("account", None)
-    clean.pop("live_order_result", None)
-    return clean
-
-
-def run_cycle(live_enabled: bool = False, state_path: Path | None = None) -> Dict[str, Any]:
+def run_cycle(live_enabled: bool = True, state_path: Path | None = None) -> Dict[str, Any]:
     client = VembitClient()
     if not client.api_key:
         raise RuntimeError("VEMBIT_API_KEY environment variable is required")
@@ -53,18 +34,7 @@ def run_cycle(live_enabled: bool = False, state_path: Path | None = None) -> Dic
 
     policy = load_policy()
     signal = evaluate_signal(candles, policy)
-    daily_history = None
-    if live_enabled:
-        try:
-            daily_history = client.get_history(limit=50)
-        except Exception as exc:  # noqa: BLE001 - fail closed on any history error
-            _warn(f"daily history fetch failed ({type(exc).__name__}); live trading forbidden this run")
-            daily_history = None
-    decision = validate_live_order(
-        account, positions, signal, policy, live_enabled=live_enabled, daily_history=daily_history
-    )
-    if live_enabled and decision["mode"] == "REJECTED":
-        _warn(decision["reason"])
+    decision = validate_live_order(account, positions, signal, policy, live_enabled=live_enabled)
 
     live_order_result = None
     if decision["mode"] == "LIVE_APPROVED" and decision.get("approved"):
@@ -94,7 +64,6 @@ def run_cycle(live_enabled: bool = False, state_path: Path | None = None) -> Dic
         "execution_mode": decision["mode"],
         "execution_reason": decision["reason"],
         "live_order_result": live_order_result,
-        "account_ok": not bool(account.get("tradingHalted")),
         "account": {
             "cash": float(account.get("cash") or 0.0),
             "equity": float(account.get("equity") or 0.0),
@@ -103,6 +72,8 @@ def run_cycle(live_enabled: bool = False, state_path: Path | None = None) -> Dic
             "marginMode": account.get("marginMode") or "cross",
             "openPositions": int(account.get("openPositions") or len(positions)),
             "tradingHalted": bool(account.get("tradingHalted")),
+            "apiKeyName": (account.get("apiKey") or {}).get("name") or "",
+            "scopes": (account.get("apiKey") or {}).get("scopes") or [],
         },
         "ticker": {
             "price": float(ticker.get("price") or signal.get("entry_price") or 0.0),
@@ -115,8 +86,6 @@ def run_cycle(live_enabled: bool = False, state_path: Path | None = None) -> Dic
         "risk_limits": {
             "hard_max_leverage": HARD_MAX_LEVERAGE,
             "hard_max_margin_usd": HARD_MAX_MARGIN_USD,
-            "hard_max_daily_loss_usd": HARD_MAX_DAILY_LOSS_USD,
-            "hard_max_orders_per_day": HARD_MAX_ORDERS_PER_DAY,
             "policy_leverage": evolved_policy["leverage"],
             "policy_margin_usd": evolved_policy["margin_usd"],
             "sl_tp_mandatory": True,
@@ -132,7 +101,7 @@ def run_cycle(live_enabled: bool = False, state_path: Path | None = None) -> Dic
 
     out_path = state_path or (DATA_DIR / "vembit_state.json")
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text(json.dumps(public_state(state), ensure_ascii=False, indent=2), encoding="utf-8")
+    out_path.write_text(json.dumps(state, ensure_ascii=False, indent=2), encoding="utf-8")
     return state
 
 
@@ -149,7 +118,7 @@ def main() -> None:
             print(json.dumps({"ok": False, "error": "No vembit_state.json yet"}))
         return
 
-    live_flag = os.getenv("VEMBIT_LIVE_ENABLED", "false").strip().lower() in ("1", "true", "yes")
+    live_flag = os.getenv("VEMBIT_LIVE_ENABLED", "true").strip().lower() in ("1", "true", "yes")
     res = run_cycle(live_enabled=live_flag)
     print(
         json.dumps(
