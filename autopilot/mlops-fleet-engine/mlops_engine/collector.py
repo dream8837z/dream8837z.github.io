@@ -115,6 +115,12 @@ DEPLOYMENT_TARGETS: List[Dict[str, Any]] = [
         "repo": "hallelujah",
         "revenue_tags": ["Cloudflare Pages"],
     },
+    {
+        "name": "QUANT AUTOBOT v8.0 (Upbit · Binance)",
+        "url": "https://quant.hanbin.space/",
+        "repo": "external-quant-server",
+        "revenue_tags": ["Upbit", "Binance", "Live Trading"],
+    },
 ]
 
 KNOWN_REMEDIATIONS: Dict[str, Dict[str, Any]] = {

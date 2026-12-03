@@ -334,8 +334,8 @@ def _render_bitcoin_tab(vembit: Optional[Dict[str, Any]]) -> str:
         </div>
         <div class="exchange-strip">
           <div class="ex-pill"><span class="badge badge-ok">LIVE API</span><strong>Vembit</strong></div>
-          <div class="ex-pill"><span class="badge badge-ok">CONNECTED</span><strong>Upbit</strong></div>
-          <div class="ex-pill"><span class="badge badge-ok">CONNECTED</span><strong>Binance</strong></div>
+          <a class="ex-pill" style="text-decoration:none;" href="https://quant.hanbin.space/" target="_blank" rel="noopener noreferrer"><span class="badge badge-ok">LIVE · quant.hanbin.space</span><strong>Upbit · Binance</strong>{SVG['external']}</a>
+          <a class="link-btn" href="https://quant.hanbin.space/" target="_blank" rel="noopener noreferrer"><span>QUANT AUTOBOT v8.0 열기</span>{SVG['external']}</a>
         </div>
       </article>
     </div>
