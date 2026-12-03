@@ -2,8 +2,8 @@ name: Daily Cloud Autopilot and Promo
 
 on:
   schedule:
-    # KST 09:00 / 17:00 / 01:00 (UTC 00, 08, 16). Minute change to avoid :00 is H-18 (later bundle).
-    - cron: "0 0,8,16 * * *"
+    # KST 09:17 / 17:17 / 01:17 (UTC 00, 08, 16 at :17; minute off :00/:30, H-18).
+    - cron: "17 0,8,16 * * *"
   workflow_dispatch:
     inputs:
       dry_run:
@@ -24,8 +24,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
           cache: "pip"
@@ -37,7 +37,7 @@ jobs:
         run: |
           python -m company_engine run
           python -m unittest discover -s tests -t . -v
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: ai-company-daily-output
           path: |
@@ -56,10 +56,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           fetch-depth: 0
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
           cache: "pip"
@@ -117,7 +117,7 @@ jobs:
           esac
           if [ "$PROMO_OUTCOME" != "success" ]; then echo "::warning title=promo::promo dispatch $PROMO_OUTCOME"; fi
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         if: always()
         with:
           name: token_health
@@ -125,7 +125,7 @@ jobs:
           retention-days: 14
 
       - name: Restore safe_push drop counter
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v5
         with:
           path: ${{ runner.temp }}/ygg-drops
           key: ygg-drops-daily_autopilot_cloud-${{ github.run_id }}
@@ -154,12 +154,12 @@ jobs:
 
       - name: Save safe_push drop counter
         if: always()
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v5
         with:
           path: ${{ runner.temp }}/ygg-drops
           key: ygg-drops-daily_autopilot_cloud-${{ github.run_id }}
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         if: always()
         with:
           name: shortform-agency-daily-deliverables

@@ -14,9 +14,10 @@ class TestWorkflowTimeouts(unittest.TestCase):
                 self.assertLessEqual(int(t), 90, f"{name}:{job_id}")
 
     def test_own_concurrency_group(self):
+        pages = {"pages_artifact_deploy.yml", "rollback_deploy.yml"}  # H-20: shared `pages` group
         for name in all_workflows():
             c = load(name)["concurrency"]
-            self.assertEqual(c["group"], "${{ github.workflow }}", name)
+            self.assertEqual(c["group"], "pages" if name in pages else "${{ github.workflow }}", name)
             self.assertFalse(c["cancel-in-progress"], name)
 
     def test_paused_switch(self):
