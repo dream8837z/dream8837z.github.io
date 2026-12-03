@@ -1,7 +1,7 @@
 {
   "owner": "dream8837z",
-  "collected_at_utc": "2026-12-03T15:02:06+00:00",
-  "collected_at_kst": "2026-12-04T00:02:06+09:00",
+  "collected_at_utc": "2026-12-03T15:07:23+00:00",
+  "collected_at_kst": "2026-12-04T00:07:23+09:00",
   "api_mode": "live",
   "total_repos": 15,
   "repos": [
@@ -11,21 +11,57 @@
       "private": false,
       "fork": false,
       "default_branch": "main",
-      "pushed_at": "2026-12-03T13:45:47Z",
+      "pushed_at": "2026-12-03T15:07:10Z",
       "html_url": "https://github.com/dream8837z/dream8837z.github.io",
       "description": "Unified 713+ page hub of free finance calculators, B2B Micro-SaaS web apps, and client-side developer & AI utilities.",
-      "health": "DEGRADED_AUTH",
-      "pass_rate_recent_pct": 80.0,
+      "health": "HEALTHY",
+      "pass_rate_recent_pct": 40.0,
       "latest_run": {
-        "id": 47119123305,
-        "name": "pages build and deployment",
-        "status": "completed",
-        "conclusion": "success",
-        "event": "dynamic",
-        "created_at": "2026-12-03T13:45:48Z",
-        "html_url": "https://github.com/dream8837z/dream8837z.github.io/actions/runs/47119123305"
+        "id": 47134692317,
+        "name": "MLOps Fleet Telemetry, Self-Evolution & HQ Deploy (Every 6h)",
+        "status": "in_progress",
+        "conclusion": "",
+        "event": "workflow_dispatch",
+        "created_at": "2026-12-03T15:07:14Z",
+        "html_url": "https://github.com/dream8837z/dream8837z.github.io/actions/runs/47134692317"
       },
       "recent_runs": [
+        {
+          "id": 47134692317,
+          "name": "MLOps Fleet Telemetry, Self-Evolution & HQ Deploy (Every 6h)",
+          "status": "in_progress",
+          "conclusion": "",
+          "event": "workflow_dispatch",
+          "created_at": "2026-12-03T15:07:14Z",
+          "html_url": "https://github.com/dream8837z/dream8837z.github.io/actions/runs/47134692317"
+        },
+        {
+          "id": 47134683845,
+          "name": "pages build and deployment",
+          "status": "in_progress",
+          "conclusion": "",
+          "event": "dynamic",
+          "created_at": "2026-12-03T15:07:12Z",
+          "html_url": "https://github.com/dream8837z/dream8837z.github.io/actions/runs/47134683845"
+        },
+        {
+          "id": 47134216924,
+          "name": "Daily Autonomous Cloud Autopilot & Promo (KST 09:00 — 24/365 PC-OFF)",
+          "status": "in_progress",
+          "conclusion": "",
+          "event": "workflow_dispatch",
+          "created_at": "2026-12-03T15:04:53Z",
+          "html_url": "https://github.com/dream8837z/dream8837z.github.io/actions/runs/47134216924"
+        },
+        {
+          "id": 47134127066,
+          "name": "pages build and deployment",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "dynamic",
+          "created_at": "2026-12-03T15:04:27Z",
+          "html_url": "https://github.com/dream8837z/dream8837z.github.io/actions/runs/47134127066"
+        },
         {
           "id": 47119123305,
           "name": "pages build and deployment",
@@ -34,42 +70,6 @@
           "event": "dynamic",
           "created_at": "2026-12-03T13:45:48Z",
           "html_url": "https://github.com/dream8837z/dream8837z.github.io/actions/runs/47119123305"
-        },
-        {
-          "id": 47119074182,
-          "name": "Periodic External-Expert Self-Evolution & Upgrade (Mon/Thu KST 08:30)",
-          "status": "completed",
-          "conclusion": "success",
-          "event": "schedule",
-          "created_at": "2026-12-03T13:45:31Z",
-          "html_url": "https://github.com/dream8837z/dream8837z.github.io/actions/runs/47119074182"
-        },
-        {
-          "id": 47093278011,
-          "name": "Daily 18:00 KST KakaoTalk Executive Report (24/365 PC-OFF)",
-          "status": "completed",
-          "conclusion": "success",
-          "event": "schedule",
-          "created_at": "2026-12-03T11:10:12Z",
-          "html_url": "https://github.com/dream8837z/dream8837z.github.io/actions/runs/47093278011"
-        },
-        {
-          "id": 46890901644,
-          "name": "Daily Autonomous Cloud Autopilot & Promo (KST 09:00 — 24/365 PC-OFF)",
-          "status": "completed",
-          "conclusion": "failure",
-          "event": "schedule",
-          "created_at": "2026-12-02T13:23:11Z",
-          "html_url": "https://github.com/dream8837z/dream8837z.github.io/actions/runs/46890901644"
-        },
-        {
-          "id": 46850136500,
-          "name": "pages build and deployment",
-          "status": "completed",
-          "conclusion": "success",
-          "event": "dynamic",
-          "created_at": "2026-12-02T09:21:16Z",
-          "html_url": "https://github.com/dream8837z/dream8837z.github.io/actions/runs/46850136500"
         }
       ],
       "telemetry_source": "live_api"
@@ -141,7 +141,7 @@
           "html_url": "https://github.com/dream8837z/youtube-shorts-autopilot/actions/runs/46887863634"
         }
       ],
-      "telemetry_source": "live_api"
+      "telemetry_source": "cached_private_snapshot"
     },
     {
       "name": "shopping_shorts_automation",
@@ -210,7 +210,7 @@
           "html_url": "https://github.com/dream8837z/shopping_shorts_automation/actions/runs/46218438099"
         }
       ],
-      "telemetry_source": "live_api"
+      "telemetry_source": "cached_private_snapshot"
     },
     {
       "name": "pseo-revenue-autopilot",
@@ -294,7 +294,7 @@
       "pass_rate_recent_pct": null,
       "latest_run": null,
       "recent_runs": [],
-      "telemetry_source": "live_api"
+      "telemetry_source": "cached_private_snapshot"
     },
     {
       "name": "hallelujah",
@@ -345,7 +345,7 @@
           "html_url": "https://github.com/dream8837z/hallelujah/actions/runs/46231407822"
         }
       ],
-      "telemetry_source": "live_api"
+      "telemetry_source": "cached_private_snapshot"
     },
     {
       "name": "devtool-ai-utility-autopilot",
@@ -498,7 +498,7 @@
       "pass_rate_recent_pct": null,
       "latest_run": null,
       "recent_runs": [],
-      "telemetry_source": "live_api"
+      "telemetry_source": "cached_private_snapshot"
     },
     {
       "name": "Claude-Main-Skill",
@@ -543,7 +543,7 @@
       "pass_rate_recent_pct": null,
       "latest_run": null,
       "recent_runs": [],
-      "telemetry_source": "live_api"
+      "telemetry_source": "cached_private_snapshot"
     },
     {
       "name": "mendatory_skill_claude",
@@ -647,15 +647,6 @@
   ],
   "remediations": [
     {
-      "repo": "dream8837z.github.io",
-      "secret_name": "YOUTUBE_REFRESH_TOKEN",
-      "severity": "warn",
-      "category": "DEGRADED_AUTH",
-      "summary": "유튜브 OAuth2 Refresh Token 만료(HTTP 400). 블로그·SEO 배포는 정상 동작하도록 격리됨.",
-      "action": "Google OAuth Playground 또는 로컬 oauth_setup으로 새 YOUTUBE_REFRESH_TOKEN 발급 후 Secret 갱신",
-      "secrets_url": "https://github.com/dream8837z/dream8837z.github.io/settings/secrets/actions"
-    },
-    {
       "repo": "youtube-shorts-autopilot",
       "secret_name": "YOUTUBE_REFRESH_TOKEN / LLM_API",
       "severity": "warn",
@@ -702,26 +693,7 @@
       "last_expert_summary": "[TR-2026-Q4-01] 2026 하반기 쇼츠/릴스 피드에서 4단어 이하 초단문 카라오케와 1.16x 속도가 3초 잔존율을 +14% 개선함."
     },
     "shortform_history_count": 13,
-    "youtube_shorts_generation": 19,
-    "youtube_shorts_variant_stats": {
-      "loss_aversion": {
-        "runs": 6,
-        "avg_score": 73.03,
-        "live_views": 0,
-        "live_engagement_pct": 0.0
-      },
-      "empathetic_chat": {
-        "runs": 6,
-        "avg_score": 93.467,
-        "live_views": 40,
-        "live_engagement_pct": 0.0
-      },
-      "data_shock": {
-        "runs": 50,
-        "avg_score": 66.685,
-        "live_views": 0,
-        "live_engagement_pct": 0.0
-      }
-    }
+    "youtube_shorts_generation": null,
+    "youtube_shorts_variant_stats": {}
   }
 }
