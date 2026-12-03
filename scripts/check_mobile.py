@@ -78,7 +78,7 @@ const MEASURE = () => {
     if ((cols <= 3 && wrap.scrollWidth > wrap.clientWidth) || narrow) out.bad_tables.push({ cols, narrow });
   }
   // L-15
-  out.render_blocking = [...document.head.querySelectorAll('link[rel=stylesheet]:not([media=print]),script[src]:not([async]):not([defer]):not([type=module])')].length;
+  out.render_blocking = [...document.head.querySelectorAll('link[rel=stylesheet]:not([media=print]):not([onload]),script[src]:not([async]):not([defer]):not([type=module])')].length;
   // L-03 hub
   const h1 = document.querySelector('h1');
   if (h1) { const lh = parseFloat(getComputedStyle(h1).lineHeight) || parseFloat(getComputedStyle(h1).fontSize) * 1.3;

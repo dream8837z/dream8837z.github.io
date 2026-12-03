@@ -1,0 +1,10 @@
+[
+  {"t": "연봉 실수령액 계산기", "u": "/pseo-revenue-autopilot/salary/", "c": "연봉·세금", "site": "pseo", "lang": "ko"},
+  {"t": "주택담보대출 이자 계산기", "u": "/pseo-revenue-autopilot/loan/mortgage/", "c": "대출", "site": "pseo", "lang": "ko"},
+  {"t": "전세자금대출 이자 계산기", "u": "/pseo-revenue-autopilot/loan/jeonse/", "c": "대출", "site": "pseo", "lang": "ko"},
+  {"t": "예금 이자 계산기", "u": "/pseo-revenue-autopilot/deposit/", "c": "예적금·투자", "site": "pseo", "lang": "ko"},
+  {"t": "적금 이자 계산기", "u": "/pseo-revenue-autopilot/saving/", "c": "예적금·투자", "site": "pseo", "lang": "ko"},
+  {"t": "퇴직금 계산기", "u": "/pseo-revenue-autopilot/severance/", "c": "연봉·세금", "site": "pseo", "lang": "ko"},
+  {"t": "JSON formatter", "u": "/devtool-ai-utility-autopilot/json-formatter/", "c": "", "site": "devtool", "lang": "en"},
+  {"t": "Dividend calculator", "u": "/passive-income-microsaas-autopilot/dividend/", "c": "", "site": "microsaas", "lang": "en"}
+]

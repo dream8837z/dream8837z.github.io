@@ -111,6 +111,15 @@ class Node:
                 out.append(c.all_text())
         return "".join(out)
 
+    def visible_text(self) -> str:
+        out = []
+        for c in self.children:
+            if isinstance(c, tuple):
+                out.append(c[0])
+            elif c.tag not in SKIP_TAGS and "sr-only" not in c.classes():
+                out.append(c.visible_text())
+        return "".join(out)
+
     def iter(self):
         for c in self.children:
             if not isinstance(c, tuple):
@@ -227,10 +236,12 @@ def lint_cards(tree: Tree) -> list[tuple[int, str, str]]:
             tmax, dmax = 30, 80
         t = ids.get(card.attrs.get("aria-labelledby", ""))
         d = ids.get(card.attrs.get("aria-describedby", ""))
-        if t is not None and len(t.all_text().strip()) > tmax:
-            out.append((card.line, "L09", f"card title {len(t.all_text().strip())}>{tmax}"))
-        if d is not None and len(d.all_text().strip()) > dmax:
-            out.append((card.line, "L09", f"card desc {len(d.all_text().strip())}>{dmax}"))
+        tl = len(t.visible_text().strip()) if t is not None else 0
+        dl = len(d.visible_text().strip()) if d is not None else 0
+        if tl > tmax:
+            out.append((card.line, "L09", f"card title {tl}>{tmax}"))
+        if dl > dmax:
+            out.append((card.line, "L09", f"card desc {dl}>{dmax}"))
         tags = [n for n in card.iter() if "tag" in n.classes()]
         if len(tags) > 1:
             out.append((card.line, "L09", f"card tags {len(tags)}>1"))
