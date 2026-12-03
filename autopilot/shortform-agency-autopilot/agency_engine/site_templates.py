@@ -164,11 +164,17 @@ class ShortformSite:
         return (f'<nav class="ygg-breadcrumb" aria-label="현재 위치"><ol>{li}</ol>'
                 f'<a class="bc-mobile" href="{E(up_h)}" data-hit>&lsaquo; {E(up_t)}</a></nav>')
 
+    def published(self, cutoff: str = "") -> List[Dict[str, Any]]:
+        """H-11: topics with a body whose publish_on is on or before cutoff (default: matrix `updated`), oldest first."""
+        cutoff = cutoff or self.matrix.get("updated") or ""
+        topics = [t for t in self.matrix.get("topics", []) if t.get("sections") and t.get("publish_on", "") <= cutoff]
+        return sorted(topics, key=lambda t: t.get("publish_on", ""))
+
     def topic_url(self, slug: str) -> str:
         return f"{PUBLIC_PATH}blog/{slug}.html"
 
     # -- landing (H-12) ----------------------------------------------------------------------------------------
-    def landing(self) -> str:
+    def landing(self, cutoff: str = "") -> str:
         verts = "".join(
             f'<section class="sf-vert" data-vertical="{k}" aria-labelledby="v-{k}"><h3 id="v-{k}">{E(label)}</h3>'
             f'<p>{E(text)}</p><p><a class="sf-link" href="magnets/{k}-hooks-kit.html">{E(MAGNETS[k][0])} 보기</a></p></section>'
@@ -179,7 +185,7 @@ class ShortformSite:
             portfolio = (f'<section class="sf-sec" id="portfolio" aria-labelledby="pf-h"><h2 id="pf-h">제작 사례</h2>'
                          f'<ul class="sf-list">{items}</ul></section>')
         guides = "".join(f'<li><a href="{E(self.topic_url(t["slug"]))}">{E(t["title"])}</a></li>'
-                         for t in self.matrix.get("topics", []) if t.get("sections"))
+                         for t in self.published(cutoff)[-4:])
         body = f"""<main id="main" class="wrap">
 {self._crumb([("핀툴랩", "/"), ("숏폼랩", PUBLIC_PATH)])}
 <section class="hero" aria-labelledby="sf-h1">
@@ -266,9 +272,9 @@ class ShortformSite:
         return self._page(f"{topic['title']} | 숏폼랩", topic["description"], f"{PUBLIC_PATH}blog/{old_slug}.html", body,
                           canonical=self.hub.origin + target)
 
-    def blog_index(self) -> str:
+    def blog_index(self, cutoff: str = "") -> str:
         items = "".join(f'<li><a href="{E(t["slug"])}.html">{E(t["title"])}</a></li>'
-                        for t in self.matrix.get("topics", []) if t.get("sections"))
+                        for t in reversed(self.published(cutoff)))
         body = f"""<main id="main" class="wrap page">
 {self._crumb([("핀툴랩", "/"), ("숏폼랩", PUBLIC_PATH), ("가이드", "")])}
 <h1>업종별 숏폼 가이드</h1>
@@ -278,21 +284,26 @@ class ShortformSite:
         return self._page("업종별 숏폼 가이드 | 숏폼랩", "병원, 법률, 강의, 동네 가게 숏폼을 만들 때 확인할 내용을 업종별로 모았어요.",
                           f"{PUBLIC_PATH}blog/", body)
 
-    def sitemap(self, lastmod: str) -> str:
-        urls = [PUBLIC_PATH, PUBLIC_PATH + "blog/"]
-        urls += [self.topic_url(t["slug"]) for t in self.matrix.get("topics", []) if t.get("sections")]
-        urls += [f"{PUBLIC_PATH}magnets/{k}-hooks-kit.html" for k in MAGNETS]
-        rows = "\n".join(f"  <url><loc>{E(self.hub.origin + u)}</loc><lastmod>{E(lastmod)}</lastmod></url>" for u in urls)
+    def sitemap(self, cutoff: str = "") -> str:
+        """R-16: lastmod per URL is a content date (topic publish_on, matrix `updated`), never the run date."""
+        pub = self.published(cutoff)
+        base = self.matrix.get("updated") or ""
+        newest = max([base] + [t.get("publish_on", "") for t in pub])
+        urls = [(PUBLIC_PATH, newest), (PUBLIC_PATH + "blog/", newest)]
+        urls += [(self.topic_url(t["slug"]), max(base, t.get("publish_on", ""))) for t in pub]
+        urls += [(f"{PUBLIC_PATH}magnets/{k}-hooks-kit.html", base) for k in MAGNETS]
+        rows = "\n".join(f"  <url><loc>{E(self.hub.origin + u)}</loc><lastmod>{E(lm)}</lastmod></url>" for u, lm in urls)
         return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                 + rows + "\n</urlset>\n")
 
     def render_all(self, run_date: str = "") -> Dict[str, str]:
-        """run_date is informational only: sitemap lastmod comes from the matrix `updated` field (R-16, stable output)."""
-        lastmod = self.matrix.get("updated") or run_date
-        out = {"index.html": self.landing(), "blog/index.html": self.blog_index(), "sitemap.xml": self.sitemap(lastmod)}
+        """run_date only decides which scheduled topics are out (publish_on <= run_date, R-20 cadence). Output depends on
+        the matrix and that set alone, so two runs on days with the same published set are byte-identical (R-16)."""
+        cutoff = max(run_date or "", self.matrix.get("updated") or "")
+        out = {"index.html": self.landing(cutoff), "blog/index.html": self.blog_index(cutoff), "sitemap.xml": self.sitemap(cutoff)}
         for k in MAGNETS:
             out[f"magnets/{k}-hooks-kit.html"] = self.magnet(k)
-        topics = {t["slug"]: t for t in self.matrix.get("topics", []) if t.get("sections")}
+        topics = {t["slug"]: t for t in self.published(cutoff)}
         prev = None
         for slug, t in topics.items():
             text = " ".join([t["title"], t["description"]] + [h + " " + p for h, p in t["sections"]])

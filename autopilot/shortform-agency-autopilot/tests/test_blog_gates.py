@@ -1,6 +1,8 @@
 """R-20 / H-11 / H-12: shortform blog gates and landing render (agency_engine.site_templates)."""
+import datetime as dt
 import re
 import unittest
+from collections import Counter
 
 from agency_engine import site_templates as st
 
@@ -16,11 +18,35 @@ class TestBlogGates(unittest.TestCase):
         text = "동네 가게 숏폼은 대표 메뉴 장면을 먼저 보여 주고 찾아오는 길을 짧게 이어 붙입니다."
         self.assertIn("duplicate:J>=0.5", st.blog_gate(text, "local", previous=text))
 
+    def test_matrix_is_4x4(self):  # H-11: 4 industries x 4 topics, every cell written
+        m = st.ShortformSite().matrix
+        cells = {(t["industry"], t["topic"]) for t in m["topics"] if t.get("sections")}
+        self.assertEqual(len(m["topics"]), 16)
+        self.assertEqual(cells, {(i, k) for i in m["industries"] for k in m["topic_keys"]})
+        for t in m["topics"]:
+            self.assertLessEqual(len(t["title"] + " | 숏폼랩"), 30, t["slug"])  # L-10
+            self.assertLessEqual(len(t["description"]), 80, t["slug"])
+
+    def test_cadence_one_or_two_per_week(self):  # R-20
+        m = st.ShortformSite().matrix
+        later = [t for t in m["topics"] if t["publish_on"] > m["updated"]]
+        weeks = Counter(dt.date.fromisoformat(t["publish_on"]).isocalendar()[:2] for t in later)
+        self.assertTrue(all(1 <= n <= 2 for n in weeks.values()), weeks)
+
+    def test_schedule_gates_publication(self):
+        site = st.ShortformSite()
+        now = site.render_all("2026-12-03")
+        self.assertNotIn("blog/clinic-script.html", now)
+        self.assertIn("blog/clinic-script.html", site.render_all("2026-12-07"))
+        self.assertEqual(sum(k.startswith("blog/") and k != "blog/index.html" and not k.startswith("blog/2026-")
+                             for k in site.render_all("2099-01-01")), 16)
+        self.assertIn("<lastmod>2026-12-07</lastmod>", site.render_all("2026-12-08")["sitemap.xml"])
+
     def test_matrix_articles_pass_and_are_distinct(self):
         site = st.ShortformSite()
-        files = site.render_all("2026-12-03")
-        topics = [t for t in site.matrix["topics"] if t.get("sections")]
-        self.assertGreaterEqual(len(topics), 4)
+        files = site.render_all("2099-01-01")  # every scheduled topic, R-20 gate runs inside render_all
+        topics = site.published("2099-01-01")
+        self.assertEqual(len(topics), 16)
         bodies = [re.sub(r"<[^>]+>", " ", files[f"blog/{t['slug']}.html"].split("<article", 1)[1].split("</article>", 1)[0]) for t in topics]
         for i in range(len(bodies)):
             for j in range(i + 1, len(bodies)):
@@ -38,7 +64,7 @@ class TestBlogGates(unittest.TestCase):
 
     def test_output_stable(self):
         a = st.ShortformSite().render_all("2026-12-03")
-        b = st.ShortformSite().render_all("2027-01-01")
+        b = st.ShortformSite().render_all("2026-12-06")  # no topic scheduled in between
         self.assertEqual(a, b)
 
 
