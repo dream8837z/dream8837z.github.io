@@ -41,7 +41,6 @@ sp() { # dir paths [extra env...]
   local d="$1" p="$2"; shift 2
   ( cd "$T/w/$d" && env GITHUB_REF_NAME=main COMMIT_PATHS="$p" SAFE_PUSH_DROPS_FILE="$T/drops" "$@" bash "$SP" )
 }
-commit() { ( cd "$T/w/$1" && git add -A -- ${2} && git commit -qm "$3" ); }
 originfile() { git -C "$T/w/origin.git" show "main:$1" 2>/dev/null; }
 ahead0() { [ -z "$(git -C "$T/w/$1" rev-list origin/main..HEAD)" ]; }
 

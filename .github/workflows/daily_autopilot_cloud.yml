@@ -1,20 +1,26 @@
-name: Daily Autonomous Cloud Autopilot & Promo (KST 09:00 — 24/365 PC-OFF)
+name: Daily Cloud Autopilot and Promo
 
 on:
   schedule:
-    # 매일 3회 (KST 09:00, 17:00, 01:00 / UTC 00:00, 08:00, 16:00) 고빈도 제작·홍보·블로그 자동 게시
+    # KST 09:00 / 17:00 / 01:00 (UTC 00, 08, 16). Minute change to avoid :00 is H-18 (later bundle).
     - cron: "0 0,8,16 * * *"
   workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Skip push (safe_push) when true"
+        required: false
+        default: "false"
 
 permissions:
   contents: write
 
 concurrency:
-  group: daily-autopilot-cloud
+  group: ${{ github.workflow }}
   cancel-in-progress: false
 
 jobs:
   ai-company-autopilot:
+    if: vars.AUTOPILOT_PAUSED != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -24,7 +30,7 @@ jobs:
           python-version: "3.12"
           cache: "pip"
       - run: pip install pillow
-      - name: Run 5 AI Departments + Master SHA-256 Verification Gate
+      - name: Run AI company engine and verification gate
         working-directory: autopilot/ai-company-autopilot
         env:
           TARGET_SITE_DIRS: "${{ github.workspace }}"
@@ -34,43 +40,136 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: ai-company-daily-output
-          path: autopilot/ai-company-autopilot/output/
+          path: |
+            autopilot/ai-company-autopilot/output/**/*.mp4
+            autopilot/ai-company-autopilot/output/**/*.png
+            autopilot/ai-company-autopilot/output/**/*.jpg
+            autopilot/ai-company-autopilot/output/**/*.webp
+            autopilot/ai-company-autopilot/output/**/*.html
+            autopilot/ai-company-autopilot/output/**/*.md
+            autopilot/ai-company-autopilot/output/**/*.json
+          if-no-files-found: ignore
           retention-days: 14
 
   shortform-agency-and-promo:
+    if: vars.AUTOPILOT_PAUSED != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
           cache: "pip"
       - run: pip install pillow imageio-ffmpeg edge-tts
-      - name: Run v6.0/v7.0 Broadcast Shortform + Daily SEO/GEO Blog + Omnichannel Promo Dispatch
+
+      - name: Shortform engine
+        id: engine
+        working-directory: autopilot/shortform-agency-autopilot
+        run: python -m agency_engine run
+
+      - name: Promo dispatch
+        id: promo
+        continue-on-error: true
+        working-directory: autopilot/shortform-agency-autopilot
+        env:
+          THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
+          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+          PROMO_WEBHOOK_URL: ${{ secrets.PROMO_WEBHOOK_URL }}
+        run: python -m agency_engine.promo_dispatcher
+
+      - name: YouTube publish
+        id: yt
+        continue-on-error: true
         working-directory: autopilot/shortform-agency-autopilot
         env:
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
-          THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
-          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
-          PROMO_WEBHOOK_URL: ${{ secrets.PROMO_WEBHOOK_URL }}
+        run: python -m agency_engine.youtube_publisher --max 1
+
+      - name: Report (token health, promo, publish outcome)
+        if: always()
+        env:
+          ENGINE_OUTCOME: ${{ steps.engine.outcome }}
+          PROMO_OUTCOME: ${{ steps.promo.outcome }}
+          YT_OUTCOME: ${{ steps.yt.outcome }}
         run: |
-          python -m agency_engine run
-          python -m agency_engine.promo_dispatcher
-          python -m agency_engine.youtube_publisher --max 1
-      - name: Auto-Publish Compounding Daily SEO/GEO Blog & Updated Sitemap to GitHub Pages
+          health="$RUNNER_TEMP/token_health.json"
+          if [ ! -s "$health" ]; then
+            printf '{"status":"unknown","reason":"publisher_crashed","ts":"%s"}\n' "$(date -u +%FT%TZ)" > "$health"
+          fi
+          status="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["status"])' "$health")"
+          reason="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["reason"])' "$health")"
+          {
+            echo "### Shortform run"
+            echo "- engine: $ENGINE_OUTCOME"
+            echo "- promo: $PROMO_OUTCOME"
+            echo "- youtube publish: $YT_OUTCOME"
+            echo "- token_health: $status $reason"
+          } >> "$GITHUB_STEP_SUMMARY"
+          case "$status" in
+            needs_reauth) echo "::warning title=needs_reauth::YouTube token needs re-auth ($reason)" ;;
+            ok|skipped) ;;
+            *) echo "::warning title=token_health_unknown::token health $status ($reason)" ;;
+          esac
+          if [ "$PROMO_OUTCOME" != "success" ]; then echo "::warning title=promo::promo dispatch $PROMO_OUTCOME"; fi
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: token_health
+          path: ${{ runner.temp }}/token_health.json
+          retention-days: 14
+
+      - name: Restore safe_push drop counter
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/ygg-drops
+          key: ygg-drops-daily_autopilot_cloud-${{ github.run_id }}
+          restore-keys: |
+            ygg-drops-daily_autopilot_cloud-
+
+      - name: Publish blog to Pages (safe_push)
+        env:
+          DRY_RUN: ${{ inputs.dry_run || 'false' }}
+          COMMIT_PATHS: "shortform-agency/blog shortform-agency/sitemap.xml"
+          COMMIT_MSG: "chore(promo): daily shortform blog [skip ci]"
+          SAFE_PUSH_DROPS_FILE: ${{ runner.temp }}/ygg-drops/count
         run: |
-          cp -r autopilot/shortform-agency-autopilot/output/public_funnel/blog/* shortform-agency/blog/ 2>/dev/null || true
+          src=autopilot/shortform-agency-autopilot/output/public_funnel/blog
+          if [ ! -d "$src" ] || [ -z "$(ls -A "$src")" ]; then
+            echo "발행 없음(정상)" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          cp -r "$src/." shortform-agency/blog/
           git config user.name "autopilot-promo-bot"
           git config user.email "autopilot-promo-bot@users.noreply.github.com"
-          git add shortform-agency/blog/ shortform-agency/sitemap.xml
-          git diff --cached --quiet || git commit -m "chore(promo): auto-publish daily B2B SEO/GEO case-study blog [skip ci]"
-          git pull --rebase --autostash origin main || true
-          git push origin HEAD
+          read -r -a paths <<< "$COMMIT_PATHS"
+          git add -- "${paths[@]}"
+          git diff --cached --quiet || git commit -m "$COMMIT_MSG"
+          bash scripts/safe_push.sh
+
+      - name: Save safe_push drop counter
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/ygg-drops
+          key: ygg-drops-daily_autopilot_cloud-${{ github.run_id }}
+
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: shortform-agency-daily-deliverables
-          path: autopilot/shortform-agency-autopilot/output/
+          path: |
+            autopilot/shortform-agency-autopilot/output/**/*.mp4
+            autopilot/shortform-agency-autopilot/output/**/*.png
+            autopilot/shortform-agency-autopilot/output/**/*.jpg
+            autopilot/shortform-agency-autopilot/output/**/*.webp
+            autopilot/shortform-agency-autopilot/output/**/*.html
+            autopilot/shortform-agency-autopilot/output/**/*.md
+            autopilot/shortform-agency-autopilot/output/**/*.json
+          if-no-files-found: ignore
           retention-days: 14

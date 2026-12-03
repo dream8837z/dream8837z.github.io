@@ -18,4 +18,5 @@ for repo in pseo-revenue-autopilot devtool-ai-utility-autopilot passive-income-m
     fi
   done < scripts/COMMON_SHA256SUMS
 done
-[ "$fail" -eq 0 ] && echo "siblings: no drift" || { echo "drift found (copy the WS-1 original over the sibling file)"; exit 1; }
+if [ "$fail" -ne 0 ]; then echo "drift found (copy the WS-1 original over the sibling file)"; exit 1; fi
+echo "siblings: no drift"

@@ -44,7 +44,9 @@ if [ "${#PATHS[@]}" -eq 0 ]; then
 fi
 
 # --- allowlist ---------------------------------------------------------------
-allow_lines() { [ -f "$ALLOW" ] && grep -vE '^\s*(#|$)' "$ALLOW" || true; }
+allow_lines() {
+  if [ -f "$ALLOW" ]; then grep -vE '^\s*(#|$)' "$ALLOW" || true; fi
+}
 is_allowed_cmd() {
   local want="$1" line cmd
   while IFS= read -r line; do
@@ -91,6 +93,7 @@ write_drops() { mkdir -p "$(dirname "$DROPS_FILE")"; printf '%s\n' "$1" > "$DROP
 
 # --- worktree hygiene (stash everything outside the commit) --------------------
 STASHED=0
+# shellcheck disable=SC2317  # invoked via trap
 cleanup() {
   if [ "$STASHED" = "1" ]; then git stash drop -q >/dev/null 2>&1 || true; fi
 }

@@ -1,42 +1,71 @@
-name: MLOps Fleet Telemetry, Self-Evolution & HQ Deploy (Every 6h)
+name: Ops Telemetry and Internal Dashboard (every 6h)
 
 on:
   schedule:
     - cron: "15 */6 * * *"
   workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Skip push (safe_push) when true"
+        required: false
+        default: "false"
 
 permissions:
   contents: write
+  actions: read
 
 concurrency:
-  group: mlops-fleet-evolution
+  group: ${{ github.workflow }}
   cancel-in-progress: false
 
 jobs:
   evolve-and-deploy-hq:
+    if: vars.AUTOPILOT_PAUSED != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
-      - name: Collect Fleet Telemetry, Run Bounded Evolution & Build MLOps HQ
+      - name: Collect telemetry, bounded evolution, build dashboard
         working-directory: autopilot/mlops-fleet-engine
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python -m mlops_engine run
 
-      - name: Verification Gate (MLOps Engine Unit Tests)
+      - name: Verification gate (engine unit tests)
         working-directory: autopilot/mlops-fleet-engine
         run: python -m unittest discover -s tests -t . -v
 
-      - name: Commit & Push Evolved Policy, Telemetry & Dashboard to Main
+      - name: Restore safe_push drop counter
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/ygg-drops
+          key: ygg-drops-mlops_fleet_evolution-${{ github.run_id }}
+          restore-keys: |
+            ygg-drops-mlops_fleet_evolution-
+
+      - name: Commit telemetry and dashboard (safe_push)
+        env:
+          DRY_RUN: ${{ inputs.dry_run || 'false' }}
+          COMMIT_PATHS: "autopilot/mlops-fleet-engine/data mlops-hq/index.html"
+          COMMIT_MSG: "chore(mlops): fleet telemetry and dashboard"
+          SAFE_PUSH_DROPS_FILE: ${{ runner.temp }}/ygg-drops/count
         run: |
           git config user.name "mlops-evolution-bot"
           git config user.email "mlops-evolution-bot@users.noreply.github.com"
-          git add autopilot/mlops-fleet-engine/data/ mlops-hq/index.html
-          git diff --cached --quiet || git commit -m "chore(mlops): autonomous fleet telemetry & HUD evolution"
-          git pull --rebase --autostash origin main || true
-          git push origin HEAD
+          read -r -a paths <<< "$COMMIT_PATHS"
+          git add -- "${paths[@]}"
+          git diff --cached --quiet || git commit -m "$COMMIT_MSG"
+          bash scripts/safe_push.sh
+
+      - name: Save safe_push drop counter
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/ygg-drops
+          key: ygg-drops-mlops_fleet_evolution-${{ github.run_id }}
