@@ -1,0 +1,5 @@
+{
+  "_comment": "R-17: env NAVER_SITE_VERIFICATION / DAUM_SITE_VERIFICATION override these. The naver value is the one already published on the live hub; kept so ownership is not lost (move to repo vars, U-6).",
+  "naver": "47aaa64ed3ef2e869497974b9f7602ebb397eb65",
+  "daum": ""
+}

@@ -1,0 +1,203 @@
+{
+  "_comment": "Hub copy source (plan 4.3, 4.4, 5.3). Rendered by scripts/build_hub.py. Card limits L-09, guide limits L-11.",
+  "site_origin": "https://dream8837z.github.io",
+  "review_date": "2026-12-03",
+  "data_date": "2026-12-03",
+  "featured": {
+    "slug": "savings",
+    "title": "예금 이자 계산기",
+    "preview": "1억 원 · 12개월 · 연 3.0% → 세후 이자 2,538,000원",
+    "meta": "예시 가정, 2026-12-01 기준",
+    "href": "/pseo-revenue-autopilot/deposit/deposit-10000man-12m.html"
+  },
+  "sections": [
+    {
+      "slug": "savings",
+      "cards": [
+        [
+          "적금 이자",
+          "매달 넣는 금액으로 계산",
+          "/pseo-revenue-autopilot/saving/saving-100man-12m.html"
+        ],
+        [
+          "물타기 평단가",
+          "추가 매수 뒤 평균 단가",
+          "/pseo-revenue-autopilot/invest/avg-10000-20000.html"
+        ],
+        [
+          "예금 24개월",
+          "2년 만기 세후 이자",
+          "/pseo-revenue-autopilot/deposit/deposit-10000man-24m.html"
+        ]
+      ],
+      "summary": "목돈을 한 번에 맡길지, 매달 나눠 부을지 정할 때는 예금과 적금 계산기를 같은 금액으로 한 번씩 돌려 보세요. 이미 모아 둔 돈이면 예금이, 월급에서 떼어 모을 돈이면 적금 결과가 실제 상황에 가까워요. 만기만 다르게 넣어 봐도 이자 차이가 바로 보입니다.",
+      "more": "금리는 금융감독원 금융상품한눈에의 공시값을 쓰고, 이자소득세 15.4%를 뺀 세후 금액으로 보여 드려요. 우대금리 조건과 중도해지 이율은 은행마다 달라서 계산에 넣지 않았습니다. 평단가 계산기는 수수료와 세금을 빼지 않은 단순 평균이니 실제 주문 전에 증권사 화면과 맞춰 보세요. 공시 데이터 기준일: {data_date}."
+    },
+    {
+      "slug": "loan",
+      "cards": [
+        [
+          "주담대 상환액",
+          "3억 원 30년 월 상환액",
+          "/pseo-revenue-autopilot/loan/mortgage-3eok-30y.html"
+        ],
+        [
+          "전세대출 이자",
+          "2억 원 2년 월 부담",
+          "/pseo-revenue-autopilot/loan/jeonse-2eok-2y.html"
+        ],
+        [
+          "주담대 20년",
+          "5억 원 20년 상환 비교",
+          "/pseo-revenue-autopilot/loan/mortgage-5eok-20y.html"
+        ]
+      ],
+      "summary": "집을 사거나 전셋집을 알아볼 때 대출 금액과 기간을 넣으면 매달 나갈 돈이 먼저 보여요. 원리금균등과 원금균등은 첫 달 부담과 전체 이자가 다르니, 두 방식을 나란히 놓고 상환 계획을 세워 보세요. 기간을 20년과 30년으로 바꿔 넣으면 총이자 차이도 확인됩니다.",
+      "more": "예시 금리는 금융감독원이 공시한 주택담보대출·전세자금대출 최저금리이고, 실제로 받는 금리는 신용점수와 우대 조건에 따라 달라집니다. DSR·LTV 한도 심사, 중도상환수수료, 보증료는 이 계산에 들어 있지 않아요. 상담 전에 월 상환액이 소득에서 차지하는 몫을 알아 두면 은행 창구에서 비교하기 편합니다. 금리 공시는 {data_date}에 받은 값이에요."
+    },
+    {
+      "slug": "salary-tax",
+      "cards": [
+        [
+          "연봉 실수령액",
+          "연봉 5천만 원 월 실수령",
+          "/pseo-revenue-autopilot/salary/salary-5000man.html"
+        ],
+        [
+          "퇴직금",
+          "월급 250만 원 3년 근속",
+          "/pseo-revenue-autopilot/severance/sev-250man-3y.html"
+        ],
+        [
+          "양도소득세",
+          "양도차익 1억 원 3년 보유",
+          "/pseo-revenue-autopilot/tax/capgains-10000man-3y.html"
+        ]
+      ],
+      "summary": "이직 제안을 받았거나 연봉 협상을 앞두고 있다면 세전 연봉보다 통장에 들어올 월급을 먼저 확인해 보세요. 국민연금·건강보험·고용보험과 소득세를 빼고 나면 같은 연봉이라도 부양가족 수에 따라 수령액이 달라집니다. 퇴직금과 양도소득세도 여기서 함께 셈해요.",
+      "more": "4대보험 요율은 보건복지부와 고용노동부 고시를, 소득세는 국세청 근로소득 간이세액표를 따릅니다. 비과세 식대 외의 수당, 연말정산 환급, 회사별 복지 포인트는 반영하지 않았어요. 퇴직금은 퇴직 전 3개월 평균임금으로 셈하고, 양도소득세의 비과세·감면 요건은 계산기 아래 설명에서 따로 확인해 주세요. 요율 시행일과 출처는 각 계산기 아래 표에 적어 두었어요."
+    },
+    {
+      "slug": "realestate",
+      "cards": [
+        [
+          "강남구 실거래가",
+          "매매 신고가와 평당가",
+          "/pseo-revenue-autopilot/apt/gangnam.html"
+        ],
+        [
+          "청약 가점",
+          "무주택·부양가족 점수",
+          "/pseo-revenue-autopilot/cheongyak/all.html"
+        ],
+        [
+          "취득세·복비",
+          "12억 원 1주택 기준",
+          "/pseo-revenue-autopilot/realestate/re-12eok-1h.html"
+        ]
+      ],
+      "summary": "관심 단지의 최근 거래가를 보고, 청약 가점으로 당첨 가능성을 따져 본 다음, 취득세와 중개보수까지 더하면 실제로 필요한 현금이 나옵니다. 매수와 청약 중 어느 쪽이 나은지 같은 날 비교해 보세요. 지역을 바꾸면 평당가 차이도 함께 보여요.",
+      "more": "실거래가는 국토교통부 실거래가 공개시스템에 신고된 매매 건이고, 신고 기한이 계약 후 30일이라 최근 한 달은 비어 있을 수 있어요. 청약 일정은 한국부동산원 청약홈 공고를 옮겨 왔습니다. 취득세는 1주택 기본세율로 계산하며 조정대상지역 다주택 중과와 생애최초 감면은 따로 확인해야 해요. 거래 데이터는 {data_date}까지 반영돼 있어요."
+    },
+    {
+      "slug": "gov-support",
+      "cards": [
+        [
+          "청년 지원금",
+          "자격 확인과 신청 방법",
+          "/pseo-revenue-autopilot/subsidy/all-youth.html"
+        ],
+        [
+          "창업 지원사업",
+          "모집 중인 공고 모음",
+          "/pseo-revenue-autopilot/startup/all.html"
+        ],
+        [
+          "소상공인 지원",
+          "지원 대상과 신청 기한",
+          "/pseo-revenue-autopilot/subsidy/all-smallbiz.html"
+        ]
+      ],
+      "summary": "받을 수 있는 지원금이 있는지 궁금하다면 나이, 지역, 소득 구간부터 골라 보세요. 조건이 맞는 사업만 남기고 신청 기한이 가까운 순서로 보여 주니, 놓치기 쉬운 마감일을 한눈에 챙길 수 있어요. 창업을 준비 중이라면 모집 공고도 같이 살펴보세요.",
+      "more": "지원금 목록은 행정안전부 보조금24 공공서비스 정보를, 창업 공고는 창업진흥원 K-Startup 공고를 가져와요. 최종 자격은 소관 기관이 심사하므로, 여기 결과는 신청 전에 후보를 좁히는 용도로 써 주세요. 지자체 자체 사업 일부와 마감 뒤 추가 모집은 빠질 수 있습니다. 공고 목록을 받은 날짜는 {data_date}예요."
+    },
+    {
+      "slug": "life",
+      "cards": [
+        [
+          "비급여 진료비",
+          "병원별 가격과 실손 환급",
+          "/pseo-revenue-autopilot/medical/all.html"
+        ],
+        [
+          "자동차 할부",
+          "3천만 원 36개월 월납입",
+          "/pseo-revenue-autopilot/auto/auto-3000man-36m.html"
+        ],
+        [
+          "해외직구 관세",
+          "200달러 관세·부가세",
+          "/pseo-revenue-autopilot/life/customs-150-200usd.html"
+        ]
+      ],
+      "summary": "도수치료나 임플란트처럼 병원마다 값이 다른 진료는 받기 전에 평균 가격과 실손보험 자기부담금을 비교해 두면 좋아요. 차를 바꾸거나 해외에서 물건을 살 때 드는 할부금과 세금도 같은 방식으로 미리 셈할 수 있습니다. 결과는 예산표에 옮겨 적기 쉽게 원 단위로 나와요.",
+      "more": "비급여 가격은 건강보험심사평가원이 공개한 의료기관별 신고 금액이에요. 자동차 할부 월납입금은 예시 금리를 넣은 값이고, 취등록세는 공급가액의 7%로 셈해 경차·전기차 감면은 빠져 있습니다. 해외직구 관세는 관세청 고시환율을 쓰는데, 결제일이 아닌 수입신고 주의 환율이 적용된다는 점을 기억해 주세요. 가격 자료 수집일은 {data_date}입니다."
+    },
+    {
+      "slug": "convert-tools",
+      "cards": [
+        [
+          "평수 변환",
+          "84㎡는 몇 평인지 계산",
+          "/pseo-revenue-autopilot/convert/area-84m2-to-pyeong.html"
+        ],
+        [
+          "이미지 변환",
+          "WebP·PNG·JPG 변환",
+          "/pseo-revenue-autopilot/tools/image-converter.html"
+        ],
+        [
+          "JSON 정리",
+          "들여쓰기와 문법 검사",
+          "/pseo-revenue-autopilot/tools/json-formatter.html"
+        ]
+      ],
+      "summary": "분양 공고의 ㎡를 평으로 바꾸거나, 블로그에 올릴 사진 용량을 줄이거나, 복사한 JSON을 읽기 쉽게 정리할 때 쓰는 도구를 모았어요. 파일과 입력값은 브라우저 안에서만 처리되고 서버로 보내지 않습니다. 설치나 가입 없이 바로 쓸 수 있어요.",
+      "more": "면적은 1평을 400/121㎡(약 3.3058㎡)로 환산하고, 아파트 공급면적과 전용면적이 다르니 공고문의 어느 숫자인지 먼저 확인해 주세요. 이미지 변환은 브라우저 안에서 처리되며, 변환 과정에서 촬영 정보 같은 메타데이터가 지워질 수 있어요. 개발자용 도구를 더 찾는다면 영문 사이트 ToolForge에 인코딩·검증 도구가 정리돼 있습니다."
+    }
+  ],
+  "services": [
+    {
+      "title": "WealthStack",
+      "desc": "Savings and dividend calculators",
+      "href": "/passive-income-microsaas-autopilot/",
+      "lang": "en",
+      "kind": "service"
+    },
+    {
+      "title": "ToolForge",
+      "desc": "Format and decode developer data",
+      "href": "/devtool-ai-utility-autopilot/",
+      "lang": "en",
+      "kind": "service"
+    },
+    {
+      "title": "숏폼랩",
+      "desc": "병원·법률·로컬 숏폼 제작 대행",
+      "href": "/shortform-agency/",
+      "kind": "service"
+    },
+    {
+      "title": "KAIRA 습관 기록",
+      "desc": "습관 기록·집중 시간 외부 앱",
+      "href": "https://kaira-admath.pages.dev/",
+      "kind": "external",
+      "tag": "외부 서비스"
+    }
+  ],
+  "affiliate": {
+    "title": "생활비 줄이는 데 도움 되는 상품",
+    "button": "쿠팡에서 가계부·생활용품 보기",
+    "fallback_href": "https://link.coupang.com/a/iSVpT5nClE"
+  }
+}
