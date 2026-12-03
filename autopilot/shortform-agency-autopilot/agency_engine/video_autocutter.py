@@ -18,8 +18,6 @@ import wave
 from pathlib import Path
 from typing import Any, Dict, List, Tuple
 
-import edge_tts
-import imageio_ffmpeg
 from PIL import Image, ImageDraw, ImageFont
 
 from agency_engine.config import ASSETS_DIR, AgencyConfig
@@ -46,6 +44,8 @@ async def _synthesize_edge_tts_with_boundaries(
     rate: str = "+14%",
 ) -> List[Dict[str, Any]]:
     """Streams Edge-TTS audio and captures exact WordBoundary millisecond timestamps."""
+    import edge_tts  # lazy (H-22): only needed when speech is synthesized
+
     comm = edge_tts.Communicate(text=text, voice=voice, rate=rate, boundary="WordBoundary")
     audio_buf = bytearray()
     boundaries: List[Dict[str, Any]] = []
@@ -156,7 +156,24 @@ class VideoAutoCutter:
 
     def __init__(self, config: AgencyConfig) -> None:
         self.config = config
-        self.ffmpeg_exe = imageio_ffmpeg.get_ffmpeg_exe()
+        self._ffmpeg_exe: str | None = None
+
+    @property
+    def ffmpeg_exe(self) -> str:
+        # lazy (H-22): imageio_ffmpeg is loaded only when a cut or render actually runs
+        if self._ffmpeg_exe is None:
+            try:
+                import imageio_ffmpeg
+
+                self._ffmpeg_exe = imageio_ffmpeg.get_ffmpeg_exe()
+            except ImportError:
+                import shutil
+
+                system_ffmpeg = shutil.which("ffmpeg")
+                if not system_ffmpeg:
+                    raise RuntimeError("ffmpeg not found: install imageio-ffmpeg or put ffmpeg on PATH") from None
+                self._ffmpeg_exe = system_ffmpeg
+        return self._ffmpeg_exe
 
     def probe_duration(self, media_path: Path) -> float:
         proc = subprocess.run(
