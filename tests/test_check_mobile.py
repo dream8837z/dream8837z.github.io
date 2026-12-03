@@ -48,6 +48,20 @@ class TestCheckMobile(unittest.TestCase):
         for rule in ("L-05", "L-06", "L-07", "L-15"):
             self.assertIn(rule, joined)
 
+    def test_vitals_after_schema(self):
+        with tempfile.TemporaryDirectory() as d:
+            after = Path(d) / "after.json"
+            r = subprocess.run([sys.executable, str(ROOT / "scripts/check_mobile.py"), "--base", f"http://127.0.0.1:{self.port}",
+                                "--vitals", "1", "--after", str(after), "/good.html"], capture_output=True, text=True, timeout=300)
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+            row = json.loads(after.read_text())[0]
+        for k in ("path", "transfer", "first_party", "third_party", "third_party_hosts", "requests", "render_blocking",
+                  "lcp_ms", "lcp_element", "lcp_image_bytes", "image_bytes_total", "font_bytes", "dom_nodes", "cls",
+                  "tbt_ms", "inp_ms", "height_390"):
+            self.assertIn(k, row)
+        self.assertGreater(row["lcp_ms"], 0)
+        self.assertEqual(row["third_party_before_paint"], [])
+
     def test_404_status(self):
         rc, res, log = self._run("/no-such-page/")
         self.assertEqual(res[0]["status"], 404, log)
