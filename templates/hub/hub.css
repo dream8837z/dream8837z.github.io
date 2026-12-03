@@ -3,8 +3,8 @@
 .hero h1{margin:0 0 var(--s3)}
 .hero__sub{margin:0 0 var(--s4);color:var(--text-2)}
 .hub-sec{margin-top:var(--s7)}
-.hub-sec>h2{margin:0 0 var(--s4)}
-.hub-sec>h2 a{color:var(--text);text-decoration:none}
+.hub-sec>h2{margin:0 0 var(--s2)}
+.hub-sec>h2 a{display:inline-flex;align-items:center;min-height:44px;color:var(--text);text-decoration:none}
 .hub-sec>h2 a:hover{text-decoration:underline}
 .guide-summary{margin:var(--s4) 0 0;color:var(--text)}
 .guide-more{margin-top:var(--s2)}

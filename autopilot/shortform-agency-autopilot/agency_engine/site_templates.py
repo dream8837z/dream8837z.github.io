@@ -37,7 +37,7 @@ ACCENT_STYLE = ('<style>:root{--accent:#b93d0b;--accent-ink:#ffffff;--accent-wea
                 '.sf-faq p{margin:0 0 var(--s3);color:var(--text-2)}'
                 '.sf-article h2{margin:var(--s6) 0 var(--s3)}.sf-list{margin:0;padding:0;list-style:none}'
                 '.sf-list li{border-bottom:1px solid var(--border)}.sf-list a{display:flex;align-items:center;min-height:44px}'
-                '.sf-check li{margin-bottom:var(--s2)}</style>')
+                '.sf-check li{margin-bottom:var(--s2)}.sf-link{display:inline-flex;align-items:center;min-height:44px}@media (min-width:1080px){.sf-verts{grid-template-columns:1fr 1fr}}</style>')
 OPERATOR_NOTE = "숏폼랩 운영: 핀툴랩"
 CONTACT_MAIL = "mailto:dream8837z@gmail.com?subject=%EC%88%8F%ED%8F%BC%20%EC%A0%9C%EC%9E%91%20%EB%AC%B8%EC%9D%98"
 LEAD_SCRIPT = ("<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-cta]');"
@@ -171,7 +171,7 @@ class ShortformSite:
     def landing(self) -> str:
         verts = "".join(
             f'<section class="sf-vert" data-vertical="{k}" aria-labelledby="v-{k}"><h3 id="v-{k}">{E(label)}</h3>'
-            f'<p>{E(text)}</p><p><a href="magnets/{k}-hooks-kit.html">{E(MAGNETS[k][0])} 보기</a></p></section>'
+            f'<p>{E(text)}</p><p><a class="sf-link" href="magnets/{k}-hooks-kit.html">{E(MAGNETS[k][0])} 보기</a></p></section>'
             for k, label, _hon, text in VERTICALS)
         portfolio = ""
         if self.portfolio:
@@ -196,11 +196,11 @@ class ShortformSite:
 <li><strong>검수와 납품</strong>: 수정 요청을 반영한 최종 영상과 자막 파일, 편집 원본, 업로드용 제목과 설명 초안을 함께 드립니다.</li>
 </ol></section>
 <section class="sf-sec" aria-labelledby="vt-h"><h2 id="vt-h">업종별 진행 방식</h2>
-<div class="card-grid">{verts}</div></section>
+<div class="card-grid sf-verts">{verts}</div></section>
 {portfolio}
 <section class="sf-sec" aria-labelledby="gd-h"><h2 id="gd-h">업종별 가이드</h2>
 <ul class="sf-list">{guides}</ul>
-<p><a href="blog/">가이드 전체 보기</a></p></section>
+<p><a class="sf-link" href="blog/">가이드 전체 보기</a></p></section>
 <section class="sf-sec sf-faq" aria-labelledby="fq-h"><h2 id="fq-h">자주 묻는 질문</h2>
 <details><summary>촬영 장비가 따로 필요한가요?</summary><p>최근 휴대폰이면 충분합니다. 조용한 공간과 밝은 창가 자리만 준비해 주세요.</p></details>
 <details><summary>비용과 일정은 어떻게 정하나요?</summary><p>업종, 영상 길이, 월 제작 분량에 따라 달라서 상담 후 견적과 일정을 함께 안내합니다.</p></details>

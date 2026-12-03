@@ -153,8 +153,8 @@ class Hub:
                 '<li><a href="/about.html">소개</a></li><li><a href="/contact.html">문의</a></li>'
                 '<li><a href="/privacy.html">개인정보처리방침</a></li><li><a href="/about.html#disclaimer">면책</a></li></ul></nav>\n'
                 '<p class="ft-meta">일부 링크는 제휴 링크이며 수수료를 받을 수 있습니다. <a href="/about.html#affiliate">자세히 보기</a></p>\n'
-                f'<p>출처: 금융감독원, 국토교통부, 국세청 · 기준일 {E(self.c["data_date"])}</p>\n'
-                + (f"<p>{E(note)}</p>\n" if note else "") + "</footer>")
+                + (f"<p>{E(note)}</p>\n" if note else f'<p>출처: 금융감독원, 국토교통부, 국세청 · 기준일 {E(self.c["data_date"])}</p>\n')
+                + "</footer>")
 
     def search(self, sid: str, label: str = "계산기 검색") -> str:
         return (f'<div class="ygg-search" data-ygg-search><label for="{sid}" class="sr-only">{E(label)}</label>'
