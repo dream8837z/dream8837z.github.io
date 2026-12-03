@@ -5,12 +5,10 @@
   <meta name="robots" content="noindex,follow">
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>KAIRA 홍보 자료(내부)</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="preload" href="fonts/InstrumentSerif-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <style>
-    :root { --bg:#08090B; --panel:#101216; --surf:#161920; --b:rgba(255,255,255,0.08); --text:#F3F4F6; --sub:#9CA3AF; --gold:#D4AF6A; --safe:#34D399; --mono:'JetBrains Mono',monospace; --sans:'Pretendard Variable','Plus Jakarta Sans',sans-serif; --serif:'Instrument Serif',Georgia,serif; }
+    @font-face{font-family:'Instrument Serif';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/InstrumentSerif-Regular.woff2) format('woff2')}@font-face{font-family:'Instrument Serif';font-style:italic;font-weight:400;font-display:swap;src:url(fonts/InstrumentSerif-Italic.woff2) format('woff2')}
+    :root { --bg:#08090B; --panel:#101216; --surf:#161920; --b:rgba(255,255,255,0.08); --text:#F3F4F6; --sub:#9CA3AF; --gold:#D4AF6A; --safe:#34D399; --mono:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; --sans:-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', system-ui, sans-serif; --serif:'Instrument Serif',Georgia,serif; }
     * { box-sizing:border-box; margin:0; padding:0; }
     body { background:var(--bg); color:var(--text); font-family:var(--sans); line-height:1.6; }
     header { position:sticky; top:0; z-index:20; display:flex; justify-content:space-between; align-items:center; padding:14px 24px; background:rgba(8,9,11,0.9); backdrop-filter:blur(16px); border-bottom:1px solid var(--b); }
