@@ -37,6 +37,19 @@ class TestInternalDashboards(unittest.TestCase):
         self.assertEqual(len([l for l in html.splitlines() if re.search(r"example|12,480", l, re.I)]), 0)
         self.assertIn("샘플 데이터", html)
 
+    def test_boring_dashboard_data_deferred(self):  # H-13
+        import json
+
+        d = ROOT / "boring-marketing-studio/dashboard"
+        html = (d / "index.html").read_text(encoding="utf-8")
+        self.assertNotRegex(html, r"const DATA\s*=\s*\{")
+        self.assertIn("fetch('data.json'", html)
+        self.assertGreaterEqual(html.count('class="table-wrap"'), 3)
+        self.assertLessEqual(len(html.encode("utf-8")), 60 * 1024)  # 2.3 dashboard HTML budget (raw, gzip is smaller)
+        data = json.loads((d / "data.json").read_text(encoding="utf-8"))
+        for key in ("chapter_audit", "hooks", "pov_videos", "expert_scorecard"):
+            self.assertIn(key, data)
+
 
 if __name__ == "__main__":
     unittest.main()

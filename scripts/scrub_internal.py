@@ -21,7 +21,10 @@ DASHBOARDS = {
     "shortform-agency/studio/index.html": "업무 현황(내부)",
     "shopshorts-studio/index.html": "업무 현황(내부)",
 }
-DATA_FILES = ["boring-marketing-studio/packages/7channel_crosspost_packages.json"]
+DATA_FILES = [
+    "boring-marketing-studio/packages/7channel_crosspost_packages.json",
+    "boring-marketing-studio/dashboard/data.json",  # H-13: deferred dashboard data
+]
 NOINDEX = '<meta name="robots" content="noindex,nofollow">'
 # /home/<user>/[.gemini/antigravity/scratch/<project>/]rest  -> rest
 LOCAL_PATH = re.compile(r"(?:/home|/Users)/[^/\s\"'<>\\]+/(?:\.gemini/antigravity/scratch/[^/\s\"'<>\\]+/|[^\s\"'<>\\]*?/(?=output/|data/|assets/))?")
