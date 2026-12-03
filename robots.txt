@@ -90,6 +90,7 @@ Disallow: /pseo-revenue-autopilot/status.html
 Allow: /
 
 Sitemap: https://dream8837z.github.io/sitemap.xml
+Sitemap: https://dream8837z.github.io/sitemap-hub.xml
 Sitemap: https://dream8837z.github.io/shortform-agency/sitemap.xml
 Sitemap: https://dream8837z.github.io/pseo-revenue-autopilot/sitemap.xml
 Sitemap: https://dream8837z.github.io/passive-income-microsaas-autopilot/sitemap.xml

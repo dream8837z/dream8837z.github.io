@@ -1,4 +1,5 @@
 """R-06 / H-07: root robots.txt judged with urllib.robotparser for GPTBot and Googlebot; .nojekyll present."""
+import re
 import unittest
 import urllib.robotparser
 from pathlib import Path
@@ -32,8 +33,18 @@ class TestRobots(unittest.TestCase):
 
     def test_sitemaps(self):
         sm = [l.split(": ", 1)[1] for l in self.text.splitlines() if l.startswith("Sitemap:")]
-        self.assertGreaterEqual(len(sm), 5)  # 6th (sitemap-hub.xml, H-10) lands with bundle C
+        self.assertEqual(len(sm), 6)  # R-06: 6 Sitemap lines incl. sitemap-hub.xml (H-10)
+        self.assertIn(BASE + "/sitemap-hub.xml", sm)
         self.assertTrue(all(u.startswith(BASE + "/") for u in sm))
+
+    def test_sitemap_hub(self):  # H-10: parses, hub pages only, no dashboards or kaira
+        import xml.etree.ElementTree as ET
+        ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+        locs = [e.text for e in ET.parse(ROOT / "sitemap-hub.xml").getroot().findall("s:url/s:loc", ns)]
+        self.assertIn(BASE + "/", locs)
+        self.assertFalse([u for u in locs if re.search(r"kaira|hq|studio|dashboard|design", u)], locs)
+        idx = [e.text for e in ET.parse(ROOT / "sitemap.xml").getroot().findall("s:sitemap/s:loc", ns)]
+        self.assertIn(BASE + "/sitemap-hub.xml", idx)
 
     def test_nojekyll(self):
         self.assertTrue((ROOT / ".nojekyll").exists())

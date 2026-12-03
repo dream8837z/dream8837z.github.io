@@ -11,6 +11,7 @@ favicon.svg
 robots.txt
 ads.txt
 sitemap.xml
+sitemap-hub.xml
 llms.txt
 llms-full.txt
 .nojekyll

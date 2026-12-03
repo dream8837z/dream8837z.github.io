@@ -362,6 +362,17 @@ class Hub:
         return self.page(head, body, current="savings")
 
 
+def sitemap_hub(content: dict) -> str:
+    """H-10: hub urlset (index pages only; dashboards, kaira mirror, design and noindex pages excluded).
+    lastmod is the content review date (R-16), never the build date. Shortform pages have their own sitemap."""
+    origin, lastmod = content["site_origin"], content["review_date"]
+    rows = [("/", "1.0"), ("/about.html", "0.5"), ("/contact.html", "0.3"), ("/privacy.html", "0.3")]
+    body = "\n".join(f"  <url><loc>{origin}{u}</loc><lastmod>{lastmod}</lastmod><priority>{pr}</priority></url>"
+                     for u, pr in rows)
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+            + body + "\n</urlset>\n")
+
+
 def build_css() -> str:
     parts = [(ROOT / "assets/ds/tokens.css").read_text(encoding="utf-8"), (ROOT / "assets/ds/site.css").read_text(encoding="utf-8"),
              (ROOT / "templates/hub/hub.css").read_text(encoding="utf-8")]
@@ -372,7 +383,8 @@ def render_all() -> dict[str, str]:
     hub = Hub(load("data/hub_content.json"), load("assets/ds/nav_links_ko.json"))
     out = {"index.html": hub.index(), "404.html": hub.not_found(), "about.html": hub.about(), "contact.html": hub.contact(),
            "privacy.html": hub.privacy(), "design-review/mock-hub.html": hub.index(noindex=True),
-           "design-review/mock-calc.html": hub.mock_calc(), "assets/css/hub.css": build_css()}
+           "design-review/mock-calc.html": hub.mock_calc(), "assets/css/hub.css": build_css(),
+           "sitemap-hub.xml": sitemap_hub(load("data/hub_content.json"))}
     return out
 
 
