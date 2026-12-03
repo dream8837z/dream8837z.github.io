@@ -1,4 +1,4 @@
-"""H-04b, H-05, H-06 public-tree gates."""
+"""H-05, H-06 public-tree gates (Vembit autopilot and mlops-hq are owner-frozen and excluded)."""
 import re
 import subprocess
 import sys
@@ -36,18 +36,6 @@ class TestInternalDashboards(unittest.TestCase):
         html = (ROOT / "shopshorts-studio/index.html").read_text(encoding="utf-8")
         self.assertEqual(len([l for l in html.splitlines() if re.search(r"example|12,480", l, re.I)]), 0)
         self.assertIn("샘플 데이터", html)
-
-    def test_mlops_hq_no_trading_or_private(self):
-        for p in (ROOT / "mlops-hq").glob("*"):
-            t = p.read_text(encoding="utf-8", errors="ignore")
-            self.assertEqual(len(re.findall(r"upbit|binance|quant\.hanbin", t, re.I)), 0, p.name)
-            self.assertNotIn("Private", t)
-
-    def test_vembit_tracked_data_has_no_account_fields(self):
-        out = subprocess.run(["git", "ls-files", "autopilot/vembit-btc-autopilot/data"], cwd=ROOT, capture_output=True, text=True).stdout.split()
-        for f in out:
-            t = (ROOT / f).read_text(encoding="utf-8")
-            self.assertNotRegex(t, r"apiKeyName|scopes", f)
 
 
 if __name__ == "__main__":

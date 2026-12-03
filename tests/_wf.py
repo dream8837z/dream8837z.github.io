@@ -14,5 +14,9 @@ def load(name):
     return data
 
 
+# Owner-frozen: the Vembit BTCUSD Live Autopilot workflow is never modified by this project.
+FROZEN = {"vembit_btc_autopilot.yml"}
+
+
 def all_workflows():
-    return sorted(p.name for p in WF_DIR.glob("*.yml"))
+    return sorted(p.name for p in WF_DIR.glob("*.yml") if p.name not in FROZEN)

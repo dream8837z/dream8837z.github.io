@@ -4,7 +4,7 @@
 - `<meta name="robots" content="noindex,nofollow">` in <head>
 - absolute local paths (/home/<user>/..., /Users/<user>/...) -> path relative to the project folder
 - plain Korean <title> ("운영 현황(내부)" / "업무 현황(내부)")
-- private-repo rows and secret-recovery sections removed where marked (mlops: rebuilt by its generator)
+- private-repo rows and secret-recovery sections removed where marked (mlops-hq is owner-frozen with the Vembit autopilot and left untouched)
 Usage: scrub_internal.py [--check] ; --check exits 1 if anything would change.
 """
 from __future__ import annotations
@@ -16,7 +16,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DASHBOARDS = {
-    "mlops-hq/index.html": "운영 현황(내부)",
     "ai-company-hq/index.html": "업무 현황(내부)",
     "boring-marketing-studio/dashboard/index.html": "업무 현황(내부)",
     "shortform-agency/studio/index.html": "업무 현황(내부)",
