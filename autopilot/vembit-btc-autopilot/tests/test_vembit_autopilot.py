@@ -63,7 +63,9 @@ class TestVembitAutopilot(unittest.TestCase):
         self.assertEqual(d_halt["mode"], "BLOCKED")
 
         # Valid funded account -> LIVE_APPROVED capped at min(policy 10, 10% of 200=20, max 50) = 10
-        d_ok = risk_guard.validate_live_order({"available": 200.0}, [], sig, evolver.DEFAULT_POLICY, live_enabled=True)
+        d_ok = risk_guard.validate_live_order(
+            {"available": 200.0}, [], sig, evolver.DEFAULT_POLICY, live_enabled=True, daily_history=[]
+        )
         self.assertEqual(d_ok["mode"], "LIVE_APPROVED")
         self.assertTrue(d_ok["approved"])
         self.assertEqual(d_ok["margin"], 10.0)
@@ -105,12 +107,13 @@ class TestVembitAutopilot(unittest.TestCase):
         mock_client.get_positions.return_value = []
         mock_client.get_ticker.return_value = {"price": candles[-1]["c"], "change24h": 2.5}
         mock_client.get_candles.return_value = candles
+        mock_client.get_history.return_value = []
         mock_client.place_order.return_value = {"orderId": "ord_123", "status": "filled"}
 
         with tempfile.TemporaryDirectory() as tmp:
             tdir = Path(tmp)
             with patch.object(vembit_main, "VembitClient", return_value=mock_client):
-                with patch.object(vembit_main, "DATA_DIR", tdir):
+                with patch.object(vembit_main, "DATA_DIR", tdir), patch.object(evolver, "DATA_DIR", tdir):
                     res = vembit_main.run_cycle(live_enabled=True, state_path=tdir / "state.json")
 
         self.assertEqual(res["execution_mode"], "LIVE_APPROVED")

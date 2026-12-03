@@ -2,3 +2,5 @@ __pycache__/
 *.pyc
 .env
 .pytest_cache/
+# H-04b: runtime state is cache-only, never committed
+data/vembit_state.json
