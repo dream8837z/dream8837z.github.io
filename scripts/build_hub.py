@@ -6,8 +6,8 @@ Renders the hub's public pages from one set of partials so header, footer, theme
 and writes the single hub stylesheet assets/css/hub.css = assets/ds/tokens.css + assets/ds/site.css + templates/hub/hub.css.
 
 Inputs: data/hub_content.json (copy), assets/ds/nav_links_ko.json (taxonomy copy, plan 5.1),
-optional env GA4_MEASUREMENT_ID (R-13), NAVER_SITE_VERIFICATION / DAUM_SITE_VERIFICATION (R-17, falls back to
-data/site_verification.json), AFF_LINK_HUB_BOTTOM -> AFF_LINK_HUB -> fallback (R-11 order).
+optional env GA4_MEASUREMENT_ID (R-13), NAVER_SITE_VERIFICATION / DAUM_SITE_VERIFICATION (R-17: env only, no file
+fallback; with no env the meta is not written, plan 10 default), AFF_LINK_HUB_BOTTOM -> AFF_LINK_HUB -> fallback (R-11 order).
 No network, no side effects: DRY_RUN only changes the log line.
 Usage: DRY_RUN=true python3 scripts/build_hub.py [--out DIR] [--check]
 """
@@ -61,13 +61,8 @@ def env(name: str) -> str:
 
 
 def verification() -> dict:
-    vals = {}
-    p = ROOT / "data" / "site_verification.json"
-    if p.exists():
-        vals.update({k: v for k, v in json.loads(p.read_text(encoding="utf-8")).items() if not k.startswith("_")})
-    for key, name in (("naver", "NAVER_SITE_VERIFICATION"), ("daum", "DAUM_SITE_VERIFICATION")):
-        if env(name):
-            vals[key] = env(name)
+    """R-17: ownership meta only when the env var is set (values live in repo vars, U-6)."""
+    vals = {key: env(name) for key, name in (("naver", "NAVER_SITE_VERIFICATION"), ("daum", "DAUM_SITE_VERIFICATION"))}
     return {k: v for k, v in vals.items() if v}
 
 
@@ -82,7 +77,15 @@ def ga4_block(mid: str) -> str:
             "else if(a.closest('.ygg-footer'))gtag('event','nav_click',{label:a.textContent.trim(),area:'footer'});"
             "else if(a.classList.contains('card'))gtag('event','card_click',{slug:a.getAttribute('data-slug')||''});"
             "else if(a.closest('.aff-box'))gtag('event','aff_click',{placement:'hub_bottom',category:'life',page_type:'hub'});"
-            "});</script>"
+            "});"
+            # R-13 search{q_len,results} once per settled query; search_no_result{q} with digits masked, 30 chars max
+            "var st,lq='';document.addEventListener('input',function(e){var i=e.target;"
+            "if(!i.classList||!i.classList.contains('ygg-search__input'))return;clearTimeout(st);st=setTimeout(function(){"
+            "var q=i.value.trim();if(!q||q===lq)return;lq=q;var b=i.closest('[data-ygg-search]');"
+            "var n=b?b.querySelectorAll('.ygg-search__opt:not(.ygg-search__all)').length:0;"
+            "gtag('event','search',{q_len:q.length,results:n});"
+            "if(!n)gtag('event','search_no_result',{q:q.replace(/[0-9]/g,'#').slice(0,30)});},1000);});"
+            "</script>"
             f'<script async src="https://www.googletagmanager.com/gtag/js?id={mid}"></script>')
 
 
