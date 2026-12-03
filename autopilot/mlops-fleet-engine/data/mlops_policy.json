@@ -1,0 +1,26 @@
+{
+  "policy_version": 1,
+  "generation": 1,
+  "updated_at_kst": "2026-12-04T00:02:23+09:00",
+  "retry_backoff_sec": 75,
+  "stale_threshold_hours": 12,
+  "health_target_pct": 85.0,
+  "evolution_cadence_hours": 6,
+  "auto_degrade_on_oauth_error": true,
+  "priority_remediation_order": [
+    "dream8837z.github.io",
+    "shopping_shorts_automation",
+    "youtube-shorts-autopilot"
+  ],
+  "last_metrics": {
+    "total_repos": 15,
+    "active_cloud_pipelines": 8,
+    "healthy_pipelines": 5,
+    "attention_count": 3,
+    "static_or_local_count": 7,
+    "pass_rate_recent_pct": 73.7,
+    "fleet_health_score": 69.2,
+    "total_recent_runs_sampled": 38
+  },
+  "last_rationale": "3개 파이프라인 경고 감지 → 재시도 백오프 75s로 상향, 감시 주기 6h 유지"
+}

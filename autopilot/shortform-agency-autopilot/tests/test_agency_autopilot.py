@@ -180,6 +180,54 @@ class TestEndToEndAgencyPipeline(unittest.TestCase):
                 self.assertTrue(0.80 <= w <= 1.35)
             self.assertTrue(Path(r2["report_path"]).exists())
 
+    def test_youtube_publisher_degrades_gracefully_on_expired_oauth(self) -> None:
+        import urllib.error
+        from unittest.mock import patch
+        from agency_engine import youtube_publisher
+
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_dir = Path(tmp)
+            out_dir = tmp_dir / "output"
+            q_dir = out_dir / "publish_queue"
+            q_dir.mkdir(parents=True, exist_ok=True)
+            q_file = q_dir / "2026-12-03_youtube_shorts_queue.json"
+            q_file.write_text(
+                json.dumps(
+                    [
+                        {
+                            "client_id": "test_client",
+                            "mp4_path": str(tmp_dir / "dummy.mp4"),
+                            "youtube_title": "Test Title",
+                            "youtube_description": "Test Desc",
+                            "funnel_utm_url": "https://dream8837z.github.io/shortform-agency/",
+                        }
+                    ]
+                ),
+                encoding="utf-8",
+            )
+            cfg = AgencyConfig(output_dir=out_dir)
+            fake_creds = {
+                "client_id": "cid",
+                "client_secret": "csec",
+                "refresh_token": "expired_tok",
+            }
+            err = urllib.error.HTTPError(
+                url=youtube_publisher.OAUTH_TOKEN_URL,
+                code=400,
+                msg="Bad Request",
+                hdrs=None,
+                fp=None,
+            )
+            with patch.object(youtube_publisher, "_get_youtube_creds", return_value=fake_creds):
+                with patch.object(youtube_publisher, "_refresh_access_token", side_effect=err):
+                    summary = youtube_publisher.publish_latest_queue(max_uploads=1, dry_run=False, config=cfg)
+
+            self.assertFalse(summary["ok"])
+            self.assertEqual(summary["mode"], "OAUTH_REFRESH_FAILED")
+            self.assertIn("Refresh YOUTUBE_REFRESH_TOKEN", summary["action_required"])
+            saved = json.loads((q_dir / "last_publish_result.json").read_text(encoding="utf-8"))
+            self.assertEqual(saved["mode"], "OAUTH_REFRESH_FAILED")
+
 
 if __name__ == "__main__":
     unittest.main()

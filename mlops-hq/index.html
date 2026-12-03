@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Autopilot MLOps HQ — 15개 프로젝트 통합 관제 및 자가진화</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Fira+Sans:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0D1117;
+      --surface: #161B22;
+      --card: #182424;
+      --card-alt: #131B24;
+      --border: #30363D;
+      --text: #E6EDF3;
+      --muted: #94A3B8;
+      --primary: #00FF41;
+      --healthy: #10B981;
+      --warn: #F59E0B;
+      --danger: #EF4444;
+      --radius: 12px;
+      --font-sans: 'Fira Sans', 'Pretendard', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    * { box-sizing: border-box; }
+    ::selection { background: rgba(0, 255, 65, 0.22); color: #E6EDF3; }
+    ::-webkit-scrollbar { width: 9px; height: 9px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 6px; }
+    ::-webkit-scrollbar-thumb:hover { background: #484F58; }
+    html { color-scheme: dark; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.55;
+      font-size: 15px;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    :focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+    .wrap {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 28px 20px 72px;
+    }
+    .hud-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding-bottom: 20px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      background: rgba(0, 255, 65, 0.1);
+      border: 1px solid rgba(0, 255, 65, 0.35);
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(1.35rem, 2.2vw, 1.8rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .header-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .freshness-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--text);
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--primary);
+      box-shadow: 0 0 8px rgba(0, 255, 65, 0.65);
+    }
+    .dot.stale {
+      background: var(--warn);
+      box-shadow: 0 0 8px rgba(245, 158, 11, 0.65);
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+    @media (max-width: 980px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 540px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+    }
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+    .kpi-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .kpi-value {
+      margin-top: 8px;
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.15;
+    }
+    .kpi-value.accent { color: var(--primary); }
+    .kpi-sub {
+      margin-top: 6px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    section {
+      margin-top: 32px;
+    }
+    h2 {
+      margin: 0 0 14px;
+      font-size: 1.2rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .filter-btn {
+      cursor: pointer;
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      font-family: var(--font-sans);
+      min-height: 40px;
+      transition: border-color 180ms ease, color 180ms ease, background 180ms ease;
+    }
+    .filter-btn:hover {
+      color: var(--text);
+      border-color: #484F58;
+    }
+    .filter-btn.active {
+      background: rgba(0, 255, 65, 0.12);
+      color: var(--primary);
+      border-color: rgba(0, 255, 65, 0.45);
+    }
+    .search-input {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 14px;
+      min-height: 40px;
+      min-width: 240px;
+      font-size: 0.9rem;
+      font-family: var(--font-sans);
+    }
+    .search-input::placeholder { color: var(--muted); }
+    .table-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    th, td {
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: middle;
+    }
+    th {
+      background: #12171D;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.8rem;
+      white-space: nowrap;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(255, 255, 255, 0.02); }
+    .repo-cell {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .repo-link {
+      font-weight: 600;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .repo-link:hover { color: var(--primary); text-decoration: underline; text-underline-offset: 3px; }
+    .repo-vis {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.76rem;
+      color: var(--muted);
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+    .repo-desc {
+      color: var(--muted);
+      font-size: 0.8rem;
+      margin-top: 3px;
+      max-width: 48ch;
+    }
+    .wf-name { font-weight: 500; }
+    .muted-sm { color: var(--muted); font-size: 0.78rem; margin-top: 2px; }
+    .num-col { white-space: nowrap; font-weight: 600; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+    .badge-healthy {
+      background: rgba(16, 185, 129, 0.14);
+      color: #34D399;
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+    .badge-warn {
+      background: rgba(245, 158, 11, 0.14);
+      color: #FBBF24;
+      border-color: rgba(245, 158, 11, 0.38);
+    }
+    .badge-danger {
+      background: rgba(239, 68, 68, 0.14);
+      color: #F87171;
+      border-color: rgba(239, 68, 68, 0.38);
+    }
+    .badge-muted {
+      background: rgba(148, 163, 184, 0.12);
+      color: var(--muted);
+      border-color: var(--border);
+    }
+    .action-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      text-decoration: none;
+      font-size: 0.8rem;
+      color: var(--text);
+      white-space: nowrap;
+      transition: border-color 180ms ease, color 180ms ease;
+    }
+    .action-link:hover { border-color: var(--primary); color: var(--primary); }
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 960px) {
+      .split-grid { grid-template-columns: 1fr; }
+    }
+    .panel {
+      background: var(--card-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+    .panel h3 {
+      margin: 0 0 10px;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+    .muted { color: var(--muted); font-size: 0.88rem; margin: 0 0 14px; }
+    .bar-row { margin-bottom: 12px; }
+    .bar-row:last-child { margin-bottom: 0; }
+    .bar-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      margin-bottom: 5px;
+    }
+    .bar-val { color: var(--primary); font-weight: 600; }
+    .bar-track {
+      height: 8px;
+      border-radius: 999px;
+      background: #0B1017;
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--healthy), var(--primary));
+      border-radius: 999px;
+    }
+    .remedy-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 14px;
+    }
+    .remedy-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .remedy-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .remedy-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text);
+    }
+    .remedy-summary {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--text);
+    }
+    .remedy-action {
+      margin: 0;
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      align-self: flex-start;
+      padding: 8px 13px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card-alt);
+      text-decoration: none;
+      font-size: 0.83rem;
+      font-weight: 600;
+      min-height: 40px;
+      transition: border-color 180ms ease, color 180ms ease;
+    }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+    .remedy-empty {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 16px;
+      border-radius: var(--radius);
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #34D399;
+      font-weight: 500;
+    }
+    .cli-box {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: var(--radius);
+      background: #090D13;
+      border: 1px solid var(--border);
+      font-size: 0.84rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.001ms !important;
+        animation-duration: 0.001ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="hud-header">
+      <div class="brand-row">
+        <div class="brand-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.07 4.93A10 10 0 0 0 6.99 3.34"/><path d="M4 6h.01"/><path d="M2.29 9.62A10 10 0 1 0 21.31 8.35"/><path d="M16.24 7.76A6 6 0 1 0 8.23 16.67"/><path d="M12 18h.01"/><path d="M17.99 11.66A6 6 0 0 1 15.77 16.67"/><circle cx="12" cy="12" r="2"/><path d="m13.41 10.59 5.66-5.66"/></svg></div>
+        <div>
+          <h1>Autopilot MLOps HQ</h1>
+          <p class="subtitle">15개 복구 프로젝트 · 무인 클라우드 스케줄 · 자가진화 정책 관제</p>
+        </div>
+      </div>
+      <div class="header-meta">
+        <div class="freshness-pill" id="freshness-pill" data-utc="2026-12-03T15:02:06+00:00" data-stale-hours="12">
+          <span class="dot" id="freshness-dot"></span>
+          <span class="mono" id="freshness-label">수집 시각: 2026-12-04 00:02:06 KST</span>
+        </div>
+        <a class="action-link" href="../index.html">메인 허브로 돌아가기</a>
+      </div>
+    </header>
+
+    <section class="kpi-grid" aria-label="핵심 운영 지표">
+      <article class="kpi-card">
+        <div class="kpi-label">전체 플릿 건강도</div>
+        <div class="kpi-value accent mono">69.2%</div>
+        <div class="kpi-sub mono">목표 85.0% · 총 15개 저장소</div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-label">활성 클라우드 파이프라인</div>
+        <div class="kpi-value mono">8 / 15</div>
+        <div class="kpi-sub mono">정상 5 · 로컬/정적 7</div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-label">최근 워크플로우 통과율</div>
+        <div class="kpi-value mono">73.7%</div>
+        <div class="kpi-sub mono">최근 실행 38건 표본</div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-label">MLOps 자가진화 세대</div>
+        <div class="kpi-value mono">Gen 1</div>
+        <div class="kpi-sub mono">조치 필요 3건 · 주기 6h</div>
+      </article>
+    </section>
+
+    <section aria-labelledby="fleet-heading">
+      <h2 id="fleet-heading"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg><span>전체 프로젝트 실시간 상태 매트릭스</span></h2>
+      <div class="toolbar">
+        <div class="filter-group" role="group" aria-label="상태별 필터">
+          <button type="button" class="filter-btn active" data-filter="all">전체 (15)</button>
+          <button type="button" class="filter-btn" data-filter="healthy">정상 (5)</button>
+          <button type="button" class="filter-btn" data-filter="attention">조치 필요 (3)</button>
+          <button type="button" class="filter-btn" data-filter="local">로컬/정적 (7)</button>
+        </div>
+        <input type="search" id="repo-search" class="search-input" placeholder="저장소 이름 또는 설명 검색..." aria-label="저장소 검색" />
+      </div>
+      <div class="table-panel">
+        <table>
+          <thead>
+            <tr>
+              <th>저장소</th>
+              <th>상태</th>
+              <th>브랜치</th>
+              <th>최근 워크플로우</th>
+              <th>통과율</th>
+              <th>실행 로그</th>
+            </tr>
+          </thead>
+          <tbody id="fleet-tbody">
+            
+            <tr data-group="attention" data-name="dream8837z.github.io" data-desc="unified 713+ page hub of free finance calculators, b2b micro-saas web apps, and client-side developer &amp; ai utilities.">
+              <td>
+                <div class="repo-cell">
+                  <a class="repo-link" href="https://github.com/dream8837z/dream8837z.github.io" target="_blank" rel="noopener noreferrer">dream8837z.github.io</a>
+                  <span class="repo-vis"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg><span>Public</span></span>
+                </div>
+                <div class="repo-desc">Unified 713+ page hub of free finance calculators, B2B Micro-SaaS web apps, and client-sid</div>
+              </td>
+              <td><span class="badge badge-warn">인증 갱신 필요</span></td>
+              <td class="mono">main</td>
+              <td>
+                <div class="wf-name">pages build and deployment</div>
+                <div class="mono muted-sm">SUCCESS · 2026-12-03 13:45</div>
+              </td>
+              <td class="mono num-col">80%</td>
+              <td>
+                <a class="action-link" href="https://github.com/dream8837z/dream8837z.github.io/actions/runs/47119123305" target="_blank" rel="noopener noreferrer">
+                  <span>로그 보기</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+                </a>
+              </td>
+            </tr>
+            
+
+            <tr data-group="attention" data-name="youtube-shorts-autopilot" data-desc="remotion 30fps + opus 5.5 + elevenlabs daily 4-shorts autopilot">
+              <td>
+                <div class="repo-cell">
+                  <a class="repo-link" href="https://github.com/dream8837z/youtube-shorts-autopilot" target="_blank" rel="noopener noreferrer">youtube-shorts-autopilot</a>
+                  <span class="repo-vis"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span>Private</span></span>
+                </div>
+                <div class="repo-desc">Remotion 30fps + Opus 5.5 + ElevenLabs Daily 4-Shorts Autopilot</div>
+              </td>
+              <td><span class="badge badge-warn">인증 갱신 필요</span></td>
+              <td class="mono">main</td>
+              <td>
+                <div class="wf-name">Daily 18:00 KST KakaoTalk Report</div>
+                <div class="mono muted-sm">SUCCESS · 2026-12-03 10:39</div>
+              </td>
+              <td class="mono num-col">60%</td>
+              <td>
+                <a class="action-link" href="https://github.com/dream8837z/youtube-shorts-autopilot/actions/runs/47088279563" target="_blank" rel="noopener noreferrer">
+                  <span>로그 보기</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+                </a>
+              </td>
+            </tr>
+            
+
+            <tr data-group="attention" data-name="shopping_shorts_automation" data-desc="">
+              <td>
+                <div class="repo-cell">
+                  <a class="repo-link" href="https://github.com/dream8837z/shopping_shorts_automation" target="_blank" rel="noopener noreferrer">shopping_shorts_automation</a>
+                  <span class="repo-vis"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span>Private</span></span>
+                </div>
+                <div class="repo-desc">저장소 설명 없음</div>
+              </td>
+              <td><span class="badge badge-danger">네트워크/차단 점검</span></td>
+              <td class="mono">main</td>
+              <td>
+                <div class="wf-name">shorts-autopilot</div>
+                <div class="mono muted-sm">FAILURE · 2026-12-02 17:25</div>
+              </td>
+              <td class="mono num-col">20%</td>
+              <td>
+                <a class="action-link" href="https://github.com/dream8837z/shopping_shorts_automation/actions/runs/46933269565" target="_blank" rel="noopener noreferrer">
+                  <span>로그 보기</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+                </a>
+              </td>
+            </tr>
+            
+
+            <tr data-group="healthy" data-name="pseo-revenue-autopilot" data-desc="505+ automated korean &amp; global financial, real estate, tax &amp; subsidy calculators synced daily with official public apis.">
+              <td>
+                <div class="repo-cell">
+                  <a class="repo-link" href="https://github.com/dream8837z/pseo-revenue-autopilot" target="_blank" rel="noopener noreferrer">pseo-revenue-autopilot</a>
+                  <span class="repo-vis"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg><span>Public</span></span>
+                </div>
+                <div class="repo-desc">505+ automated Korean &amp; Global financial, real estate, tax &amp; subsidy calculators synced da</div>
+              </td>
+              <td><span class="badge badge-healthy">정상 가동</span></td>
+              <td class="mono">main</td>
+              <td>
+                <div class="wf-name">Daily pSEO Data Sync &amp; Deploy</div>
+                <div class="mono muted-sm">SUCCESS · 2026-12-03 08:38</div>
+              </td>
+              <td class="mono num-col">100%</td>
+              <td>
+                <a class="action-link" href="https://github.com/dream8837z/pseo-revenue-autopilot/actions/runs/47068404116" target="_blank" rel="noopener noreferrer">
+                  <span>로그 보기</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+                </a>
+              </td>
+            </tr>
+            
+
+            <tr data-group="local" data-name="signal-lost" data-desc="">
+              <td>
+                <div class="repo-cell">
+                  <a class="repo-link" href="https://github.com/dream8837z/signal-lost" target="_blank" rel="noopener noreferrer">signal-lost</a>
+                  <span class="repo-vis"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span>Private</span></span>
+                </div>
+                <div class="repo-desc">저장소 설명 없음</div>
+              </td>
+              <td><span class="badge badge-muted">로컬/정적 저장소</span></td>
+              <td class="mono">main</td>
+              <td>
+                <div class="wf-name">GitHub Actions 없음</div>
+                <div class="mono muted-sm">NONE · 2026-11-29 08:33</div>
+              </td>
+              <td class="mono num-col">—</td>
+              <td>
+                <a class="action-link" href="https://github.com/dream8837z/signal-lost/actions" target="_blank" rel="noopener noreferrer">
+                  <span>로그 보기</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+                </a>
+              </td>
+            </tr>
+            
+
+            <tr data-group="healthy" data-name="hallelujah" data-desc="">
+              <td>
+                <div class="repo-cell">
+                  <a class="repo-link" href="https://github.com/dream8837z/hallelujah" target="_blank" rel="noopener noreferrer">hallelujah</a>
+                  <span class="repo-vis"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span>Private</span></span>
+                </div>
+                <div class="repo-desc">저장소 설명 없음</div>
+              </td>
+              <td><span class="badge badge-healthy">정상 가동</span></td>
+              <td class="mono">claude/youthful-pasteur-9zrwxb</td>
+              <td>
+                <div class="wf-name">deploy</div>
+                <div class="mono muted-sm">SUCCESS · 2026-11-29 07:21</div>
+              </td>
+              <td class="mono num-col">67%</td>
+              <td>
+                <a class="action-link" href="https://github.com/dream8837z/hallelujah/actions/runs/46237644739" target="_blank" rel="noopener noreferrer">
+                  <span>로그 보기</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+                </a>
+              </td>
+            </tr>
+            
+
+            <tr data-group="healthy" data-name="devtool-ai-utility-autopilot" data-desc="toolforge pro — 95 free 100% client-side developer tools (json, jwt, cron, regex, http, ai prompts) with llms.txt &amp; indexnow.">
+              <td>
+                <div class="repo-cell">
+                  <a class="repo-link" href="https://github.com/dream8837z/devtool-ai-utility-autopilot" target="_blank" rel="noopener noreferrer">devtool-ai-utility-autopilot</a>
+                  <span class="repo-vis"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg><span>Public</span></span>
+                </div>
+                <div class="repo-desc">ToolForge Pro — 95 free 100% client-side developer tools (JSON, JWT, Cron, Regex, HTTP, AI</div>
+              </td>
+              <td><span class="badge badge-healthy">정상 가동</span></td>
+              <td class="mono">main</td>
+              <td>
+                <div class="wf-name">Daily ToolForge Pro Build, IndexNow Ping &amp; Deploy</div>
+                <div class="mono muted-sm">SUCCESS · 2026-12-03 09:56</div>
+              </td>
+              <td class="mono num-col">100%</td>
+              <td>
+                <a class="action-link" href="https://github.com/dream8837z/devtool-ai-utility-autopilot/actions/runs/47081009480" target="_blank" rel="noopener noreferrer">
+                  <span>로그 보기</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+                </a>
+              </td>
+            </tr>
+            
+
+            <tr data-group="healthy" data-name="passive-income-microsaas-autopilot" data-desc="wealthstack studio — 4 free browser b2b micro-saas apps (clutch, propyield pro, diviflow, pd-pod) &amp; 113 passive income calculators.">
+              <td>
+                <div class="repo-cell">
+                  <a class="repo-link" href="https://github.com/dream8837z/passive-income-microsaas-autopilot" target="_blank" rel="noopener noreferrer">passive-income-microsaas-autopilot</a>
+                  <span class="repo-vis"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg><span>Public</span></span>
+                </div>
+                <div class="repo-desc">WealthStack Studio — 4 free browser B2B Micro-SaaS apps (Clutch, PropYield Pro, DiviFlow, </div>
+              </td>
+              <td><span class="badge badge-healthy">정상 가동</span></td>
+              <td class="mono">main</td>
+              <td>
+                <div class="wf-name">Daily 18:00 KST KakaoTalk Automated Status Report</div>
+                <div class="mono muted-sm">SUCCESS · 2026-12-03 11:05</div>
+              </td>
+              <td class="mono num-col">100%</td>
+              <td>
+                <a class="action-link" href="https://github.com/dream8837z/passive-income-microsaas-autopilot/actions/runs/47092461707" target="_blank" rel="noopener noreferrer">
+                  <span>로그 보기</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+                </a>
+              </td>
+            </tr>
+            
+
+            <tr data-group="local" data-name="jarvis" data-desc="">
+              <td>
+                <div class="repo-cell">
+                  <a class="repo-link" href="https://github.com/dream8837z/JARVIS" target="_blank" rel="noopener noreferrer">JARVIS</a>
+                  <span class="repo-vis"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span>Private</span></span>
+                </div>
+                <div class="repo-desc">저장소 설명 없음</div>
+              </td>
+              <td><span class="badge badge-muted">로컬/정적 저장소</span></td>
+              <td class="mono">claude/nifty-pasteur-kkks8r</td>
+              <td>
+                <div class="wf-name">GitHub Actions 없음</div>
+                <div class="mono muted-sm">NONE · 2026-11-26 11:21</div>
+              </td>
+              <td class="mono num-col">—</td>
+              <td>
+                <a class="action-link" href="https://github.com/dream8837z/JARVIS/actions" target="_blank" rel="noopener noreferrer">
+                  <span>로그 보기</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+                </a>
+              </td>
+            </tr>
+            
+
+            <tr data-group="local" data-name="claude-main-skill" data-desc="">
+              <td>
+                <div class="repo-cell">
+                  <a class="repo-link" href="https://github.com/dream8837z/Claude-Main-Skill" target="_blank" rel="noopener noreferrer">Claude-Main-Skill</a>
+                  <span class="repo-vis"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg><span>Public</span></span>
+                </div>
+                <div class="repo-desc">저장소 설명 없음</div>
+              </td>
+              <td><span class="badge badge-muted">로컬/정적 저장소</span></td>
+              <td class="mono">main</td>
+              <td>
+                <div class="wf-name">GitHub Actions 없음</div>
+                <div class="mono muted-sm">NONE · 2026-11-19 02:17</div>
+              </td>
+              <td class="mono num-col">—</td>
+              <td>
+                <a class="action-link" href="https://github.com/dream8837z/Claude-Main-Skill/actions" target="_blank" rel="noopener noreferrer">
+                  <span>로그 보기</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+                </a>
+              </td>
+            </tr>
+            
+
+            <tr data-group="local" data-name="phil" data-desc="phil is a self-improving trader: an ai agent that trades short-term prediction markets and rewrites his own strategy after every settled bet. paper 24/7 in the cloud; small capped real stakes via pearl connect.">
+              <td>
+                <div class="repo-cell">
+                  <a class="repo-link" href="https://github.com/dream8837z/phil" target="_blank" rel="noopener noreferrer">phil</a>
+                  <span class="repo-vis"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg><span>Public</span></span>
+                </div>
+                <div class="repo-desc">Phil is a self-improving trader: an AI agent that trades short-term prediction markets and</div>
+              </td>
+              <td><span class="badge badge-muted">로컬/정적 저장소</span></td>
+              <td class="mono">main</td>
+              <td>
+                <div class="wf-name">GitHub Actions 없음</div>
+                <div class="mono muted-sm">NONE · 2026-10-31 03:06</div>
+              </td>
+              <td class="mono num-col">—</td>
+              <td>
+                <a class="action-link" href="https://github.com/dream8837z/phil/actions" target="_blank" rel="noopener noreferrer">
+                  <span>로그 보기</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+                </a>
+              </td>
+            </tr>
+            
+
+            <tr data-group="local" data-name="idle-rpg" data-desc="based on claude vibe coding">
+              <td>
+                <div class="repo-cell">
+                  <a class="repo-link" href="https://github.com/dream8837z/idle-rpg" target="_blank" rel="noopener noreferrer">idle-rpg</a>
+                  <span class="repo-vis"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span>Private</span></span>
+                </div>
+                <div class="repo-desc">based on claude vibe coding</div>
+              </td>
+              <td><span class="badge badge-muted">로컬/정적 저장소</span></td>
+              <td class="mono">main</td>
+              <td>
+                <div class="wf-name">GitHub Actions 없음</div>
+                <div class="mono muted-sm">NONE · 2026-10-24 19:19</div>
+              </td>
+              <td class="mono num-col">—</td>
+              <td>
+                <a class="action-link" href="https://github.com/dream8837z/idle-rpg/actions" target="_blank" rel="noopener noreferrer">
+                  <span>로그 보기</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+                </a>
+              </td>
+            </tr>
+            
+
+            <tr data-group="healthy" data-name="mendatory_skill_claude" data-desc="">
+              <td>
+                <div class="repo-cell">
+                  <a class="repo-link" href="https://github.com/dream8837z/mendatory_skill_claude" target="_blank" rel="noopener noreferrer">mendatory_skill_claude</a>
+                  <span class="repo-vis"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg><span>Public</span></span>
+                </div>
+                <div class="repo-desc">저장소 설명 없음</div>
+              </td>
+              <td><span class="badge badge-healthy">정상 가동</span></td>
+              <td class="mono">main</td>
+              <td>
+                <div class="wf-name">Windows 설치 관리자 스모크 테스트</div>
+                <div class="mono muted-sm">SUCCESS · 2026-09-03 07:02</div>
+              </td>
+              <td class="mono num-col">60%</td>
+              <td>
+                <a class="action-link" href="https://github.com/dream8837z/mendatory_skill_claude/actions/runs/33726124912" target="_blank" rel="noopener noreferrer">
+                  <span>로그 보기</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+                </a>
+              </td>
+            </tr>
+            
+
+            <tr data-group="local" data-name="extra-booster" data-desc="클로드코드가 토큰을 모두 사용했을 경우 자동으로 전환하여 끊기지않게 답변을 마무리하는 nvidia 무료 ai">
+              <td>
+                <div class="repo-cell">
+                  <a class="repo-link" href="https://github.com/dream8837z/Extra-Booster" target="_blank" rel="noopener noreferrer">Extra-Booster</a>
+                  <span class="repo-vis"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg><span>Public</span></span>
+                </div>
+                <div class="repo-desc">클로드코드가 토큰을 모두 사용했을 경우 자동으로 전환하여 끊기지않게 답변을 마무리하는 NVIDIA 무료 AI</div>
+              </td>
+              <td><span class="badge badge-muted">로컬/정적 저장소</span></td>
+              <td class="mono">main</td>
+              <td>
+                <div class="wf-name">GitHub Actions 없음</div>
+                <div class="mono muted-sm">NONE · 2026-08-09 06:10</div>
+              </td>
+              <td class="mono num-col">—</td>
+              <td>
+                <a class="action-link" href="https://github.com/dream8837z/Extra-Booster/actions" target="_blank" rel="noopener noreferrer">
+                  <span>로그 보기</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+                </a>
+              </td>
+            </tr>
+            
+
+            <tr data-group="local" data-name="hwp-hwpx-proposal-mcp" data-desc="an ai agent specialized in drafting korean proposals (.hwp / .hwpx) — reads, writes, and edits hancom office files while strictly adhering to predefined formatting rules: character width, letter spacing, margins, line spacing, fonts, font sizes, and bullet styles.">
+              <td>
+                <div class="repo-cell">
+                  <a class="repo-link" href="https://github.com/dream8837z/hwp-hwpx-proposal-mcp" target="_blank" rel="noopener noreferrer">hwp-hwpx-proposal-mcp</a>
+                  <span class="repo-vis"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg><span>Public</span></span>
+                </div>
+                <div class="repo-desc">An AI agent specialized in drafting Korean proposals (.hwp / .hwpx) — reads, writes, and e</div>
+              </td>
+              <td><span class="badge badge-muted">로컬/정적 저장소</span></td>
+              <td class="mono">main</td>
+              <td>
+                <div class="wf-name">GitHub Actions 없음</div>
+                <div class="mono muted-sm">NONE · 2026-07-22 19:06</div>
+              </td>
+              <td class="mono num-col">—</td>
+              <td>
+                <a class="action-link" href="https://github.com/dream8837z/hwp-hwpx-proposal-mcp/actions" target="_blank" rel="noopener noreferrer">
+                  <span>로그 보기</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+                </a>
+              </td>
+            </tr>
+            
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="evolution-heading">
+      <h2 id="evolution-heading"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 16 1.5 1.5"/><path d="m14 8-1.5-1.5"/><path d="M15 2c-1.798 1.998-2.518 3.995-2.807 5.993"/><path d="m16.5 10.5 1 1"/><path d="m17 6-2.891-2.891"/><path d="M2 15c6.667-6 13.333 0 20-6"/><path d="m20 9 .891.891"/><path d="M3.109 14.109 4 15"/><path d="m6.5 12.5 1 1"/><path d="m7 18 2.891 2.891"/><path d="M9 22c1.798-1.998 2.518-3.995 2.807-5.993"/></svg><span>자가학습 · 정책 진화 체계 (Bounded MLOps)</span></h2>
+      <div class="split-grid">
+        <div class="panel">
+          <h3>숏폼 에이전시 학습 가중치 (v14)</h3>
+          <p class="muted">[TR-2026-Q4-01] 2026 하반기 쇼츠/릴스 피드에서 4단어 이하 초단문 카라오케와 1.16x 속도가 3초 잔존율을 +14% 개선함.</p>
+          
+            <div class="bar-row">
+              <div class="bar-head">
+                <span class="mono">comparison</span>
+                <span class="mono bar-val">1.35x</span>
+              </div>
+              <div class="bar-track" role="progressbar" aria-valuenow="1.35" aria-valuemin="0.8" aria-valuemax="1.4">
+                <div class="bar-fill" style="width:100.0%"></div>
+              </div>
+            </div>
+            
+
+            <div class="bar-row">
+              <div class="bar-head">
+                <span class="mono">loss_warning</span>
+                <span class="mono bar-val">1.27x</span>
+              </div>
+              <div class="bar-track" role="progressbar" aria-valuenow="1.27" aria-valuemin="0.8" aria-valuemax="1.4">
+                <div class="bar-fill" style="width:94.1%"></div>
+              </div>
+            </div>
+            
+
+            <div class="bar-row">
+              <div class="bar-head">
+                <span class="mono">contrarian</span>
+                <span class="mono bar-val">1.19x</span>
+              </div>
+              <div class="bar-track" role="progressbar" aria-valuenow="1.19" aria-valuemin="0.8" aria-valuemax="1.4">
+                <div class="bar-fill" style="width:88.1%"></div>
+              </div>
+            </div>
+            
+
+            <div class="bar-row">
+              <div class="bar-head">
+                <span class="mono">info_gap</span>
+                <span class="mono bar-val">1.17x</span>
+              </div>
+              <div class="bar-track" role="progressbar" aria-valuenow="1.17" aria-valuemin="0.8" aria-valuemax="1.4">
+                <div class="bar-fill" style="width:86.7%"></div>
+              </div>
+            </div>
+            
+
+            <div class="bar-row">
+              <div class="bar-head">
+                <span class="mono">authority_pro</span>
+                <span class="mono bar-val">1.11x</span>
+              </div>
+              <div class="bar-track" role="progressbar" aria-valuenow="1.11" aria-valuemin="0.8" aria-valuemax="1.4">
+                <div class="bar-fill" style="width:82.2%"></div>
+              </div>
+            </div>
+            
+
+            <div class="bar-row">
+              <div class="bar-head">
+                <span class="mono">listicle_number</span>
+                <span class="mono bar-val">0.85x</span>
+              </div>
+              <div class="bar-track" role="progressbar" aria-valuenow="0.85" aria-valuemin="0.8" aria-valuemax="1.4">
+                <div class="bar-fill" style="width:63.0%"></div>
+              </div>
+            </div>
+            
+
+            <div class="bar-row">
+              <div class="bar-head">
+                <span class="mono">story_empathy</span>
+                <span class="mono bar-val">0.83x</span>
+              </div>
+              <div class="bar-track" role="progressbar" aria-valuenow="0.83" aria-valuemin="0.8" aria-valuemax="1.4">
+                <div class="bar-fill" style="width:61.5%"></div>
+              </div>
+            </div>
+            
+        </div>
+        <div class="panel">
+          <h3>플릿 MLOps 진화 원장 (최근 세대)</h3>
+          <p class="muted">3개 파이프라인 경고 감지 → 재시도 백오프 75s로 상향, 감시 주기 6h 유지</p>
+          <div class="table-panel">
+            <table>
+              <thead>
+                <tr>
+                  <th>세대</th>
+                  <th>버전</th>
+                  <th>건강도</th>
+                  <th>진화 시각 (KST)</th>
+                  <th>자율 조정 내역</th>
+                </tr>
+              </thead>
+              <tbody>
+                
+            <tr>
+              <td class="mono">Gen 1</td>
+              <td class="mono">v1</td>
+              <td class="mono">69.2%</td>
+              <td class="mono">2026-12-04 00:02</td>
+              <td>3개 파이프라인 경고 감지 → 재시도 백오프 75s로 상향, 감시 주기 6h 유지</td>
+            </tr>
+            
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="remedy-heading">
+      <h2 id="remedy-heading"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg><span>무인 자가진단 및 외부 Secret 복구 가이드</span></h2>
+      <div class="remedy-grid">
+        
+            <article class="remedy-card">
+              <div class="remedy-top">
+                <div class="remedy-title">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+                  <strong>dream8837z.github.io</strong>
+                </div>
+                <span class="badge badge-warn mono">YOUTUBE_REFRESH_TOKEN</span>
+              </div>
+              <p class="remedy-summary">유튜브 OAuth2 Refresh Token 만료(HTTP 400). 블로그·SEO 배포는 정상 동작하도록 격리됨.</p>
+              <p class="remedy-action">조치 방법: Google OAuth Playground 또는 로컬 oauth_setup으로 새 YOUTUBE_REFRESH_TOKEN 발급 후 Secret 갱신</p>
+              <a class="btn-outline" href="https://github.com/dream8837z/dream8837z.github.io/settings/secrets/actions" target="_blank" rel="noopener noreferrer">
+                <span>GitHub Secrets 바로 열기</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+              </a>
+            </article>
+            
+
+            <article class="remedy-card">
+              <div class="remedy-top">
+                <div class="remedy-title">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+                  <strong>youtube-shorts-autopilot</strong>
+                </div>
+                <span class="badge badge-warn mono">YOUTUBE_REFRESH_TOKEN / LLM_API</span>
+              </div>
+              <p class="remedy-summary">클라우드 쇼츠 업로드 단계에서 OAuth 또는 외부 API 오류가 간헐적으로 발생함.</p>
+              <p class="remedy-action">조치 방법: YOUTUBE_REFRESH_TOKEN 및 API 키 유효성 점검 후 GitHub Secrets 업데이트</p>
+              <a class="btn-outline" href="https://github.com/dream8837z/youtube-shorts-autopilot/settings/secrets/actions" target="_blank" rel="noopener noreferrer">
+                <span>GitHub Secrets 바로 열기</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+              </a>
+            </article>
+            
+
+            <article class="remedy-card">
+              <div class="remedy-top">
+                <div class="remedy-title">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+                  <strong>shopping_shorts_automation</strong>
+                </div>
+                <span class="badge badge-danger mono">AUTOPILOT_ENV</span>
+              </div>
+              <p class="remedy-summary">GitHub Actions 러너 IP가 프록시 LLM 엔드포인트(Cloudflare 403)에서 차단되고 YT_REFRESH_TOKEN이 만료됨.</p>
+              <p class="remedy-action">조치 방법: 공식 Anthropic/OpenAI 엔드포인트 또는 허용된 API 키와 새 YT_REFRESH_TOKEN으로 AUTOPILOT_ENV 갱신</p>
+              <a class="btn-outline" href="https://github.com/dream8837z/shopping_shorts_automation/settings/secrets/actions" target="_blank" rel="noopener noreferrer">
+                <span>GitHub Secrets 바로 열기</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+              </a>
+            </article>
+            
+      </div>
+      <div class="cli-box">
+        <div>
+          <strong>로컬 통합 제어 CLI</strong>
+          <div class="muted-sm">전체 테스트·플릿 상태 동기화·대시보드 프리뷰를 한 줄로 실행합니다.</div>
+        </div>
+        <code class="mono">~/projects/autopilot-ctl.sh status</code>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      var pill = document.getElementById('freshness-pill');
+      var dot = document.getElementById('freshness-dot');
+      var label = document.getElementById('freshness-label');
+      if (pill && pill.dataset.utc) {
+        var ts = Date.parse(pill.dataset.utc);
+        var limitHrs = Number(pill.dataset.staleHours || 12);
+        if (!isNaN(ts)) {
+          var ageHrs = (Date.now() - ts) / 3600000;
+          if (ageHrs > limitHrs) {
+            dot.classList.add('stale');
+            label.textContent += ' · STALE (' + ageHrs.toFixed(1) + 'h 경과)';
+          } else {
+            label.textContent += ' · LIVE';
+          }
+        }
+      }
+
+      var activeFilter = 'all';
+      var searchInput = document.getElementById('repo-search');
+      var rows = Array.prototype.slice.call(document.querySelectorAll('#fleet-tbody tr'));
+      var buttons = Array.prototype.slice.call(document.querySelectorAll('.filter-btn'));
+
+      function applyFilters() {
+        var q = (searchInput ? searchInput.value : '').trim().toLowerCase();
+        rows.forEach(function (tr) {
+          var groupOk = activeFilter === 'all' || tr.dataset.group === activeFilter;
+          var textOk = !q || (tr.dataset.name || '').indexOf(q) >= 0 || (tr.dataset.desc || '').indexOf(q) >= 0;
+          tr.style.display = (groupOk && textOk) ? '' : 'none';
+        });
+      }
+
+      buttons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeFilter = btn.dataset.filter || 'all';
+          buttons.forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          applyFilters();
+        });
+      });
+
+      if (searchInput) {
+        searchInput.addEventListener('input', applyFilters);
+      }
+    })();
+  </script>
+</body>
+</html>

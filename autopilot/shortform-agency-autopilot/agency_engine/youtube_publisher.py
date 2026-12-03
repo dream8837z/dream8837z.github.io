@@ -149,8 +149,12 @@ def _upload_single_video(token: str, item: Dict[str, Any]) -> Dict[str, Any]:
     }
 
 
-def publish_latest_queue(max_uploads: int = 1, dry_run: bool = False) -> Dict[str, Any]:
-    cfg = AgencyConfig()
+def publish_latest_queue(
+    max_uploads: int = 1,
+    dry_run: bool = False,
+    config: AgencyConfig | None = None,
+) -> Dict[str, Any]:
+    cfg = config or AgencyConfig()
     q_dir = cfg.output_dir / "publish_queue"
     q_files = sorted(q_dir.glob("*_youtube_shorts_queue.json"))
     if not q_files:
@@ -162,7 +166,12 @@ def publish_latest_queue(max_uploads: int = 1, dry_run: bool = False) -> Dict[st
     creds_ready = all(bool(creds[k]) for k in ("client_id", "client_secret", "refresh_token"))
 
     results: List[Dict[str, Any]] = []
+    ok = True
+    error_msg = ""
+    action_required = ""
+
     if dry_run or not creds_ready:
+        mode = "DRY_RUN" if dry_run else "AWAITING_OAUTH"
         for item in items[:max_uploads]:
             results.append(
                 {
@@ -174,25 +183,49 @@ def publish_latest_queue(max_uploads: int = 1, dry_run: bool = False) -> Dict[st
                 }
             )
     else:
-        token = _refresh_access_token(creds)
-        uploaded_count = 0
-        for item in items:
-            if item.get("upload_status") == "UPLOADED" or uploaded_count >= max_uploads:
-                continue
-            res = _upload_single_video(token, item)
-            item["upload_status"] = "UPLOADED"
-            item["shorts_url"] = res["shorts_url"]
-            results.append(res)
-            uploaded_count += 1
-        q_path.write_text(json.dumps(items, ensure_ascii=False, indent=2), encoding="utf-8")
+        try:
+            token = _refresh_access_token(creds)
+        except Exception as exc:
+            ok = False
+            mode = "OAUTH_REFRESH_FAILED"
+            error_msg = str(exc)
+            action_required = "Refresh YOUTUBE_REFRESH_TOKEN in GitHub Secrets"
+        else:
+            mode = "LIVE_UPLOAD"
+            uploaded_count = 0
+            for item in items:
+                if item.get("upload_status") == "UPLOADED" or uploaded_count >= max_uploads:
+                    continue
+                try:
+                    res = _upload_single_video(token, item)
+                    item["upload_status"] = "UPLOADED"
+                    item["shorts_url"] = res["shorts_url"]
+                    results.append(res)
+                    uploaded_count += 1
+                except Exception as exc:
+                    ok = False
+                    error_msg = str(exc)
+                    results.append(
+                        {
+                            "client_id": item.get("client_id", ""),
+                            "status": "UPLOAD_FAILED",
+                            "error": str(exc),
+                        }
+                    )
+            q_path.write_text(json.dumps(items, ensure_ascii=False, indent=2), encoding="utf-8")
 
-    summary = {
-        "ok": True,
+    summary: Dict[str, Any] = {
+        "ok": ok,
         "creds_ready": creds_ready,
-        "mode": "LIVE_UPLOAD" if (creds_ready and not dry_run) else ("DRY_RUN" if dry_run else "AWAITING_OAUTH"),
+        "mode": mode,
         "queue_file": str(q_path),
         "results": results,
     }
+    if error_msg:
+        summary["error"] = error_msg
+    if action_required:
+        summary["action_required"] = action_required
+
     log_path = q_dir / "last_publish_result.json"
     log_path.write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
     return summary
