@@ -14,6 +14,8 @@ import json
 import os
 import re
 import sys
+import xml.etree.ElementTree as ET
+from html.parser import HTMLParser
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
@@ -136,6 +138,107 @@ def blog_gate(text: str, industry: str, previous: Optional[str] = None) -> List[
     if previous is not None and jaccard(text, previous) >= 0.5:
         problems.append("duplicate:J>=0.5")
     return problems
+
+
+VOID_TAGS = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr", "path",
+             "circle", "rect", "line", "polyline", "polygon", "use"}
+OPTIONAL_END = {"p", "li", "dt", "dd", "tr", "td", "th", "option", "thead", "tbody", "tfoot"}
+LEFTOVER = re.compile(r"\{\{|\}\}|\{[a-z_]+\}|\bNone\b|\bundefined\b|\bNaN\b|\[object Object\]")
+
+
+class _HtmlCheck(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.stack: List[str] = []
+        self.problems: List[str] = []
+        self.h1 = 0
+        self.title = ""
+        self.in_title = False
+        self.skip = 0
+        self.meta: Dict[str, str] = {}
+        self.canonical = False
+        self.lang = ""
+        self.text: List[str] = []
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if tag == "html":
+            self.lang = a.get("lang") or ""
+        if tag == "a" and "a" in self.stack:
+            self.problems.append("nested <a>")
+        if tag == "h1":
+            self.h1 += 1
+        if tag == "title":
+            self.in_title = True
+        if tag in ("script", "style"):
+            self.skip += 1
+        if tag == "meta" and a.get("name"):
+            self.meta[a["name"]] = a.get("content") or ""
+        if tag == "link" and a.get("rel") == "canonical" and a.get("href", "").startswith("https://"):
+            self.canonical = True
+        if tag not in VOID_TAGS:
+            self.stack.append(tag)
+
+    def handle_startendtag(self, tag, attrs):
+        self.handle_starttag(tag, attrs)
+        if tag not in VOID_TAGS and self.stack and self.stack[-1] == tag:
+            self.stack.pop()
+
+    def handle_endtag(self, tag):
+        if tag in VOID_TAGS:
+            return
+        if tag == "title":
+            self.in_title = False
+        if tag in ("script", "style"):
+            self.skip = max(0, self.skip - 1)
+        if tag not in self.stack:
+            self.problems.append(f"stray </{tag}>")
+            return
+        while self.stack:
+            top = self.stack.pop()
+            if top == tag:
+                break
+            if top not in OPTIONAL_END:
+                self.problems.append(f"unclosed <{top}> before </{tag}>")
+
+    def handle_data(self, data):
+        if self.in_title:
+            self.title += data
+        elif not self.skip:
+            self.text.append(data)
+
+
+def html_problems(text: str) -> List[str]:
+    """H-22 pre-publish HTML check: structure, head essentials, no template leftovers. Empty list = publishable."""
+    c = _HtmlCheck()
+    c.feed(text)
+    c.close()
+    problems = list(c.problems)
+    if not text.lstrip().lower().startswith("<!doctype html>"):
+        problems.append("missing doctype")
+    problems += [f"unclosed <{t}>" for t in c.stack if t not in OPTIONAL_END]
+    if not c.lang:
+        problems.append("html lang missing")
+    if not c.title.strip():
+        problems.append("empty title")
+    if c.h1 != 1:
+        problems.append(f"h1 count {c.h1}")
+    if not c.meta.get("description", "").strip():
+        problems.append("meta description missing")
+    if not c.canonical and "noindex" not in c.meta.get("robots", ""):
+        problems.append("canonical missing on indexable page")
+    left = LEFTOVER.findall(" ".join(c.text) + " " + c.title)
+    if left:
+        problems.append(f"template leftovers {sorted(set(left))[:3]}")
+    return problems
+
+
+def xml_problems(text: str) -> List[str]:
+    try:
+        ET.fromstring(text.encode("utf-8"))
+    except ET.ParseError as exc:
+        return [f"xml: {exc}"]
+    return []
 
 
 class ShortformSite:
@@ -316,6 +419,10 @@ class ShortformSite:
             if old.startswith("_") or slug not in topics:
                 continue
             out[f"blog/{old}.html"] = self.legacy(old, topics[slug])
+        bad = {rel: (xml_problems(t) if rel.endswith(".xml") else html_problems(t)) for rel, t in out.items()}
+        bad = {rel: p for rel, p in bad.items() if p}
+        if bad:  # H-22: nothing is written or copied to the public tree when any page fails
+            raise ValueError(f"pre-publish HTML check failed: {bad}")
         return out
 
 

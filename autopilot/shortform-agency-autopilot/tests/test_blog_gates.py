@@ -92,5 +92,43 @@ class TestLandingRender(unittest.TestCase):
             self.assertNotIn(hon, outside)
 
 
+
+class TestPrePublishHtml(unittest.TestCase):  # H-22: HTML check before anything is written
+    GOOD = ('<!doctype html><html lang="ko"><head><title>t</title><meta name="description" content="d">'
+            '<link rel="canonical" href="https://dream8837z.github.io/x/"></head><body><h1>제목</h1><p>본문</body></html>')
+
+    def test_good_page_passes(self):
+        self.assertEqual(st.html_problems(self.GOOD), [])
+
+    def test_each_defect_is_reported(self):
+        cases = {
+            "unclosed <div>": self.GOOD.replace("<h1>", "<div><h1>"),
+            "h1 count 2": self.GOOD.replace("<p>", "<h1>둘</h1><p>"),
+            "nested <a>": self.GOOD.replace("<p>본문", '<p><a href="/a">x<a href="/b">y</a></a>'),
+            "canonical missing": self.GOOD.replace('<link rel="canonical" href="https://dream8837z.github.io/x/">', ""),
+            "template leftovers": self.GOOD.replace("본문", "가격 {price} 원"),
+            "meta description": self.GOOD.replace('<meta name="description" content="d">', ""),
+            "missing doctype": self.GOOD.replace("<!doctype html>", ""),
+        }
+        for want, html in cases.items():
+            probs = " | ".join(st.html_problems(html))
+            self.assertIn(want, probs, want)
+
+    def test_noindex_needs_no_canonical(self):
+        html = self.GOOD.replace('<link rel="canonical" href="https://dream8837z.github.io/x/">',
+                                 '<meta name="robots" content="noindex,follow">')
+        self.assertEqual(st.html_problems(html), [])
+
+    def test_rendered_site_passes_and_bad_page_blocks_publish(self):
+        site = st.ShortformSite()
+        out = site.render_all("2026-12-03")
+        for rel, text in out.items():
+            self.assertEqual(st.xml_problems(text) if rel.endswith(".xml") else st.html_problems(text), [], rel)
+        orig = site.blog_index
+        site.blog_index = lambda cutoff="": orig(cutoff).replace("</main>", "", 1)
+        with self.assertRaises(ValueError):
+            site.render_all("2026-12-03")
+
+
 if __name__ == "__main__":
     unittest.main()
