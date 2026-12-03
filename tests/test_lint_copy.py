@@ -97,6 +97,32 @@ class TestLintCopy(unittest.TestCase):
             r = subprocess.run([sys.executable, str(ROOT / "scripts/lint_copy.py"), "--allow", str(allow), str(f)], capture_output=True, text=True)
             self.assertEqual(r.returncode, 0, r.stdout)
 
+    def test_f2_only_under_shortform_agency_dir(self):
+        html = '<html lang="ko"><body><p>48시간 안에 납품</p></body></html>'
+        self.assertNotIn("F2", [r for _, r, _ in lc.lint_html("autopilot/shortform-agency-autopilot/x.html", html)])
+        self.assertIn("F2", [r for _, r, _ in lc.lint_html("site/shortform-agency/blog/x.html", html)])
+
+    def test_allow_never_covers_title(self):  # plan 4.1: titles stay lint targets on allow-listed pages
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / "dash.html"
+            f.write_text('<html lang="ko"><head><title>무인 관제 대시보드</title></head><body><p>무조건 이득</p></body></html>',
+                         encoding="utf-8")
+            allow = Path(d) / "allow.txt"
+            allow.write_text("dash.html:*:internal dashboard fixture\n", encoding="utf-8")
+            r = subprocess.run([sys.executable, str(ROOT / "scripts/lint_copy.py"), "--allow", str(allow), str(f)], capture_output=True, text=True)
+            self.assertEqual(r.returncode, 1)
+            self.assertRegex(r.stdout, r"dash\.html:1:K6:무인")
+            self.assertNotIn("K1", r.stdout)  # body hit stays allowed
+            allow.write_text("dash.html:FROZEN:owner-frozen fixture\n", encoding="utf-8")
+            r = subprocess.run([sys.executable, str(ROOT / "scripts/lint_copy.py"), "--allow", str(allow), str(f)], capture_output=True, text=True)
+            self.assertEqual(r.returncode, 0, r.stdout)
+
+    def test_repo_allow_list_scope(self):  # plan 4.1: only internal dashboards and the kaira mirror
+        globs = [g for g, _ in lc.load_allow(ROOT / "scripts/lint_copy_allow.txt")]
+        self.assertFalse(any(g.startswith("autopilot") for g in globs), globs)
+        r = subprocess.run([sys.executable, str(ROOT / "scripts/lint_copy.py"), str(ROOT)], capture_output=True, text=True, cwd=ROOT)
+        self.assertEqual(r.returncode, 0, r.stdout[-3000:])
+
     def test_guides(self):
         body = "정기예금에 넣을지 고민될 때는 두 계산기를 같은 금액으로 돌려 보세요. " * 10
         html = f'<html lang="ko"><body><section data-guide><p>{body}</p></section><section data-guide><p>{body}</p></section></body></html>'
