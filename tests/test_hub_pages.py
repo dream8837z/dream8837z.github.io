@@ -109,6 +109,24 @@ class TestHubPages(unittest.TestCase):
         self.assertIn('name="daum-site-verification" content="abc123"', h)
         self.assertNotIn("site-verification", self.files["404.html"])
 
+    def test_verification_meta_absent_without_env(self):  # R-17, plan 10 default: no data -> no Naver meta
+        saved = {k: os.environ.pop(k, None) for k in ("NAVER_SITE_VERIFICATION", "DAUM_SITE_VERIFICATION")}
+        try:
+            self.assertFalse((ROOT / "data/site_verification.json").exists())  # no file fallback
+            rendered = build_hub.render_all()
+            for p, h in rendered.items():
+                self.assertEqual(h.count("site-verification"), 0, p)
+            os.environ["NAVER_SITE_VERIFICATION"] = "nv123"
+            self.assertIn('name="naver-site-verification" content="nv123"', build_hub.render_all()["index.html"])
+        finally:
+            os.environ.pop("NAVER_SITE_VERIFICATION", None)
+            for k, v in saved.items():
+                if v is not None:
+                    os.environ[k] = v
+        hub_pages = list(PAGES) + [str(p.relative_to(ROOT)) for p in (ROOT / "shortform-agency").rglob("*.html")]
+        for p in hub_pages:  # committed output, built with no env
+            self.assertEqual((ROOT / p).read_text(encoding="utf-8").count("site-verification"), 0, p)
+
     def test_about_eeat(self):  # H-09
         a = self.files["about.html"]
         for anchor in ("operator", "data", "review", "correction", "affiliate", "disclaimer"):
