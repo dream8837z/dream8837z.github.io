@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -17,7 +18,61 @@ KST = timezone(timedelta(hours=9))
 OAUTH_TOKEN_URL = "https://oauth2.googleapis.com/token"
 YOUTUBE_UPLOAD_URL = "https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status"
 YOUTUBE_COMMENT_URL = "https://www.googleapis.com/youtube/v3/commentThreads?part=snippet"
+YOUTUBE_CHANNELS_URL = "https://www.googleapis.com/youtube/v3/channels?part=contentDetails&mine=true"
+YOUTUBE_PLAYLIST_ITEMS_URL = "https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&maxResults=50&playlistId="
 SHARED_ENV_PATH = BASE_DIR.parent / "youtube-shorts-autopilot" / ".env"
+REF_REPO = "dream8837z.github.io"
+_SECRET_PATTERNS = (re.compile(r"ya29\.[\w.-]+"), re.compile(r"1//[\w.-]+"), re.compile(r"Bearer\s+[\w.-]+"))
+
+
+class NeedsReauth(RuntimeError):
+    """Credential expired/revoked (invalid_grant) or missing scope (insufficient_scope)."""
+
+    def __init__(self, reason: str) -> None:
+        super().__init__(reason)
+        self.reason = reason
+
+
+class LookupFailed(RuntimeError):
+    """Pre-upload duplicate lookup failed or returned an unexpected schema (fail-closed)."""
+
+
+def mask(text: Any, secrets: List[str] | None = None) -> str:
+    """Remove tokens/secrets from any text that may reach logs, summaries or artifacts."""
+    out = str(text)
+    for sec in secrets or []:
+        if sec and len(sec) >= 6:
+            out = out.replace(sec, "***")
+    for rx in _SECRET_PATTERNS:
+        out = rx.sub("***", out)
+    return out
+
+
+def _http_error_reason(exc: urllib.error.HTTPError) -> str:
+    try:
+        body = exc.read().decode("utf-8", errors="ignore")
+    except Exception:
+        body = ""
+    low = body.lower()
+    if "invalid_grant" in low:
+        return "invalid_grant"
+    if exc.code == 403 and ("insufficientpermissions" in low or "insufficient" in low and "scope" in low or "access_token_scope_insufficient" in low):
+        return "insufficient_scope"
+    if exc.code == 401 and "invalid_token" in low:
+        return "invalid_grant"
+    return ""
+
+
+def write_token_health(status: str, reason: str = "") -> Dict[str, str]:
+    """token_health artifact payload: keys status, reason, ts only (plan 7.3)."""
+    health = {"status": status, "reason": reason, "ts": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+    out_dir = os.getenv("RUNNER_TEMP")
+    if out_dir:
+        try:
+            Path(out_dir, "token_health.json").write_text(json.dumps(health), encoding="utf-8")
+        except OSError:
+            pass
+    return health
 
 
 def _load_env_file(path: Path) -> Dict[str, str]:
@@ -56,12 +111,64 @@ def _refresh_access_token(creds: Dict[str, str]) -> str:
         }
     ).encode("utf-8")
     req = urllib.request.Request(OAUTH_TOKEN_URL, data=body, method="POST")
-    with urllib.request.urlopen(req, timeout=15) as r:
-        data = json.loads(r.read().decode("utf-8"))
+    try:
+        with urllib.request.urlopen(req, timeout=15) as r:
+            data = json.loads(r.read().decode("utf-8"))
+    except urllib.error.HTTPError as exc:
+        reason = _http_error_reason(exc)
+        if reason:
+            raise NeedsReauth(reason) from None
+        raise RuntimeError(f"OAuth2 token endpoint HTTP {exc.code}") from None
     token = data.get("access_token", "")
     if not token:
         raise RuntimeError("Empty OAuth2 access_token returned")
     return token
+
+
+def _api_get(token: str, url: str) -> Dict[str, Any]:
+    req = urllib.request.Request(url, headers={"Authorization": f"Bearer {token}", "Accept": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=15) as r:
+            return json.loads(r.read().decode("utf-8"))
+    except urllib.error.HTTPError as exc:
+        reason = _http_error_reason(exc)
+        if reason:
+            raise NeedsReauth(reason) from None
+        raise LookupFailed(f"HTTP {exc.code}") from None
+    except (urllib.error.URLError, TimeoutError, ValueError) as exc:
+        raise LookupFailed(type(exc).__name__) from None
+
+
+def ref_token(item: Dict[str, Any], day: str) -> str:
+    slot = re.sub(r"[^A-Za-z0-9_-]", "", str(item.get("client_id") or item.get("slot") or "0"))[:40] or "0"
+    return f"ref:{REF_REPO}-{day}-{slot}"
+
+
+def todays_ref_tokens(token: str, now: datetime | None = None) -> set:
+    """Plan 7.4: channels.list(mine) -> uploads playlist -> today's (KST) items' ref tokens.
+
+    Raises LookupFailed on any failure or schema mismatch (caller uploads nothing), NeedsReauth on 403 scope.
+    """
+    today = (now or datetime.now(KST)).astimezone(KST).date()
+    ch = _api_get(token, YOUTUBE_CHANNELS_URL)
+    try:
+        uploads = ch["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
+    except (KeyError, IndexError, TypeError):
+        raise LookupFailed("channels schema") from None
+    pl = _api_get(token, YOUTUBE_PLAYLIST_ITEMS_URL + urllib.parse.quote(str(uploads)))
+    if not isinstance(pl.get("items"), list):
+        raise LookupFailed("playlistItems schema")
+    found = set()
+    for it in pl["items"]:
+        try:
+            snip = it["snippet"]
+            published = datetime.fromisoformat(str(snip["publishedAt"]).replace("Z", "+00:00"))
+            desc = str(snip.get("description") or "")
+        except (KeyError, TypeError, ValueError):
+            raise LookupFailed("playlistItem schema") from None
+        if published.astimezone(KST).date() == today:
+            found.update(re.findall(r"ref:[\w.-]+-\d{8}-[\w-]+", desc))
+    return found
 
 
 def _upload_single_video(token: str, item: Dict[str, Any]) -> Dict[str, Any]:
@@ -72,7 +179,7 @@ def _upload_single_video(token: str, item: Dict[str, Any]) -> Dict[str, Any]:
         {
             "snippet": {
                 "title": item["youtube_title"][:100],
-                "description": item["youtube_description"][:5000],
+                "description": (item["youtube_description"][:4900] + ("\n\n" + item["ref_token"] if item.get("ref_token") else "")),
                 "tags": item.get("tags") or [item.get("client_name", "Shorts"), item.get("industry", "리뷰"), "Shorts"],
                 "categoryId": str(item.get("category_id") or "22"),
                 "defaultLanguage": "ko",
@@ -169,6 +276,8 @@ def publish_latest_queue(
     ok = True
     error_msg = ""
     action_required = ""
+    reauth_reason = ""
+    health_status = "skipped"
 
     if dry_run or not creds_ready:
         mode = "DRY_RUN" if dry_run else "AWAITING_OAUTH"
@@ -183,18 +292,39 @@ def publish_latest_queue(
                 }
             )
     else:
+        secrets = [creds["client_secret"], creds["refresh_token"]]
         try:
             token = _refresh_access_token(creds)
-        except Exception as exc:
+            secrets.append(token)
+            existing = todays_ref_tokens(token)
+        except NeedsReauth as exc:
+            ok = False
+            mode = "NEEDS_REAUTH"
+            reauth_reason = exc.reason
+            error_msg = f"needs_reauth: {exc.reason}"
+            action_required = "Re-issue the YouTube OAuth refresh token (see runbook) and update the repository secret"
+        except LookupFailed as exc:
+            ok = False
+            mode = "LOOKUP_FAILED"
+            health_status = "unknown"
+            error_msg = mask(f"duplicate lookup failed ({exc}); uploaded nothing", secrets)
+        except Exception as exc:  # noqa: BLE001 - transient (5xx/timeout): unknown, never ok
             ok = False
             mode = "OAUTH_REFRESH_FAILED"
-            error_msg = str(exc)
-            action_required = "Refresh YOUTUBE_REFRESH_TOKEN in GitHub Secrets"
+            health_status = "unknown"
+            error_msg = mask(exc, secrets)
         else:
             mode = "LIVE_UPLOAD"
+            health_status = "ok"
             uploaded_count = 0
+            day = datetime.now(KST).strftime("%Y%m%d")
             for item in items:
                 if item.get("upload_status") == "UPLOADED" or uploaded_count >= max_uploads:
+                    continue
+                item["ref_token"] = ref_token(item, day)
+                if item["ref_token"] in existing:
+                    item["upload_status"] = "UPLOADED"
+                    results.append({"client_id": item.get("client_id", ""), "status": "SKIPPED_DUPLICATE"})
                     continue
                 try:
                     res = _upload_single_video(token, item)
@@ -202,16 +332,20 @@ def publish_latest_queue(
                     item["shorts_url"] = res["shorts_url"]
                     results.append(res)
                     uploaded_count += 1
-                except Exception as exc:
+                except urllib.error.HTTPError as exc:
+                    reason = _http_error_reason(exc)
                     ok = False
-                    error_msg = str(exc)
-                    results.append(
-                        {
-                            "client_id": item.get("client_id", ""),
-                            "status": "UPLOAD_FAILED",
-                            "error": str(exc),
-                        }
-                    )
+                    if reason:
+                        mode, reauth_reason = "NEEDS_REAUTH", reason
+                        error_msg = f"needs_reauth: {reason}"
+                    else:
+                        error_msg = f"upload HTTP {exc.code}"
+                    results.append({"client_id": item.get("client_id", ""), "status": "UPLOAD_FAILED", "error": error_msg})
+                    break
+                except Exception as exc:  # noqa: BLE001
+                    ok = False
+                    error_msg = mask(exc, secrets)
+                    results.append({"client_id": item.get("client_id", ""), "status": "UPLOAD_FAILED", "error": error_msg})
             q_path.write_text(json.dumps(items, ensure_ascii=False, indent=2), encoding="utf-8")
 
     summary: Dict[str, Any] = {
@@ -225,6 +359,11 @@ def publish_latest_queue(
         summary["error"] = error_msg
     if action_required:
         summary["action_required"] = action_required
+    if reauth_reason:
+        health = write_token_health("needs_reauth", reauth_reason)
+    else:
+        health = write_token_health(health_status if not dry_run else "skipped", "" if health_status == "ok" else mode.lower())
+    summary["token_health"] = health
 
     log_path = q_dir / "last_publish_result.json"
     log_path.write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -240,3 +379,8 @@ if __name__ == "__main__":
     a = p.parse_args()
     out = publish_latest_queue(max_uploads=a.max, dry_run=a.dry_run)
     print(json.dumps(out, ensure_ascii=False, indent=2))
+    # last stdout line = machine-readable status for the workflow report step (plan H-02)
+    health = out.get("token_health") or {"status": "unknown", "reason": "no_queue"}
+    if "token_health" not in out:
+        health = write_token_health("unknown", "no_queue")
+    print(json.dumps({"status": health["status"], "reason": health["reason"]}))
