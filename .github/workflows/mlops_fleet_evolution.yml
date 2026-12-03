@@ -1,0 +1,42 @@
+name: MLOps Fleet Telemetry, Self-Evolution & HQ Deploy (Every 6h)
+
+on:
+  schedule:
+    - cron: "15 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mlops-fleet-evolution
+  cancel-in-progress: false
+
+jobs:
+  evolve-and-deploy-hq:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Collect Fleet Telemetry, Run Bounded Evolution & Build MLOps HQ
+        working-directory: autopilot/mlops-fleet-engine
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python -m mlops_engine run
+
+      - name: Verification Gate (MLOps Engine Unit Tests)
+        working-directory: autopilot/mlops-fleet-engine
+        run: python -m unittest discover -s tests -t . -v
+
+      - name: Commit & Push Evolved Policy, Telemetry & Dashboard to Main
+        run: |
+          git config user.name "mlops-evolution-bot"
+          git config user.email "mlops-evolution-bot@users.noreply.github.com"
+          git add autopilot/mlops-fleet-engine/data/ mlops-hq/index.html
+          git diff --cached --quiet || git commit -m "chore(mlops): autonomous fleet telemetry & HUD evolution"
+          git pull --rebase --autostash origin main || true
+          git push origin HEAD
