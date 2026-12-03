@@ -1,10 +1,10 @@
 {
   "owner": "dream8837z",
-  "collected_at_utc": "2026-12-03T15:48:50+00:00",
-  "collected_at_kst": "2026-12-04T00:48:50+09:00",
+  "collected_at_utc": "2026-12-03T15:50:14+00:00",
+  "collected_at_kst": "2026-12-04T00:50:14+09:00",
   "api_mode": "live",
   "total_repos": 7,
-  "filtered_out_static_count": 8,
+  "filtered_out_static_count": 5,
   "repos": [
     {
       "name": "dream8837z.github.io",
@@ -20,44 +20,66 @@
       "full_name": "dream8837z/dream8837z.github.io",
       "private": false,
       "default_branch": "main",
-      "pushed_at": "2026-12-03T15:39:16Z",
+      "pushed_at": "2026-12-03T15:50:03Z",
       "html_url": "https://github.com/dream8837z/dream8837z.github.io",
       "description": "Unified 713+ page hub of free finance calculators, B2B Micro-SaaS web apps, and client-side developer & AI utilities.",
       "health": "HEALTHY",
-      "pass_rate_recent_pct": 87.5,
+      "pass_rate_recent_pct": 62.5,
       "latest_run": {
-        "id": 47141142743,
-        "name": "pages build and deployment",
-        "status": "completed",
-        "conclusion": "success",
-        "event": "dynamic",
-        "created_at": "2026-12-03T15:39:18Z",
-        "html_url": "https://github.com/dream8837z/dream8837z.github.io/actions/runs/47141142743",
+        "id": 47143317911,
+        "name": "MLOps Fleet Telemetry, Self-Evolution & HQ Deploy (Every 6h)",
+        "status": "in_progress",
+        "conclusion": "",
+        "event": "workflow_dispatch",
+        "created_at": "2026-12-03T15:50:07Z",
+        "html_url": "https://github.com/dream8837z/dream8837z.github.io/actions/runs/47143317911",
         "jobs": [
           {
-            "name": "build",
-            "status": "completed",
-            "conclusion": "success",
-            "duration_sec": 28,
-            "failed_step": ""
-          },
-          {
-            "name": "report-build-status",
-            "status": "completed",
-            "conclusion": "success",
-            "duration_sec": 4,
-            "failed_step": ""
-          },
-          {
-            "name": "deploy",
-            "status": "completed",
-            "conclusion": "success",
-            "duration_sec": 10,
+            "name": "evolve-and-deploy-hq",
+            "status": "in_progress",
+            "conclusion": "",
+            "duration_sec": null,
             "failed_step": ""
           }
         ]
       },
       "recent_runs": [
+        {
+          "id": 47143317911,
+          "name": "MLOps Fleet Telemetry, Self-Evolution & HQ Deploy (Every 6h)",
+          "status": "in_progress",
+          "conclusion": "",
+          "event": "workflow_dispatch",
+          "created_at": "2026-12-03T15:50:07Z",
+          "html_url": "https://github.com/dream8837z/dream8837z.github.io/actions/runs/47143317911",
+          "jobs": [
+            {
+              "name": "evolve-and-deploy-hq",
+              "status": "in_progress",
+              "conclusion": "",
+              "duration_sec": null,
+              "failed_step": ""
+            }
+          ]
+        },
+        {
+          "id": 47143313723,
+          "name": "pages build and deployment",
+          "status": "in_progress",
+          "conclusion": "",
+          "event": "dynamic",
+          "created_at": "2026-12-03T15:50:05Z",
+          "html_url": "https://github.com/dream8837z/dream8837z.github.io/actions/runs/47143313723",
+          "jobs": [
+            {
+              "name": "build",
+              "status": "in_progress",
+              "conclusion": "",
+              "duration_sec": null,
+              "failed_step": ""
+            }
+          ]
+        },
         {
           "id": 47141142743,
           "name": "pages build and deployment",
@@ -66,29 +88,7 @@
           "event": "dynamic",
           "created_at": "2026-12-03T15:39:18Z",
           "html_url": "https://github.com/dream8837z/dream8837z.github.io/actions/runs/47141142743",
-          "jobs": [
-            {
-              "name": "build",
-              "status": "completed",
-              "conclusion": "success",
-              "duration_sec": 28,
-              "failed_step": ""
-            },
-            {
-              "name": "report-build-status",
-              "status": "completed",
-              "conclusion": "success",
-              "duration_sec": 4,
-              "failed_step": ""
-            },
-            {
-              "name": "deploy",
-              "status": "completed",
-              "conclusion": "success",
-              "duration_sec": 10,
-              "failed_step": ""
-            }
-          ]
+          "jobs": []
         },
         {
           "id": 47141093503,
@@ -146,41 +146,6 @@
           "event": "workflow_dispatch",
           "created_at": "2026-12-03T15:25:34Z",
           "html_url": "https://github.com/dream8837z/dream8837z.github.io/actions/runs/47138389119",
-          "jobs": [
-            {
-              "name": "ai-company-autopilot",
-              "status": "completed",
-              "conclusion": "success",
-              "duration_sec": 13,
-              "failed_step": ""
-            },
-            {
-              "name": "shortform-agency-and-promo",
-              "status": "completed",
-              "conclusion": "success",
-              "duration_sec": 374,
-              "failed_step": ""
-            }
-          ]
-        },
-        {
-          "id": 47138327554,
-          "name": "pages build and deployment",
-          "status": "completed",
-          "conclusion": "success",
-          "event": "dynamic",
-          "created_at": "2026-12-03T15:25:15Z",
-          "html_url": "https://github.com/dream8837z/dream8837z.github.io/actions/runs/47138327554",
-          "jobs": []
-        },
-        {
-          "id": 47134749586,
-          "name": "pages build and deployment",
-          "status": "completed",
-          "conclusion": "success",
-          "event": "dynamic",
-          "created_at": "2026-12-03T15:07:31Z",
-          "html_url": "https://github.com/dream8837z/dream8837z.github.io/actions/runs/47134749586",
           "jobs": []
         }
       ],
@@ -319,7 +284,7 @@
           "jobs": []
         }
       ],
-      "telemetry_source": "live_api"
+      "telemetry_source": "cached_private_snapshot"
     },
     {
       "name": "shopping_shorts_automation",
@@ -446,7 +411,7 @@
           "jobs": []
         }
       ],
-      "telemetry_source": "live_api"
+      "telemetry_source": "cached_private_snapshot"
     },
     {
       "name": "pseo-revenue-autopilot",
@@ -665,7 +630,7 @@
           "jobs": []
         }
       ],
-      "telemetry_source": "live_api"
+      "telemetry_source": "cached_private_snapshot"
     },
     {
       "name": "devtool-ai-utility-autopilot",
@@ -964,9 +929,9 @@
       ],
       "status_code": 200,
       "ok": true,
-      "latency_ms": 310,
+      "latency_ms": 217,
       "error": "",
-      "checked_at_kst": "2026-12-04T00:49:10+09:00"
+      "checked_at_kst": "2026-12-04T00:50:20+09:00"
     },
     {
       "name": "핀툴랩 505종 공공API 계산기",
@@ -979,9 +944,9 @@
       ],
       "status_code": 200,
       "ok": true,
-      "latency_ms": 329,
+      "latency_ms": 123,
       "error": "",
-      "checked_at_kst": "2026-12-04T00:49:10+09:00"
+      "checked_at_kst": "2026-12-04T00:50:20+09:00"
     },
     {
       "name": "ToolForge Pro 95종 DevTools",
@@ -993,9 +958,9 @@
       ],
       "status_code": 200,
       "ok": true,
-      "latency_ms": 306,
+      "latency_ms": 94,
       "error": "",
-      "checked_at_kst": "2026-12-04T00:49:10+09:00"
+      "checked_at_kst": "2026-12-04T00:50:20+09:00"
     },
     {
       "name": "WealthStack Studio 113종 (EN)",
@@ -1007,9 +972,9 @@
       ],
       "status_code": 200,
       "ok": true,
-      "latency_ms": 304,
+      "latency_ms": 126,
       "error": "",
-      "checked_at_kst": "2026-12-04T00:49:10+09:00"
+      "checked_at_kst": "2026-12-04T00:50:20+09:00"
     },
     {
       "name": "B2B 숏폼 무인 에이전시",
@@ -1021,9 +986,9 @@
       ],
       "status_code": 200,
       "ok": true,
-      "latency_ms": 229,
+      "latency_ms": 128,
       "error": "",
-      "checked_at_kst": "2026-12-04T00:49:10+09:00"
+      "checked_at_kst": "2026-12-04T00:50:20+09:00"
     },
     {
       "name": "무소음 복리 스튜디오",
@@ -1034,9 +999,9 @@
       ],
       "status_code": 200,
       "ok": true,
-      "latency_ms": 266,
+      "latency_ms": 90,
       "error": "",
-      "checked_at_kst": "2026-12-04T00:49:10+09:00"
+      "checked_at_kst": "2026-12-04T00:50:20+09:00"
     },
     {
       "name": "KAIRA 88일 리추얼 OS",
@@ -1048,9 +1013,9 @@
       ],
       "status_code": 200,
       "ok": true,
-      "latency_ms": 490,
+      "latency_ms": 318,
       "error": "",
-      "checked_at_kst": "2026-12-04T00:49:10+09:00"
+      "checked_at_kst": "2026-12-04T00:50:21+09:00"
     },
     {
       "name": "할렐루야 찬양대 라이브 앱",
@@ -1061,9 +1026,9 @@
       ],
       "status_code": 0,
       "ok": false,
-      "latency_ms": 26,
+      "latency_ms": 112,
       "error": "<urlopen error [Errno -2] Name or service not known>",
-      "checked_at_kst": "2026-12-04T00:49:10+09:00"
+      "checked_at_kst": "2026-12-04T00:50:21+09:00"
     }
   ],
   "diagnostics": [
@@ -1071,11 +1036,11 @@
       "repo": "dream8837z.github.io",
       "display_name": "FinToolLab 허브 · B2B 숏폼 · Vembit BTC",
       "status": "OK",
-      "workflow": "pages build and deployment",
+      "workflow": "MLOps Fleet Telemetry, Self-Evolution & HQ Deploy (Every 6h)",
       "failed_step": "—",
       "root_cause": "최근 모든 워크플로우 및 배포 파이프라인 정상 통과",
       "remediation": "자동 스케줄 유지",
-      "actions_url": "https://github.com/dream8837z/dream8837z.github.io/actions/runs/47141142743"
+      "actions_url": "https://github.com/dream8837z/dream8837z.github.io/actions/runs/47143317911"
     },
     {
       "repo": "youtube-shorts-autopilot",
@@ -1160,7 +1125,7 @@
     "adsense_pub_id": "ca-pub-9014872001634608",
     "ga4_id": "G-J0Z7NXJMWJ",
     "coupang_id": "AF9272027",
-    "youtube_live_views": 40,
+    "youtube_live_views": 0,
     "exchanges": [
       "Vembit (Live API)",
       "Upbit (Connected)",
@@ -1195,82 +1160,9 @@
       "last_expert_summary": "[TR-2026-Q4-01] 2026 하반기 쇼츠/릴스 피드에서 4단어 이하 초단문 카라오케와 1.16x 속도가 3초 잔존율을 +14% 개선함."
     },
     "shortform_history_count": 13,
-    "youtube_shorts_generation": 19,
-    "youtube_shorts_variant_stats": {
-      "loss_aversion": {
-        "runs": 6,
-        "avg_score": 73.03,
-        "live_views": 0,
-        "live_engagement_pct": 0.0
-      },
-      "empathetic_chat": {
-        "runs": 6,
-        "avg_score": 93.467,
-        "live_views": 40,
-        "live_engagement_pct": 0.0
-      },
-      "data_shock": {
-        "runs": 50,
-        "avg_score": 66.685,
-        "live_views": 0,
-        "live_engagement_pct": 0.0
-      }
-    },
-    "youtube_shorts_topic_stats": {
-      "finlife": {
-        "runs": 24,
-        "avg_score": 92.871,
-        "best_variant": "loss_aversion",
-        "last_video_ids": [
-          "DRYRUN_2026_11_22_finlife_top3",
-          "DRYRUN_2026_11_22_finlife_top3_8s",
-          "DRYRUN_2026_11_22_finlife_top3_en",
-          "DRYRUN_2026_11_22_finlife_top3_es",
-          "DRYRUN_2026_11_22_finlife_top3_ja",
-          "DRYRUN_2026_11_23_finlife_top3_8s",
-          "7tmdeuEWS6E",
-          "DRYRUN_2026_11_26_finlife_top3"
-        ],
-        "live_views": 4
-      },
-      "subsidy": {
-        "runs": 22,
-        "avg_score": 88.973,
-        "best_variant": "loss_aversion",
-        "last_video_ids": [
-          "DRYRUN_2026_11_22_subsidy24_top3",
-          "DRYRUN_2026_11_22_subsidy24_top3_8s",
-          "DRYRUN_2026_11_22_subsidy24_top3_en",
-          "DRYRUN_2026_11_22_subsidy24_top3_es",
-          "DRYRUN_2026_11_22_subsidy24_top3_ja",
-          "DRYRUN_2026_11_23_subsidy24_top3_8s",
-          "0Wo-WQhbsDw"
-        ],
-        "live_views": 2
-      },
-      "shopping": {
-        "runs": 5,
-        "avg_score": 9.52,
-        "best_variant": "loss_aversion",
-        "last_video_ids": [
-          "DRYRUN_2026_11_23_shopping_microwave_pasta_maker_express_8s",
-          "frrScsLGvXU",
-          "DRYRUN_2026_11_25_shopping_induction_3min_lip_pot_express_8s"
-        ],
-        "live_views": 32
-      },
-      "arch_3d": {
-        "runs": 5,
-        "avg_score": 9.32,
-        "best_variant": "loss_aversion",
-        "last_video_ids": [
-          "DRYRUN_2026_11_23_arch3d_seoul_haneul_park_secret_express_8s",
-          "qO3M_ZiDQuk",
-          "DRYRUN_2026_11_25_arch3d_seoul_haneul_park_secret_express_8s"
-        ],
-        "live_views": 2
-      }
-    },
+    "youtube_shorts_generation": null,
+    "youtube_shorts_variant_stats": {},
+    "youtube_shorts_topic_stats": {},
     "vembit_btc": {
       "platform": "Vembit",
       "symbol": "BTCUSD",
