@@ -1,8 +1,8 @@
 {
   "platform": "Vembit",
   "symbol": "BTCUSD",
-  "updated_at_utc": "2026-12-03T15:36:56+00:00",
-  "updated_at_kst": "2026-12-04T00:36:56+09:00",
+  "updated_at_utc": "2026-12-03T15:39:15+00:00",
+  "updated_at_kst": "2026-12-04T00:39:15+09:00",
   "live_enabled_flag": true,
   "execution_mode": "PAPER_FALLBACK",
   "execution_reason": "Account available balance ($0.00) below minimum margin ($1.00) — running paper learning mode",
@@ -22,27 +22,27 @@
     ]
   },
   "ticker": {
-    "price": 54065.55,
-    "change24h": -9.063225350691285,
+    "price": 53964.80729,
+    "change24h": -9.150691384815076,
     "high24h": 60199.28,
     "low24h": 50855.0
   },
   "signal": {
     "action": "long",
     "confidence": 0.63,
-    "entry_price": 54082.3,
-    "sl_price": 51588.96,
-    "tp_price": 58237.86,
+    "entry_price": 53978.64,
+    "sl_price": 51485.3,
+    "tp_price": 58134.2,
     "rr_ratio": 1.67,
     "regime": "TREND_DOWN",
     "indicators": {
-      "ema_fast": 53876.27,
-      "ema_slow": 55740.02,
-      "rsi_14": 25.72,
+      "ema_fast": 53855.54,
+      "ema_slow": 55730.59,
+      "rsi_14": 25.02,
       "atr_14": 1385.19,
-      "ema_spread_pct": -3.344
+      "ema_spread_pct": -3.364
     },
-    "reason": "Oversold RSI mean-reversion trigger (25.72 <= 32.0)"
+    "reason": "Oversold RSI mean-reversion trigger (25.02 <= 32.0)"
   },
   "risk_limits": {
     "hard_max_leverage": 5,
@@ -62,13 +62,13 @@
       "tp_price": 58237.86,
       "leverage": 3,
       "opened_at_kst": "2026-12-04T00:36:56+09:00",
-      "age_cycles": 0
+      "age_cycles": 2
     }
   },
   "policy": {
-    "policy_version": 2,
-    "generation": 1,
-    "updated_at_kst": "2026-12-04T00:36:56+09:00",
+    "policy_version": 4,
+    "generation": 3,
+    "updated_at_kst": "2026-12-04T00:39:15+09:00",
     "ema_fast": 9,
     "ema_slow": 21,
     "rsi_low": 32.0,

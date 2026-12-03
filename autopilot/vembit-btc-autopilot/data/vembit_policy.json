@@ -1,7 +1,7 @@
 {
-  "policy_version": 3,
-  "generation": 2,
-  "updated_at_kst": "2026-12-04T00:37:58+09:00",
+  "policy_version": 5,
+  "generation": 4,
+  "updated_at_kst": "2026-12-04T00:39:15+09:00",
   "ema_fast": 9,
   "ema_slow": 21,
   "rsi_low": 32.0,
