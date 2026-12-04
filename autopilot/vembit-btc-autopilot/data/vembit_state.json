@@ -1,8 +1,8 @@
 {
   "platform": "Vembit",
   "symbol": "BTCUSD",
-  "updated_at_utc": "2026-12-03T15:48:50+00:00",
-  "updated_at_kst": "2026-12-04T00:48:50+09:00",
+  "updated_at_utc": "2026-12-04T11:29:54+00:00",
+  "updated_at_kst": "2026-12-04T20:29:54+09:00",
   "live_enabled_flag": true,
   "execution_mode": "PAPER_FALLBACK",
   "execution_reason": "Account available balance ($0.00) below minimum margin ($1.00) — running paper learning mode",
@@ -22,53 +22,53 @@
     ]
   },
   "ticker": {
-    "price": 54441.62015,
-    "change24h": -8.482467702534505,
-    "high24h": 60199.28,
-    "low24h": 50855.0,
+    "price": 51013.90784,
+    "change24h": -3.6777736070505287,
+    "high24h": 55059.75,
+    "low24h": 50100.0,
     "recent_closes": [
-      59757.05,
-      59565.89,
-      59406.87,
-      59804.01,
-      59650.79,
-      59171.02,
-      59208.87,
-      58934.71,
-      59261.8,
-      59519.79,
-      59311.6,
-      59378.47,
-      58704.01,
-      56836.31,
-      56997.46,
-      56177.54,
-      55909.1,
-      53038.51,
-      52920.65,
-      52513.21,
       51430.55,
       52485.55,
       52840.06,
-      54440.77
+      54681.63,
+      54059.41,
+      52814.3,
+      51862.72,
+      51356.43,
+      52554.01,
+      53745.22,
+      53724.83,
+      52857.7,
+      52873.72,
+      52532.54,
+      52014.36,
+      52046.49,
+      51668.31,
+      51530.32,
+      51482.07,
+      50624.86,
+      51176.16,
+      50492.41,
+      51258.65,
+      51013.82
     ]
   },
   "signal": {
     "action": "long",
     "confidence": 0.63,
-    "entry_price": 54440.77,
-    "sl_price": 51947.37,
-    "tp_price": 58596.44,
+    "entry_price": 51013.82,
+    "sl_price": 49181.66,
+    "tp_price": 54067.43,
     "rr_ratio": 1.67,
     "regime": "TREND_DOWN",
     "indicators": {
-      "ema_fast": 53947.97,
-      "ema_slow": 55772.61,
-      "rsi_14": 28.02,
-      "atr_14": 1385.22,
-      "ema_spread_pct": -3.272
+      "ema_fast": 51327.72,
+      "ema_slow": 52291.17,
+      "rsi_14": 25.0,
+      "atr_14": 1017.87,
+      "ema_spread_pct": -1.842
     },
-    "reason": "Oversold RSI mean-reversion trigger (28.02 <= 32.0)"
+    "reason": "Oversold RSI mean-reversion trigger (25.0 <= 32.0)"
   },
   "risk_limits": {
     "hard_max_leverage": 5,
@@ -79,22 +79,22 @@
   },
   "paper_stats": {
     "wins": 0,
-    "losses": 0,
-    "total_pnl_pct": 0.0,
+    "losses": 1,
+    "total_pnl_pct": -13.83,
     "open_paper": {
       "side": "long",
-      "entry_price": 54082.3,
-      "sl_price": 51588.96,
-      "tp_price": 58237.86,
+      "entry_price": 51013.82,
+      "sl_price": 49181.66,
+      "tp_price": 54067.43,
       "leverage": 3,
-      "opened_at_kst": "2026-12-04T00:36:56+09:00",
-      "age_cycles": 3
+      "opened_at_kst": "2026-12-04T20:29:54+09:00",
+      "age_cycles": 0
     }
   },
   "policy": {
-    "policy_version": 5,
-    "generation": 4,
-    "updated_at_kst": "2026-12-04T00:48:50+09:00",
+    "policy_version": 6,
+    "generation": 5,
+    "updated_at_kst": "2026-12-04T20:29:54+09:00",
     "ema_fast": 9,
     "ema_slow": 21,
     "rsi_low": 32.0,
@@ -104,6 +104,6 @@
     "min_confidence": 0.62,
     "leverage": 3,
     "margin_usd": 10.0,
-    "last_rationale": "초기/안정 구간(승률 0.0%, 표본 0건) — 안전 가드레일(3x, R:R 1.67) 유지"
+    "last_rationale": "초기/안정 구간(승률 0.0%, 표본 1건) — 안전 가드레일(3x, R:R 1.67) 유지"
   }
 }
