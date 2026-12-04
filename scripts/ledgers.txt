@@ -1,0 +1,6 @@
+# side-effect / learning ledgers (plan 7.2 category 3)
+# "dir/" = append-only per-run files (survive via added-file preservation); plain path = single-file ledger (merge_ledger.py)
+output/history/uploads/
+kakao_sent/
+autopilot/shortform-agency-autopilot/data/evolution_history.json
+autopilot/mlops-fleet-engine/data/mlops_evolution_ledger.json

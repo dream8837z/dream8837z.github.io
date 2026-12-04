@@ -2,13 +2,12 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
+  <meta name="robots" content="noindex,follow">
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AD-MATH Command Studio — KAIRA 2-Stage Paid UA & Unit Economics</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <title>KAIRA 운영 현황(내부)</title>
+  <link rel="preload" href="fonts/InstrumentSerif-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <style>
+    @font-face{font-family:'Instrument Serif';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/InstrumentSerif-Regular.woff2) format('woff2')}@font-face{font-family:'Instrument Serif';font-style:italic;font-weight:400;font-display:swap;src:url(fonts/InstrumentSerif-Italic.woff2) format('woff2')}
     :root {
       --bg-base: #08090B;
       --bg-panel: #101216;
@@ -30,8 +29,8 @@
       --tiktok: #E879F9;
       --seo: #34D399;
       --font-serif: 'Instrument Serif', Georgia, serif;
-      --font-sans: 'Pretendard Variable', 'Plus Jakarta Sans', -apple-system, sans-serif;
-      --font-mono: 'JetBrains Mono', monospace;
+      --font-sans: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', system-ui, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -750,7 +749,7 @@
               <span class="pill safe" style="font-size:9.5px;">MP4</span>
             </div>
             ${ad.video
-              ? `<video controls playsinline preload="metadata" poster="${ad.image || ''}" style="width:100%; aspect-ratio:9/16; border-radius:8px; background:#000; object-fit:cover;"><source src="${ad.video}" type="video/mp4" /></video>`
+              ? `<video controls playsinline preload="none" poster="${ad.image || ''}" style="width:100%; aspect-ratio:9/16; border-radius:8px; background:#000; object-fit:cover;"><source src="${ad.video}" type="video/mp4" /></video>`
               : `<img src="${ad.image || ''}" style="width:100%; aspect-ratio:9/16; border-radius:8px; object-fit:cover;" />`}
             <div style="font-size:11.5px; color:var(--text-secondary); line-height:1.45;">"${ad.voice_text}"</div>
             <div style="display:flex; gap:6px; margin-top:auto;">

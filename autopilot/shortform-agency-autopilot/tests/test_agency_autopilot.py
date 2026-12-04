@@ -218,15 +218,26 @@ class TestEndToEndAgencyPipeline(unittest.TestCase):
                 hdrs=None,
                 fp=None,
             )
+            # H-02 contract: a raw (transient) error from the refresh call is OAUTH_REFRESH_FAILED, never ok,
+            # with no re-auth instruction; invalid_grant (NeedsReauth) asks for a new refresh token.
             with patch.object(youtube_publisher, "_get_youtube_creds", return_value=fake_creds):
                 with patch.object(youtube_publisher, "_refresh_access_token", side_effect=err):
                     summary = youtube_publisher.publish_latest_queue(max_uploads=1, dry_run=False, config=cfg)
 
             self.assertFalse(summary["ok"])
             self.assertEqual(summary["mode"], "OAUTH_REFRESH_FAILED")
-            self.assertIn("Refresh YOUTUBE_REFRESH_TOKEN", summary["action_required"])
+            self.assertNotIn("action_required", summary)
+            self.assertNotIn("expired_tok", json.dumps(summary))
             saved = json.loads((q_dir / "last_publish_result.json").read_text(encoding="utf-8"))
             self.assertEqual(saved["mode"], "OAUTH_REFRESH_FAILED")
+
+            reauth = youtube_publisher.NeedsReauth("invalid_grant")
+            with patch.object(youtube_publisher, "_get_youtube_creds", return_value=fake_creds):
+                with patch.object(youtube_publisher, "_refresh_access_token", side_effect=reauth):
+                    summary = youtube_publisher.publish_latest_queue(max_uploads=1, dry_run=False, config=cfg)
+            self.assertFalse(summary["ok"])
+            self.assertEqual(summary["mode"], "NEEDS_REAUTH")
+            self.assertIn("refresh token", summary["action_required"])
 
 
 if __name__ == "__main__":

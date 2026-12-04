@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import re
+
 import html
 import json
 from pathlib import Path
@@ -13,6 +15,17 @@ from company_engine.config import VIDEO_8STEP_AUDIT, VIDEO_SOURCE
 def _esc(val: Any) -> str:
     return html.escape(str(val), quote=True)
 
+
+
+_LOCAL_PATH = re.compile(r"(?:/home|/Users)/[^/\s\"'<>\\]+/(?:\.gemini/antigravity/scratch/[^/\s\"'<>\\]+/|[^\s\"'<>\\]*?/(?=output/|data/|assets/))?")
+
+
+def _public_safe(doc: str, title: str) -> str:
+    """H-06: noindex, plain internal title, no absolute local paths in a page that may sit in the public tree."""
+    doc = _LOCAL_PATH.sub("", doc)
+    if 'name="robots"' not in doc:
+        doc = re.sub(r"(<head[^>]*>)", r'\1\n<meta name="robots" content="noindex,nofollow">', doc, count=1, flags=re.I)
+    return re.sub(r"<title>.*?</title>", f"<title>{title}</title>", doc, count=1, flags=re.S | re.I)
 
 class StudioBuilder:
     """Renders `output/studio/index.html` with live department results, PNG carousel, and 1-click copy packs."""
@@ -377,5 +390,6 @@ class StudioBuilder:
 </body>
 </html>
 """
+        html_doc = _public_safe(html_doc, "업무 현황(내부)")
         out_html.write_text(html_doc, encoding="utf-8")
         return out_html

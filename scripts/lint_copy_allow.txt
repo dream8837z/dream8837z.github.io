@@ -1,0 +1,11 @@
+# lint_copy allow list: path-glob:rule:reason (empty reason = invalid line). Plan 4.1.
+# Internal dashboards (scrub_internal.DASHBOARDS) stay allowed until H-20 makes them private. Their <title> is fixed to
+# plain Korean by scrub_internal.py and asserted in tests/test_internal_dashboards.py. Allow entries never cover <title>,
+# og:title or twitter:title hits (lint_copy.title_hits); only rule FROZEN does, for owner-frozen files (plan 0, 3a).
+mlops-hq/index.html:FROZEN:owner directive plan 0 3a, file stays identical to origin/main (no edits, title included)
+mlops-hq/*:*:internal dashboard (H-06), until H-20 private
+ai-company-hq/*:*:internal dashboard (H-06), until H-20 private
+boring-marketing-studio/dashboard/*:*:internal dashboard (H-06), until H-20 private
+shopshorts-studio/index.html:*:internal dashboard (H-06), until H-20 private
+shortform-agency/studio/index.html:*:internal dashboard (H-06), until H-20 private
+kaira-admath-autopilot/*:*:external mirror, allowed only while noindex (checked by lint_copy)

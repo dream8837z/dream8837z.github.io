@@ -1,0 +1,5 @@
+# safe_push regenerate allowlist (plan 7.2). Format: kind:<path-glob>:<command>
+# kind = render (redraw HTML/sitemap from committed data only) | collect (read-only, idempotent collector)
+# Never list orders, uploads, external POSTs or LLM calls here.
+render:mlops-hq/index.html:cd autopilot/mlops-fleet-engine && python3 -m mlops_engine build-ui
+collect:autopilot/mlops-fleet-engine/data/fleet_telemetry.json:cd autopilot/mlops-fleet-engine && python3 -m mlops_engine collect

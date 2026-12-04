@@ -1,50 +1,84 @@
-name: Periodic External-Expert Self-Evolution & Upgrade (Mon/Thu KST 08:30)
+name: Expert Policy Evolution (twice daily)
 
 on:
   schedule:
-    # 매일 2회 (KST 08:30, 20:30 / UTC 23:30, 11:30) 고빈도 자율학습·정책 진화·업그레이드
-    - cron: "30 11,23 * * *"
+    # KST 08:37 / 20:37 (UTC 23:37, 11:37; minute off :00/:30, H-18).
+    - cron: "37 11,23 * * *"
   workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Skip push (safe_push) when true"
+        required: false
+        default: "false"
 
 permissions:
   contents: write
 
 concurrency:
-  group: weekly-expert-evolution
+  group: ${{ github.workflow }}
   cancel-in-progress: false
 
 jobs:
   evolve-and-verify:
+    if: vars.AUTOPILOT_PAUSED != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
           cache: "pip"
       - run: pip install pillow imageio-ffmpeg edge-tts
 
-      - name: Run 3-Expert Periodic Audit & Bounded Autonomous Policy Upgrade
+      - name: Expert audit and bounded policy upgrade
         working-directory: autopilot/shortform-agency-autopilot
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python -m agency_engine evolve
 
-      - name: Verification Gate (Auto-Reject Upgrade if Any Test Fails)
+      - name: Verification gate (reject upgrade if any test fails)
         working-directory: autopilot/shortform-agency-autopilot
         run: python -m unittest tests.test_agency_autopilot.TestHooksLibrary tests.test_agency_autopilot.TestScriptPlanner tests.test_agency_autopilot.TestAgencyEconomics tests.test_agency_autopilot.TestEndToEndAgencyPipeline.test_autonomous_evolution_cycle_stays_within_safe_bounds -v
 
-      - name: Commit Evolved Policy & Learning Ledger to Main
+      - name: Restore safe_push drop counter
+        uses: actions/cache/restore@v5
+        with:
+          path: ${{ runner.temp }}/ygg-drops
+          key: ygg-drops-weekly_expert_evolution-${{ github.run_id }}
+          restore-keys: |
+            ygg-drops-weekly_expert_evolution-
+
+      - name: Commit evolved policy and ledger (safe_push)
+        env:
+          DRY_RUN: ${{ inputs.dry_run || 'false' }}
+          COMMIT_PATHS: "autopilot/shortform-agency-autopilot/data/learned_policy.json autopilot/shortform-agency-autopilot/data/evolution_history.json"
+          COMMIT_MSG: "chore(evolution): expert policy upgrade [skip ci]"
+          SAFE_PUSH_DROPS_FILE: ${{ runner.temp }}/ygg-drops/count
         run: |
           git config user.name "autopilot-evolution-bot"
           git config user.email "autopilot-evolution-bot@users.noreply.github.com"
-          git add autopilot/shortform-agency-autopilot/data/learned_policy.json autopilot/shortform-agency-autopilot/data/evolution_history.json
-          git diff --cached --quiet || git commit -m "chore(evolution): autonomous expert policy self-upgrade [skip ci]"
-          git push origin HEAD
+          read -r -a paths <<< "$COMMIT_PATHS"
+          git add -- "${paths[@]}"
+          git diff --cached --quiet || git commit -m "$COMMIT_MSG"
+          bash scripts/safe_push.sh
 
-      - uses: actions/upload-artifact@v4
+      - name: Save safe_push drop counter
+        if: always()
+        uses: actions/cache/save@v5
+        with:
+          path: ${{ runner.temp }}/ygg-drops
+          key: ygg-drops-weekly_expert_evolution-${{ github.run_id }}
+
+      - uses: actions/upload-artifact@v6
+        if: always()
         with:
           name: expert-evolution-report
-          path: autopilot/shortform-agency-autopilot/output/evolution/
-          retention-days: 30
+          path: |
+            autopilot/shortform-agency-autopilot/output/evolution/**/*.md
+            autopilot/shortform-agency-autopilot/output/evolution/**/*.json
+            autopilot/shortform-agency-autopilot/output/evolution/**/*.html
+          if-no-files-found: ignore
+          retention-days: 14

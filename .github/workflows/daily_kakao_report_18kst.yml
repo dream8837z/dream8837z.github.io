@@ -1,28 +1,41 @@
-name: Daily 18:00 KST KakaoTalk Executive Report (24/365 PC-OFF)
+name: Daily Ops Report and Alert Issue (KST 18:07)
 
+# H-16a: no Kakao here. Kakao delivery and token rotation are owned by WS-4 (microsaas unified report),
+# which reads this workflow's step summary, annotations and the autopilot-alert issue.
 on:
   schedule:
-    # 매일 오후 6시 00분 KST (UTC 09:00) 카카오톡 '나에게 보내기' 자동 발송
-    - cron: "0 9 * * *"
+    - cron: "7 9 * * *"
   workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Do not open/comment the alert issue when true"
+        required: false
+        default: "false"
+
+permissions:
+  contents: read
+  actions: read
+  issues: write
 
 concurrency:
-  group: daily-kakao-report
+  group: ${{ github.workflow }}
   cancel-in-progress: false
 
 jobs:
-  send-kakao-daily-report:
+  ops-report:
+    if: vars.AUTOPILOT_PAUSED != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      - name: Send Daily 18:00 KST Summary via KakaoTalk '나에게 보내기'
+      - name: Shortform daily summary (step summary only)
         working-directory: autopilot/shortform-agency-autopilot
-        env:
-          KAKAO_REST_API_KEY: ${{ secrets.KAKAO_REST_API_KEY }}
-          KAKAO_REFRESH_TOKEN: ${{ secrets.KAKAO_REFRESH_TOKEN }}
-          KAKAO_CLIENT_SECRET: ${{ secrets.KAKAO_CLIENT_SECRET }}
         run: python -m agency_engine.kakao_notifier
+      - name: Ops report and autopilot-alert issue
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          DRY_RUN: ${{ inputs.dry_run || 'false' }}
+        run: python3 scripts/ops_alert_report.py

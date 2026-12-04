@@ -1,29 +1,97 @@
+# R-06: the same Disallow block is repeated in every group (a bot obeys only its most specific group).
+# HTML dashboards: noindex first, Disallow only after the URL removal request (2-4 weeks).
+
 User-agent: *
+Disallow: /autopilot/
+Disallow: /design/
+Disallow: /assets/ds/reference.html
+Disallow: /assets/ds/reference-index.json
+Disallow: /scripts/
+Disallow: /tests/
+Disallow: /status.html
+Disallow: /pseo-revenue-autopilot/status.html
 Allow: /
 
-# Stage 1 Boring Marketing: Explicit AI Search & GEO Citation Bots Allowed
 User-agent: OAI-SearchBot
+Disallow: /autopilot/
+Disallow: /design/
+Disallow: /assets/ds/reference.html
+Disallow: /assets/ds/reference-index.json
+Disallow: /scripts/
+Disallow: /tests/
+Disallow: /status.html
+Disallow: /pseo-revenue-autopilot/status.html
 Allow: /
 
 User-agent: ChatGPT-User
+Disallow: /autopilot/
+Disallow: /design/
+Disallow: /assets/ds/reference.html
+Disallow: /assets/ds/reference-index.json
+Disallow: /scripts/
+Disallow: /tests/
+Disallow: /status.html
+Disallow: /pseo-revenue-autopilot/status.html
 Allow: /
 
 User-agent: GPTBot
+Disallow: /autopilot/
+Disallow: /design/
+Disallow: /assets/ds/reference.html
+Disallow: /assets/ds/reference-index.json
+Disallow: /scripts/
+Disallow: /tests/
+Disallow: /status.html
+Disallow: /pseo-revenue-autopilot/status.html
 Allow: /
 
 User-agent: PerplexityBot
+Disallow: /autopilot/
+Disallow: /design/
+Disallow: /assets/ds/reference.html
+Disallow: /assets/ds/reference-index.json
+Disallow: /scripts/
+Disallow: /tests/
+Disallow: /status.html
+Disallow: /pseo-revenue-autopilot/status.html
 Allow: /
 
 User-agent: ClaudeBot
+Disallow: /autopilot/
+Disallow: /design/
+Disallow: /assets/ds/reference.html
+Disallow: /assets/ds/reference-index.json
+Disallow: /scripts/
+Disallow: /tests/
+Disallow: /status.html
+Disallow: /pseo-revenue-autopilot/status.html
 Allow: /
 
 User-agent: Google-Extended
+Disallow: /autopilot/
+Disallow: /design/
+Disallow: /assets/ds/reference.html
+Disallow: /assets/ds/reference-index.json
+Disallow: /scripts/
+Disallow: /tests/
+Disallow: /status.html
+Disallow: /pseo-revenue-autopilot/status.html
 Allow: /
 
 User-agent: Yeti
+Disallow: /autopilot/
+Disallow: /design/
+Disallow: /assets/ds/reference.html
+Disallow: /assets/ds/reference-index.json
+Disallow: /scripts/
+Disallow: /tests/
+Disallow: /status.html
+Disallow: /pseo-revenue-autopilot/status.html
 Allow: /
 
 Sitemap: https://dream8837z.github.io/sitemap.xml
+Sitemap: https://dream8837z.github.io/sitemap-hub.xml
+Sitemap: https://dream8837z.github.io/shortform-agency/sitemap.xml
 Sitemap: https://dream8837z.github.io/pseo-revenue-autopilot/sitemap.xml
 Sitemap: https://dream8837z.github.io/passive-income-microsaas-autopilot/sitemap.xml
 Sitemap: https://dream8837z.github.io/devtool-ai-utility-autopilot/sitemap.xml

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>계산기 목업(내부) | 핀툴랩</title>
+<meta name="description" content="디자인 리뷰용 계산기 목업입니다.">
+<meta name="robots" content="noindex,follow">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var o=localStorage.getItem('mpl-theme');if(o&&!localStorage.getItem('ygg-theme')){localStorage.setItem('ygg-theme',o);localStorage.removeItem('mpl-theme');}var s=localStorage.getItem('ygg-theme');if(s==='dark'||s==='light')document.documentElement.setAttribute('data-theme',s);}catch(e){}})();</script>
+<link rel="stylesheet" href="/assets/css/hub.css">
+</head>
+<body>
+<a class="skip-link" href="#main">본문 바로가기</a>
+<header class="ygg-header">
+<a class="ygg-logo" href="/">핀툴랩</a>
+<nav class="ygg-nav" aria-label="주요 카테고리"><ul role="list"><li><a href="/pseo-revenue-autopilot/category/savings/" aria-current="page">예적금·투자</a></li><li><a href="/pseo-revenue-autopilot/category/loan/">대출</a></li><li><a href="/pseo-revenue-autopilot/category/salary-tax/">연봉·세금</a></li><li><a href="/pseo-revenue-autopilot/category/realestate/">부동산·청약</a></li><li><a href="/pseo-revenue-autopilot/category/gov-support/">정부지원</a></li><li><a href="/pseo-revenue-autopilot/category/life/">생활·의료</a></li><li><a href="/pseo-revenue-autopilot/category/convert-tools/">변환 도구</a></li></ul></nav>
+<button type="button" class="theme-toggle" aria-label="다크 모드" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+</header>
+<main id="main" class="wrap">
+<nav class="ygg-breadcrumb" aria-label="현재 위치">
+<ol><li><a href="/" data-hit>핀툴랩</a></li><li><a href="/pseo-revenue-autopilot/" data-hit>계산기 홈</a></li><li><a href="/pseo-revenue-autopilot/category/savings/" data-hit>예적금·투자</a></li><li aria-current="page">예금 이자 계산기</li></ol>
+<a class="bc-mobile" href="/pseo-revenue-autopilot/category/savings/" data-hit>&lsaquo; 예적금·투자</a>
+</nav>
+<h1>예금 이자 계산기</h1>
+<form class="calc" onsubmit="return false">
+<div class="field"><label for="amt">예치 금액</label><input id="amt" type="text" inputmode="numeric" enterkeyhint="done" autocomplete="off" value="100,000,000" aria-describedby="amt-hint"><span class="hint" id="amt-hint">원 단위로 입력해요</span></div>
+<div class="chips"><button type="button" class="chip">1천만</button><button type="button" class="chip">5천만</button><button type="button" class="chip">1억</button></div>
+<div class="field"><label for="term">기간</label><input id="term" type="text" inputmode="numeric" enterkeyhint="done" autocomplete="off" value="12"><span class="hint">개월</span></div>
+<div class="field"><label for="rate">연 금리</label><input id="rate" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" value="0" aria-invalid="true" aria-describedby="rate-err"><span class="err" id="rate-err"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>0보다 큰 금리를 입력해 주세요</span></div>
+<button type="button" class="btn btn-primary">계산하기</button>
+</form>
+<section class="result" aria-label="계산 결과">
+<div class="result__main">세후 이자 2,538,000원</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="이자 내역"><table><caption>1억 원, 12개월, 연 3.0% 기준(예시 가정)</caption>
+<thead><tr><th scope="col">항목</th><th scope="col" class="num">금액</th></tr></thead>
+<tbody><tr><td>세전 이자</td><td class="num">3,000,000원</td></tr><tr><td>이자소득세 15.4%</td><td class="num">462,000원</td></tr><tr><td>세후 이자</td><td class="num">2,538,000원</td></tr></tbody></table></div>
+<p class="source-note">기준일: 2026-12-01 · 출처: 금융감독원 금융상품통합비교공시</p>
+<p class="review-note">검토: 핀툴랩 편집팀 · 최종 검토일 2026-12-03 · <a href="#method">계산 방법 보기</a></p>
+</section>
+<div class="ad-slot"><span class="ad-label">광고</span><ul class="related" aria-label="관련 도구"><li><a href="/pseo-revenue-autopilot/saving/saving-100man-12m.html">적금 이자 계산기</a></li><li><a href="/pseo-revenue-autopilot/salary/salary-5000man.html">연봉 실수령액 계산기</a></li><li><a href="/pseo-revenue-autopilot/loan/mortgage-3eok-30y.html">대출 상환액 계산기</a></li></ul></div>
+<aside class="aff-box" aria-label="제휴 상품"><p class="aff-title">생활비 줄이는 데 도움 되는 상품</p><p class="aff-disc">이 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 구매가 이 사이트 운영에 도움이 되며, 가격에는 영향이 없습니다.</p><a class="btn btn-secondary" href="#" rel="sponsored nofollow noopener">쿠팡에서 생활용품 할인 상품 보기</a></aside>
+<h2 id="method">계산 방법</h2>
+<p>세전 이자 = 예치 금액 × 연 금리 × 기간(개월) ÷ 12, 세후 이자 = 세전 이자 × (1 − 0.154).</p>
+</main>
+<footer class="ygg-footer">
+<nav aria-labelledby="ft-svc"><h2 id="ft-svc">서비스</h2><ul><li><a href="/pseo-revenue-autopilot/category/savings/">예적금·투자</a></li><li><a href="/pseo-revenue-autopilot/category/loan/">대출</a></li><li><a href="/pseo-revenue-autopilot/category/salary-tax/">연봉·세금</a></li><li><a href="/pseo-revenue-autopilot/category/realestate/">부동산·청약</a></li><li><a href="/pseo-revenue-autopilot/category/gov-support/">정부지원</a></li><li><a href="/pseo-revenue-autopilot/category/life/">생활·의료</a></li><li><a href="/pseo-revenue-autopilot/category/convert-tools/">변환 도구</a></li><li><a href="/shortform-agency/">숏폼랩</a></li><li><a href="/passive-income-microsaas-autopilot/" lang="en">WealthStack</a></li><li><a href="/devtool-ai-utility-autopilot/" lang="en">ToolForge</a></li></ul></nav>
+<nav class="ft-info" aria-labelledby="ft-info"><h2 id="ft-info">사이트 정보</h2><ul><li><a href="/about.html">소개</a></li><li><a href="/contact.html">문의</a></li><li><a href="/privacy.html">개인정보처리방침</a></li><li><a href="/about.html#disclaimer">면책</a></li></ul></nav>
+<p class="ft-meta">일부 링크는 제휴 링크이며 수수료를 받을 수 있습니다. <a href="/about.html#affiliate">자세히 보기</a></p>
+<p>출처: 금융감독원, 국토교통부, 국세청 · 기준일 2026-12-03</p>
+</footer>
+<script>(function(){var b=document.querySelector('.theme-toggle');var s=null;try{s=localStorage.getItem('ygg-theme');}catch(e){}var cur=s||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');b.setAttribute('aria-pressed',String(cur==='dark'));b.addEventListener('click',function(){cur=cur==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',cur);b.setAttribute('aria-pressed',String(cur==='dark'));try{localStorage.setItem('ygg-theme',cur);}catch(e){}});var n=document.querySelector('.ygg-nav');var c=n.querySelector('[aria-current]');if(c&&c.scrollIntoView)c.scrollIntoView({inline:'center',block:'nearest'});var e=function(){n.classList.toggle('is-end',n.scrollLeft+n.clientWidth>=n.scrollWidth-2);};n.addEventListener('scroll',e,{passive:true});e();})();</script>
+</body>
+</html>

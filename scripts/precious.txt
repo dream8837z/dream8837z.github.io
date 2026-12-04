@@ -1,0 +1,3 @@
+# non-regenerable files: any conflict -> exit 1 (plan 7.2 category 4)
+autopilot/shortform-agency-autopilot/data/learned_policy.json
+autopilot/mlops-fleet-engine/data/mlops_policy.json
