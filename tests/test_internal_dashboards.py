@@ -37,6 +37,44 @@ class TestInternalDashboards(unittest.TestCase):
         self.assertEqual(len([l for l in html.splitlines() if re.search(r"example|12,480", l, re.I)]), 0)
         self.assertIn("샘플 데이터", html)
 
+    def test_shopshorts_arch_records_sourced_only(self):  # H-05: no unsourced figures in ARCH_RECORDS
+        import json
+
+        html = (ROOT / "shopshorts-studio/index.html").read_text(encoding="utf-8")
+        for stale in ("2조 41억", "2032년", "2,700억", "8.4만", "9,200만", "191만", "106개"):
+            self.assertNotIn(stale, html)
+        line = next(l for l in html.splitlines() if l.startswith("const ARCH_RECORDS = "))
+        recs = json.loads(line[len("const ARCH_RECORDS = "):].rstrip(";"))
+        sources = json.loads((ROOT / "data/shopshorts_arch_sources.json").read_text(encoding="utf-8"))["topics"]
+        self.assertEqual(len(recs), 2)
+        num = re.compile(r"\d[\d,.]*\s*(?:조|억|만|천|원|년|㎡|m\b|미터|톤|개|명|%|층|배)")
+        for a in recs:
+            t = a["topic"]
+            self.assertNotIn("cuts", t)
+            src = sources[t["topic_id"]]
+            for k, v in t.items():
+                if k in ("total_budget", "target_year", "source"):
+                    self.assertEqual(v, src[k])
+                else:
+                    self.assertIsNone(num.search(str(v)), f"{k}: {v}")
+            self.assertTrue(a["render"]["video_rel"].startswith("../videos/"))  # public video URLs kept
+
+    def test_shopshorts_sanitizer_arch_rule(self):
+        sys.path.insert(0, str(ROOT / "scripts"))
+        try:
+            import sanitize_shopshorts_studio as s
+        finally:
+            sys.path.pop(0)
+        topic = {"topic_id": "x", "short_name": "어느 지구 (3조 5억)", "title": "3조 원짜리 비밀",
+                 "total_budget": "3조 5억 원", "target_year": "2040년", "area_size": "10만 ㎡",
+                 "twist_fact": "공장 이전이 난제였습니다. 10만 명이 일합니다.", "cuts": [{"kpi_value": "5개"}]}
+        self.assertEqual(s.clean_arch_topic(topic, {}), {"topic_id": "x", "short_name": "어느 지구",
+                                                         "twist_fact": "공장 이전이 난제였습니다."})
+        got = s.clean_arch_topic(topic, {"x": {"total_budget": "3조 원", "target_year": "2041년", "source": "시보"}})
+        self.assertEqual((got["total_budget"], got["target_year"], got["source"]), ("3조 원", "2041년", "시보"))
+        html = (ROOT / "shopshorts-studio/index.html").read_text(encoding="utf-8")
+        self.assertEqual(s.sanitize(html), html)  # idempotent on the committed snapshot
+
     def test_boring_dashboard_data_deferred(self):  # H-13
         import json
 

@@ -1,0 +1,15 @@
+{
+  "_note": "Sourced architecture figures for the shopshorts studio snapshot (scripts/sanitize_shopshorts_studio.py). Copied from youtube-shorts-autopilot data/shopshorts/architecture_topics.json (commit b9f7379). Only figures with a cited source are kept; every other figure in ARCH_RECORDS is removed.",
+  "topics": {
+    "arch-centum2-01": {
+      "total_budget": "2조 411억 원",
+      "target_year": "2030년 완공 목표",
+      "source": "부산광역시 부산시보 '센텀2지구 개발 본격화' (2025-04-02)"
+    },
+    "arch-haneulpark-02": {
+      "total_budget": "2,350억 원 (1996~2002 안정화·공원 조성)",
+      "target_year": "1993년 폐쇄 → 2002년 개장",
+      "source": "대한민국 정책브리핑 '쓰레기산 난지도의 기적' (2009-03-20), 국민일보 서울시 발표 인용 (2014-03-24)"
+    }
+  }
+}
