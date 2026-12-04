@@ -42,6 +42,30 @@ class TestHubPages(unittest.TestCase):
         self.assertIn("주소가 바뀌었을 수 있어요. 아래에서 계산기를 찾아보세요.", nf)
         self.assertIn('name="robots" content="noindex', nf)
 
+    def test_footer_disclosure_exact(self):  # plan 4.4 footer, character for character
+        line = '<p class="ft-meta">일부 링크는 제휴 링크이며 수수료를 받을 수 있습니다. <a href="/about.html#affiliate">자세히 보기</a></p>'
+        for p, h in self.files.items():
+            foot = h.split("<footer", 1)[1]
+            self.assertIn(line, foot, p)
+            self.assertNotIn("제휴 링크 안내", h, p)
+
+    def test_guide_data_and_limits(self):  # plan 4.4 (3): agency >= 1 and 'YYYY-MM-DD 기준' in these sections
+        idx = self.files["index.html"]
+        content = json.loads((ROOT / "data/hub_content.json").read_text(encoding="utf-8"))
+        self.assertRegex(content["rates_date"], r"^\d{4}-\d{2}-\d{2}$")
+
+        def sec(slug):
+            return text_of(idx.split(f'id="sec-{slug}"', 1)[1].split("</section>", 1)[0], "details")
+
+        salary = sec("salary-tax")
+        self.assertIn(f'{content["rates_date"]} 기준', salary)
+        self.assertRegex(salary, r"보건복지부|고용노동부|국세청")
+        conv = sec("convert-tools")
+        self.assertIn("국가기술표준원", conv)
+        self.assertIn("법정계량단위", conv)
+        self.assertIn(f'{content["data_date"]} 기준', conv)
+        self.assertNotIn("{", salary + conv)
+
     def test_structure(self):
         for p, h in self.files.items():
             self.assertTrue(h.split("<body>", 1)[1].lstrip().startswith('<a class="skip-link" href="#main">'), p)

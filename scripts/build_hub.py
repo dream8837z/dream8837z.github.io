@@ -172,7 +172,7 @@ class Hub:
                 '<nav class="ft-info" aria-labelledby="ft-info"><h2 id="ft-info">사이트 정보</h2><ul>'
                 '<li><a href="/about.html">소개</a></li><li><a href="/contact.html">문의</a></li>'
                 '<li><a href="/privacy.html">개인정보처리방침</a></li><li><a href="/about.html#disclaimer">면책</a></li></ul></nav>\n'
-                '<p class="ft-meta">일부 링크는 제휴 링크이며 수수료를 받을 수 있습니다. <a href="/about.html#affiliate">제휴 링크 안내</a></p>\n'
+                '<p class="ft-meta">일부 링크는 제휴 링크이며 수수료를 받을 수 있습니다. <a href="/about.html#affiliate">자세히 보기</a></p>\n'
                 + (f"<p>{E(note)}</p>\n" if note else f'<p>출처: 금융감독원, 국토교통부, 국세청 · 기준일 {E(self.c["data_date"])}</p>\n')
                 + "</footer>")
 
@@ -202,7 +202,7 @@ class Hub:
                 f'<span class="card__desc" id="{cid}-d"{la}>{E(desc)}</span>{tag_html}</a>')
 
     def fmt(self, s: str) -> str:
-        return s.replace("{data_date}", self.c["data_date"])
+        return s.replace("{data_date}", self.c["data_date"]).replace("{rates_date}", self.c["rates_date"])
 
     # ---- pages ----------------------------------------------------------------------------------------------
     def index(self, noindex: bool = False) -> str:
