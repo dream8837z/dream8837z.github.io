@@ -67,6 +67,35 @@ class TestCheckWeight(unittest.TestCase):
         errs = check_weight.check(self.root, "hub")["page_errors"]
         self.assertEqual([(e["path"], e["component"]) for e in errs], [("index.html", "image")])
 
+    def test_non_index_calculator_page_uses_calc_tool(self):
+        # SITE_PAGES fallback: a calculator page that is not index.html still gets the calc_tool breakdown
+        heavy = "<!doctype html><html><head></head><body>" + "".join(
+            f"<p id=p{i}>{os.urandom(24).hex()}</p>" for i in range(3000)) + "</body></html>"
+        for site in ("pseo", "devtool", "microsaas"):
+            with self.subTest(site=site):
+                with tempfile.TemporaryDirectory() as d:
+                    root = Path(d)
+                    write(root, "index.html", b"<!doctype html><p>home</p>")
+                    write(root, "salary/salary-5000man.html", heavy.encode())
+                    write(root, "loan/loan-1eok.html", b"<!doctype html><p>light</p>")
+                    write(root, "about.html", heavy.encode())
+                    write(root, "privacy.html", heavy.encode())
+                    write(root, "terms.html", heavy.encode())
+                    res = check_weight.check(root, site)
+                    profiles = {p["path"]: p["profile"] for p in res["pages"]}
+                    self.assertEqual(profiles["salary/salary-5000man.html"], "calc_tool")
+                    self.assertEqual(profiles["loan/loan-1eok.html"], "calc_tool")
+                    for static in ("about.html", "privacy.html", "terms.html"):
+                        self.assertNotIn(static, profiles)  # static policy pages carry no breakdown profile
+                    self.assertFalse(res["ok"])
+                    self.assertIn(("salary/salary-5000man.html", "html"),
+                                  {(e["path"], e["component"]) for e in res["page_errors"]})
+                    self.assertTrue(all(e["path"] == "salary/salary-5000man.html" for e in res["page_errors"]))
+                    r = subprocess.run([sys.executable, str(ROOT / "scripts/check_weight.py"), "--site", site, d],
+                                       capture_output=True, text=True)
+                    self.assertEqual(r.returncode, 1)
+                    self.assertIn("FAIL page salary/salary-5000man.html: html", r.stdout)
+
     def test_cli_exit_codes(self):
         cmd = [sys.executable, str(ROOT / "scripts/check_weight.py")]
         self.assertEqual(subprocess.run(cmd + [str(self.root)], capture_output=True).returncode, 0)
