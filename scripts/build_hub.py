@@ -48,6 +48,10 @@ UI_SCRIPT = ("<script>(function(){var b=document.querySelector('.theme-toggle');
              "if(c&&c.scrollIntoView)c.scrollIntoView({inline:'center',block:'nearest'});"
              "var e=function(){n.classList.toggle('is-end',n.scrollLeft+n.clientWidth>=n.scrollWidth-2);};"
              "n.addEventListener('scroll',e,{passive:true});e();})();</script>")
+HUB_INDEX = "/assets/ds/hub-search-index.json"  # F-03: hub pages only; sibling sites keep their own data-index
+HUB_SUB = ("금액만 넣으면 결과가 나오고, 계산에 쓴 공공데이터의 기준일과 출처를 함께 보여 드려요. "
+           '숏폼 제작 대행(숏폼랩), 영문 저축·배당 계산기(<span lang="en">WealthStack</span>), '
+           '개발자 데이터 도구(<span lang="en">ToolForge</span>)도 검색이나 아래 \'다른 서비스\'에서 찾을 수 있어요.')
 DETAILS_OPEN = ("<script>if(matchMedia('(min-width:1080px)').matches)"
                 "document.currentScript.previousElementSibling.open=true</script>")
 
@@ -82,7 +86,8 @@ def ga4_block(mid: str) -> str:
             "var st,lq='';document.addEventListener('input',function(e){var i=e.target;"
             "if(!i.classList||!i.classList.contains('ygg-search__input'))return;clearTimeout(st);st=setTimeout(function(){"
             "var q=i.value.trim();if(!q||q===lq)return;lq=q;var b=i.closest('[data-ygg-search]');"
-            "var n=b?b.querySelectorAll('.ygg-search__opt:not(.ygg-search__all)').length:0;"
+            # F-03: the no-result list shows '다른 서비스' options under .ygg-search__empty; those are not results
+            "var n=b&&!b.querySelector('.ygg-search__empty')?b.querySelectorAll('.ygg-search__opt:not(.ygg-search__all)').length:0;"
             "gtag('event','search',{q_len:q.length,results:n});"
             "if(!n)gtag('event','search_no_result',{q:q.replace(/[0-9]/g,'#').slice(0,30)});},1000);});"
             "</script>"
@@ -172,7 +177,7 @@ class Hub:
                 + "</footer>")
 
     def search(self, sid: str, label: str = "계산기 검색") -> str:
-        return (f'<div class="ygg-search" data-ygg-search><label for="{sid}" class="sr-only">{E(label)}</label>'
+        return (f'<div class="ygg-search" data-ygg-search data-hub-index="{HUB_INDEX}"><label for="{sid}" class="sr-only">{E(label)}</label>'
                 f'<input id="{sid}" class="ygg-search__input" type="text"></div>')
 
     def page(self, head: str, body: str, current: str | None = None, search: bool = False, footer_note: str = "",
@@ -213,7 +218,7 @@ class Hub:
         parts = ['<main id="main" class="wrap">',
                  '<section class="hero" aria-labelledby="hub-h1">',
                  '<h1 id="hub-h1">예금 이자, 대출 상환액, 연봉 실수령액을 바로 계산해요</h1>',
-                 '<p class="hero__sub">금액만 넣으면 결과가 나오고, 계산에 쓴 공공데이터의 기준일과 출처를 함께 보여 드려요.</p>',
+                 f'<p class="hero__sub">{HUB_SUB}</p>',
                  self.search("hub-q"), "</section>"]
         for i, sec in enumerate(c["sections"]):
             n = navmap[sec["slug"]]

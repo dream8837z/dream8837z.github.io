@@ -41,7 +41,8 @@ ACCENT_STYLE = ('<style>:root{--accent:#b93d0b;--accent-ink:#ffffff;--accent-wea
                 '.sf-list li{border-bottom:1px solid var(--border)}.sf-list a{display:flex;align-items:center;min-height:44px}'
                 '.sf-check li{margin-bottom:var(--s2)}.sf-link{display:inline-flex;align-items:center;min-height:44px}@media (min-width:1080px){.sf-verts{grid-template-columns:1fr 1fr}}</style>')
 OPERATOR_NOTE = "숏폼랩 운영: 핀툴랩"
-CONTACT_MAIL = "mailto:dream8837z@gmail.com?subject=%EC%88%8F%ED%8F%BC%20%EC%A0%9C%EC%9E%91%20%EB%AC%B8%EC%9D%98"
+CONTACT_ADDR = "dream8837z@gmail.com"  # F-09: same address as the mailto links, shown as text too
+CONTACT_MAIL = f"mailto:{CONTACT_ADDR}?subject=%EC%88%8F%ED%8F%BC%20%EC%A0%9C%EC%9E%91%20%EB%AC%B8%EC%9D%98"
 LEAD_SCRIPT = ("<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-cta]');"
                "if(!a||typeof gtag!=='function')return;gtag('event','cta_click',{cta:a.getAttribute('data-cta')});"
                "if(a.getAttribute('data-lead'))gtag('event','generate_lead',{source:'shortform-agency',channel:a.getAttribute('data-lead')});});</script>")
@@ -295,6 +296,7 @@ class ShortformSite:
 <h1 id="sf-h1">촬영부터 납품까지, 대표님이 하실 일만 정리해 드립니다</h1>
 <p class="hero__sub">숏폼랩은 병원, 법률 사무소, 동네 가게의 짧은 세로 영상을 기획하고 편집합니다. 대표님은 휴대폰으로 촬영만 하시면 대본, 자막, 편집, 업로드 문구는 저희가 준비합니다.</p>
 <div class="sf-cta"><a class="btn btn-primary" href="{CONTACT_MAIL}" data-cta="hero_mail" data-lead="email">이메일로 제작 상담하기</a><a class="btn btn-secondary" href="#process" data-cta="hero_process">진행 과정 보기</a></div>
+<p class="sf-mail">메일 앱이 열리지 않으면 <strong>{CONTACT_ADDR}</strong>으로 보내 주셔도 됩니다.</p>
 </section>
 <section class="sf-sec" id="process" aria-labelledby="pr-h"><h2 id="pr-h">진행 과정</h2>
 <ol class="sf-steps">
@@ -318,6 +320,7 @@ class ShortformSite:
 <section class="sf-sec" id="order" aria-labelledby="od-h"><h2 id="od-h">제작 상담</h2>
 <p>업종, 올릴 채널, 알리고 싶은 내용을 이메일로 보내 주시면 진행 방식과 견적을 안내해 드립니다.</p>
 <div class="sf-cta"><a class="btn btn-secondary" href="{CONTACT_MAIL}" data-cta="order_mail" data-lead="email">이메일 보내기</a></div>
+<p class="sf-mail">이메일 주소: <strong>{CONTACT_ADDR}</strong></p>
 </section>
 </main>"""
         org = {"@context": "https://schema.org", "@type": "Service", "name": "숏폼랩 숏폼 제작 대행",
