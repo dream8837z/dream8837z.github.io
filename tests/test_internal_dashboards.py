@@ -74,6 +74,11 @@ class TestInternalDashboards(unittest.TestCase):
         self.assertEqual((got["total_budget"], got["target_year"], got["source"]), ("3조 원", "2041년", "시보"))
         html = (ROOT / "shopshorts-studio/index.html").read_text(encoding="utf-8")
         self.assertEqual(s.sanitize(html), html)  # idempotent on the committed snapshot
+        # D3: no leading <br/> (blank line) when twist_fact is empty; the old template is migrated.
+        self.assertIn(s.ARCH_FACT_JS + "</div>", html)
+        self.assertNotIn("`<br/>총 사업비", html)
+        self.assertIn("${a.topic.twist_fact ? '<br/>' : ''}", s.ARCH_FACT_JS)
+        self.assertIn(s.ARCH_FACT_JS + "</div>", s.sanitize("<body>" + s.ARCH_FACT_JS_V1 + "</div>"))
 
     def test_boring_dashboard_data_deferred(self):  # H-13
         import json

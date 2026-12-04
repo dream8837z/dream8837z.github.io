@@ -29,8 +29,11 @@ NOTE = ('<p class="sample-note" role="note" style="margin:0;padding:12px 16px;fo
 
 
 # Card line in the snapshot template: sourced figures with their source, nothing when absent.
-ARCH_FACT_JS = ("${a.topic.twist_fact || ''}${a.topic.source ? `<br/>총 사업비 ${a.topic.total_budget || '-'} · "
-                "${a.topic.target_year || '-'} (출처: ${a.topic.source})` : ''}")
+# D3: the <br/> only separates a non-empty twist_fact from the sourced figures line (no leading blank line).
+ARCH_FACT_JS = ("${a.topic.twist_fact || ''}${a.topic.source ? `${a.topic.twist_fact ? '<br/>' : ''}총 사업비 "
+                "${a.topic.total_budget || '-'} · ${a.topic.target_year || '-'} (출처: ${a.topic.source})` : ''}")
+ARCH_FACT_JS_V1 = ("${a.topic.twist_fact || ''}${a.topic.source ? `<br/>총 사업비 ${a.topic.total_budget || '-'} · "
+                   "${a.topic.target_year || '-'} (출처: ${a.topic.source})` : ''}")
 
 
 def clean_str(s: str) -> str:
@@ -89,6 +92,7 @@ def sanitize(html: str, arch_sources: dict | None = None) -> str:
     html = "\n".join(lines)
     html = EXAMPLE_URL.sub("", html)
     html = html.replace("${a.topic.twist_fact}</div>", ARCH_FACT_JS + "</div>")
+    html = html.replace(ARCH_FACT_JS_V1, ARCH_FACT_JS)
     if 'class="sample-note"' not in html:
         html = re.sub(r"(<body[^>]*>)", r"\1\n" + NOTE, html, count=1)
     return html

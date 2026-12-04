@@ -342,7 +342,7 @@ document.getElementById('archShortsGrid').innerHTML = (ARCH_RECORDS || []).map(a
       <strong>Track A · ${a.topic.short_name}</strong>
       <span class="pill">${a.render.duration_sec}초 · TTS ${a.render.tts_cuts_generated}/5</span>
     </div>
-    <div class="muted" style="font-size:12px;margin-bottom:8px;">${a.topic.twist_fact || ''}${a.topic.source ? `<br/>총 사업비 ${a.topic.total_budget || '-'} · ${a.topic.target_year || '-'} (출처: ${a.topic.source})` : ''}</div>
+    <div class="muted" style="font-size:12px;margin-bottom:8px;">${a.topic.twist_fact || ''}${a.topic.source ? `${a.topic.twist_fact ? '<br/>' : ''}총 사업비 ${a.topic.total_budget || '-'} · ${a.topic.target_year || '-'} (출처: ${a.topic.source})` : ''}</div>
     <video src="${a.render.video_rel}" poster="${a.render.poster_rel}" controls style="width:100%;max-height:280px;border-radius:10px;background:#000;"></video>
   </div>`
 ).join('');
