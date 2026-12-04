@@ -274,7 +274,7 @@ class Hub:
 <p>핀툴랩은 개인 개발자가 활동명 '핀툴랩 편집팀'으로 운영합니다. 금융회사나 정부 기관과 제휴한 공식 서비스가 아니며, 계산 결과는 참고용 정보입니다.</p>
 <h2 id="data">데이터 출처와 갱신 주기</h2>
 <dl>
-<dt>예적금·대출 금리</dt><dd>금융감독원 금융상품한눈에 공시. 사이트를 다시 빌드할 때마다 새로 받아요.</dd>
+<dt>예적금·대출 금리</dt><dd>금융감독원 금융상품통합비교공시 공시. 사이트를 다시 빌드할 때마다 새로 받아요.</dd>
 <dt>아파트 실거래가</dt><dd>국토교통부 실거래가 공개시스템. 신고 기한(계약 후 30일) 때문에 최근 거래가 늦게 반영될 수 있어요.</dd>
 <dt>청약 일정</dt><dd>한국부동산원 청약홈 분양 공고.</dd>
 <dt>정부지원금·창업 공고</dt><dd>행정안전부 보조금24, 창업진흥원 K-Startup.</dd>
@@ -355,7 +355,7 @@ class Hub:
 <div class="table-wrap" tabindex="0" role="region" aria-label="이자 내역"><table><caption>1억 원, 12개월, 연 3.0% 기준(예시 가정)</caption>
 <thead><tr><th scope="col">항목</th><th scope="col" class="num">금액</th></tr></thead>
 <tbody><tr><td>세전 이자</td><td class="num">3,000,000원</td></tr><tr><td>이자소득세 15.4%</td><td class="num">462,000원</td></tr><tr><td>세후 이자</td><td class="num">2,538,000원</td></tr></tbody></table></div>
-<p class="source-note">기준일: 2026-12-01 · 출처: 금융감독원 금융상품한눈에</p>
+<p class="source-note">기준일: 2026-12-01 · 출처: 금융감독원 금융상품통합비교공시</p>
 <p class="review-note">검토: 핀툴랩 편집팀 · 최종 검토일 {E(self.c["review_date"])} · <a href="#method">계산 방법 보기</a></p>
 </section>
 <div class="ad-slot"><span class="ad-label">광고</span><ul class="related" aria-label="관련 도구"><li><a href="/pseo-revenue-autopilot/saving/saving-100man-12m.html">적금 이자 계산기</a></li><li><a href="/pseo-revenue-autopilot/salary/salary-5000man.html">연봉 실수령액 계산기</a></li><li><a href="/pseo-revenue-autopilot/loan/mortgage-3eok-30y.html">대출 상환액 계산기</a></li></ul></div>
