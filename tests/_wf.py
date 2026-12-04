@@ -15,7 +15,7 @@ def load(name):
 
 
 # Owner-frozen: the Vembit BTCUSD Live Autopilot workflow is never modified by this project.
-FROZEN = {"vembit_btc_autopilot.yml"}
+FROZEN = {"vembit_btc_autopilot.yml", "mlops_fleet_evolution.yml"}  # runs and commits the frozen mlops engine/HQ paths
 
 
 def all_workflows():
