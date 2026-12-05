@@ -154,10 +154,24 @@ class ScriptPlanner:
             },
         }
 
+    @staticmethod
+    def _josa(word: str, with_batchim: str, without_batchim: str) -> str:
+        """Select grammatically correct Korean particle based on final Hangul batchim."""
+        cleaned = (word or "").strip().rstrip(".,!?)'\"”’]")
+        if not cleaned:
+            return without_batchim
+        ch = cleaned[-1]
+        code = ord(ch)
+        if 0xAC00 <= code <= 0xD7A3:
+            return with_batchim if ((code - 0xAC00) % 28) != 0 else without_batchim
+        return without_batchim
+
     def _build_4stage_scenes(self, brief: ClientBrief, main_hook: str) -> List[Dict[str, Any]]:
         from agency_engine.evolution_engine import load_learned_policy
 
         dm_kw = str(load_learned_policy().get("dm_trigger_keyword", "비교표"))
+        j_wa = self._josa(brief.compare_a, "과", "와")
+        j_eun = self._josa(brief.compare_b, "은", "는")
         return [
             {
                 "stage": "1단계 · 멈추기 (3초 후킹)",
@@ -176,7 +190,7 @@ class ScriptPlanner:
             {
                 "stage": "3단계 · 알려주기 ① (1컷 1메시지)",
                 "duration_sec": 4.5,
-                "subtitle": f"첫째, {brief.compare_a}와 {brief.compare_b}는 목적부터 완전히 다릅니다. 가격보다 내 조건 적합도를 먼저 보세요.",
+                "subtitle": f"첫째, {brief.compare_a}{j_wa} {brief.compare_b}{j_eun} 목적부터 완전히 다릅니다. 가격보다 내 조건 적합도를 먼저 보세요.",
                 "highlight_keyword": f"{brief.compare_a} vs {brief.compare_b}",
                 "camera_direction": "상단 비교 배지 팝업 + 2초 단위 마이크로 자막 전환",
             },
@@ -195,11 +209,11 @@ class ScriptPlanner:
                 "camera_direction": "핵심 문구 골드 하이라이트 필 배지 + 강조 효과음",
             },
             {
-                "stage": "4단계 · 루프 브릿지 + DM CTA",
-                "duration_sec": 2.4,
-                "subtitle": f"댓글에 '{dm_kw}' 남기시면 바로 보내드릴게요. 그래서 우리가 꼭 먼저 봐야 할 게,",
+                "stage": "4단계 · DM CTA",
+                "duration_sec": 2.8,
+                "subtitle": f"지금 바로 댓글에 '{dm_kw}' 남기시면 무료 기준표를 바로 보내드릴게요.",
                 "highlight_keyword": f"댓글 '{dm_kw}' → DM",
-                "camera_direction": "하단 DM 콜아웃 배지 + 0초 훅으로 끊김 없이 무한 루프 연결",
+                "camera_direction": "하단 DM 콜아웃 배지 + 깔끔한 마무리",
             },
         ]
 
@@ -221,13 +235,14 @@ class ScriptPlanner:
         return out
 
     def _apply_busan_tone(self, scenes: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+        """Natural spoken Korean tone without awkward dialect mismatches."""
         replacements = [
-            ("있습니다.", "있습니다, 진짜로요."),
-            ("끝까지 보세요.", "끝까지 한번 들어 보이소."),
-            ("먼저 보세요.", "먼저 보셔야 됩니더."),
-            ("확인하세요.", "꼭 체크해 보이소."),
+            ("있습니다.", "있습니다, 꼭 기억하세요."),
+            ("끝까지 보세요.", "끝까지 한번 들어보세요."),
+            ("먼저 보세요.", "먼저 확인하셔야 합니다."),
+            ("확인하세요.", "꼭 체크해 보세요."),
             ("줄어듭니다.", "확 줄어듭니다."),
-            ("보실 수 있습니다.", "꺼내 보실 수 있심더."),
+            ("보실 수 있습니다.", "바로 확인하실 수 있습니다."),
         ]
         out = []
         for s in scenes:

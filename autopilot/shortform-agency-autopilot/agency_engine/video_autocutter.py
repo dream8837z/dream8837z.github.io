@@ -361,6 +361,7 @@ class VideoAutoCutter:
         scene_idx: int = 0,
         is_last_scene: bool = False,
         hook_banner_title: str = "",
+        dm_kw: str = "비교표",
     ) -> None:
         """Band-free 1px gradient scrim + Anti-Ad-Delay Watermark + Scene-0 Hook Banner + Korean SOV Karaoke Pop."""
         overlay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
@@ -395,15 +396,23 @@ class VideoAutoCutter:
 
         # Fix #1: Hide brand watermark on Scene 0 (prevents 0.3s "AD" swipe-away); show from Scene 1+
         if scene_idx > 0:
-            draw.text((82, 184), client_name, fill=(255, 255, 255, 220), font=f_brand)
+            draw.text((84, 186), client_name, fill=(0, 0, 0, 180), font=f_brand)
+            draw.text((82, 184), client_name, fill=(255, 255, 255, 245), font=f_brand)
         elif hook_banner_title:
-            # High-contrast 0~2.5s Pattern-Interrupt Hook Headline Banner (Safe Zone y=230..310)
-            bt = hook_banner_title[:20]
-            bb = draw.textbbox((0, 0), bt, font=f_banner)
+            # High-contrast 0~2.5s Pattern-Interrupt Hook Headline Banner (never mid-word truncated)
+            bt = hook_banner_title.strip()[:30]
+            banner_font = f_banner
+            for sz in (48, 42, 36, 32):
+                banner_font = ImageFont.truetype(str(self.config.resolve_font("black")), sz)
+                bb = draw.textbbox((0, 0), bt, font=banner_font)
+                if (bb[2] - bb[0]) <= W - 140:
+                    break
             bw = bb[2] - bb[0]
+            bh = bb[3] - bb[1]
             bx = (W - bw) // 2
-            draw.rounded_rectangle([bx - 30, 226, bx + bw + 30, 306], radius=16, fill=(10, 10, 14, 215), outline=(245, 196, 81, 240), width=3)
-            draw.text((bx, 240), bt, fill=(245, 196, 81, 255), font=f_banner)
+            by = 226 + max(0, (80 - bh) // 2)
+            draw.rounded_rectangle([bx - 30, 226, bx + bw + 30, 306], radius=16, fill=(10, 10, 14, 225), outline=(245, 196, 81, 245), width=3)
+            draw.text((bx, by - 4), bt, fill=(245, 196, 81, 255), font=banner_font)
 
         # Persistent scene keyword anchor pill (Safe Zone y=1195)
         if highlight_kw:
@@ -414,16 +423,22 @@ class VideoAutoCutter:
             draw.rounded_rectangle([px - 24, 1192, px + tw + 24, 1246], radius=27, fill=(245, 196, 81, 245))
             draw.text((px, 1200), kw, fill=(10, 10, 12, 255), font=f_kw)
 
-        # Layout words across 1~2 centered lines with Korean SOV active word karaoke pop
-        lines: List[List[Tuple[int, str]]] = [[]]
-        line_chars = 0
-        for idx, w in enumerate(words):
-            if lines[-1] and line_chars + len(w) + 1 > 14 and len(lines) < 2:
-                lines.append([(idx, w)])
-                line_chars = len(w)
-            else:
-                lines[-1].append((idx, w))
-                line_chars += len(w) + 1
+        # Layout words across 1~2 balanced centered lines (avoid 1-word orphan breaks)
+        indexed_words = list(enumerate(words))
+        total_chars = sum(len(w) for w in words) + max(0, len(words) - 1)
+        if total_chars <= 13 or len(indexed_words) <= 1:
+            lines: List[List[Tuple[int, str]]] = [indexed_words]
+        else:
+            best_split = 1
+            best_diff = 10**9
+            for split_i in range(1, len(indexed_words)):
+                l1 = sum(len(w) for _, w in indexed_words[:split_i]) + (split_i - 1)
+                l2 = sum(len(w) for _, w in indexed_words[split_i:]) + (len(indexed_words) - split_i - 1)
+                diff = abs(l1 - l2)
+                if diff < best_diff:
+                    best_diff = diff
+                    best_split = split_i
+            lines = [indexed_words[:best_split], indexed_words[best_split:]]
 
         y = 1288
         for line_items in lines:
@@ -451,9 +466,10 @@ class VideoAutoCutter:
                 lx += w_px + space_w
             y += 88
 
-        # Fix #2: Visual DM Callout Pill on final scene (keeps voice fast & loopable while driving comments)
+        # Fix #2: Visual DM Callout Pill on final scene (synced with active dm_kw)
         if is_last_scene:
-            dm_txt = "댓글에 [비교표] 남기면 무료 기준표 즉시 DM 발송"
+            kw_clean = (dm_kw or "비교표").strip()
+            dm_txt = f"댓글에 [{kw_clean}] 남기면 무료 기준표 즉시 DM 발송"
             db = draw.textbbox((0, 0), dm_txt, font=f_dm)
             dw = db[2] - db[0]
             dx = (W - dw) // 2
@@ -535,6 +551,7 @@ class VideoAutoCutter:
                         scene_idx=idx,
                         is_last_scene=is_last,
                         hook_banner_title=script_plan.get("topic", ""),
+                        dm_kw=dm_kw,
                     )
                     ov_concat_lines.append(f"file '{ov_png.as_posix()}'")
                     ov_concat_lines.append(f"duration {s_dur:.3f}")
