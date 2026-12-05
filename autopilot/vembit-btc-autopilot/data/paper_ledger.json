@@ -3,12 +3,38 @@
     "side": "short",
     "entry_price": 56000.0,
     "sl_price": 56468.0,
-    "tp_price": 55142.0,
+    "tp_price": 55090.0,
     "leverage": 3,
-    "opened_at_kst": "2026-12-05T11:51:47+09:00",
+    "opened_at_kst": "2026-12-05T20:44:13+09:00",
     "age_cycles": 0
   },
   "closed": [
+    {
+      "side": "long",
+      "entry_price": 43863.75,
+      "sl_price": 40762.93,
+      "tp_price": 49720.84,
+      "leverage": 3,
+      "opened_at_kst": "2026-12-05T20:44:12+09:00",
+      "age_cycles": 1,
+      "exit_price": 49720.84,
+      "outcome": "TP_HIT",
+      "pnl_pct": 40.06,
+      "closed_at_kst": "2026-12-05T20:44:13+09:00"
+    },
+    {
+      "side": "short",
+      "entry_price": 56000.0,
+      "sl_price": 56468.0,
+      "tp_price": 55142.0,
+      "leverage": 3,
+      "opened_at_kst": "2026-12-05T11:51:47+09:00",
+      "age_cycles": 1,
+      "exit_price": 55142.0,
+      "outcome": "TP_HIT",
+      "pnl_pct": 4.6,
+      "closed_at_kst": "2026-12-05T20:44:12+09:00"
+    },
     {
       "side": "long",
       "entry_price": 43705.0,
@@ -88,7 +114,7 @@
       "closed_at_kst": "2026-12-04T20:29:54+09:00"
     }
   ],
-  "wins": 5,
+  "wins": 7,
   "losses": 1,
-  "total_pnl_pct": 71.82
+  "total_pnl_pct": 116.48
 }
