@@ -12,9 +12,11 @@ from agency_engine.agency_economics import AgencyEconomicsAuditor
 from agency_engine.client_acquisition import ClientAcquisitionKit
 from agency_engine.config import AgencyConfig
 from agency_engine.hooks_library import HooksLibrary
+from agency_engine.integrity_guard import IntegrityGuard
 from agency_engine.monetization_engine import MonetizationEngine
 from agency_engine.script_planner import ScriptPlanner
 from agency_engine.studio_builder import AgencyStudioBuilder
+from agency_engine.trend_radar import TrendRadar
 from agency_engine.video_autocutter import VideoAutoCutter
 
 KST = timezone(timedelta(hours=9))
@@ -34,13 +36,20 @@ def run_agency_pipeline(
     hooks_path = cfg.output_dir / "hooks_140_catalog.json"
     hooks_path.write_text(json.dumps(hooks_catalog, ensure_ascii=False, indent=2), encoding="utf-8")
 
-    # 2. Plan 4-Stage Scripts + Render Auto-Cut 1080x1920 MP4 + SRT + CapCut + Premiere FCPXML
+    # 1.5 Refresh Live Korean Trends & Modernized Playbooks (safe offline fallback)
+    live_trends = TrendRadar().refresh_live_trends()
+
+    # 2. Plan 4-Stage Scripts + Pre-Render Integrity Guard Auto-Repair + Render Auto-Cut 1080x1920 MP4
     planner = ScriptPlanner(hooks_lib)
+    guard = IntegrityGuard()
     cutter = VideoAutoCutter(cfg)
 
     projects: List[Dict[str, Any]] = []
+    integrity_reports: List[Dict[str, Any]] = []
     for brief in cfg.client_briefs:
         script_plan = planner.plan_for_brief(brief)
+        integrity_rep = guard.audit_and_repair_plan(script_plan)
+        integrity_reports.append(integrity_rep)
         deliverable = cutter.process_client_project(script_plan, date_str)
         projects.append({"script": script_plan, "deliverable": deliverable})
 
@@ -73,6 +82,12 @@ def run_agency_pipeline(
         "hooks_catalog_path": str(hooks_path),
         "hooks_catalog_140": hooks_catalog,
         "avg_compression_pct": avg_comp,
+        "live_trends": live_trends,
+        "integrity_summary": {
+            "checked": len(integrity_reports),
+            "passed": sum(1 for r in integrity_reports if r.get("passed")),
+            "total_repairs": sum(int(r.get("repairs_count", 0)) for r in integrity_reports),
+        },
         "projects": projects,
         "acquisition_kit": acq_kit,
         "economics": economics,

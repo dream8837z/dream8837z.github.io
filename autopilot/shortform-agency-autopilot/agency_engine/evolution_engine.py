@@ -118,10 +118,29 @@ class AutonomousEvolutionEngine:
         self.history_path = history_path
 
     def summary(self) -> Dict[str, Any]:
+        from agency_engine.trend_radar import TrendRadar
+
         return {
             "current_policy": load_learned_policy(self.policy_path),
             "history": self._load_history()[:15],
+            "live_trends": TrendRadar().load_cached(),
         }
+
+    def sync_live_trends_into_policy(self, max_items: int = 8) -> Dict[str, Any]:
+        """Refresh live trend radar signals and merge modernized playbooks into learned_policy.json."""
+        from agency_engine.trend_radar import TrendRadar
+
+        snap = TrendRadar().refresh_live_trends(max_items=max_items)
+        with _LOCK:
+            policy = load_learned_policy(self.policy_path)
+            modern_titles = [p["pattern"] for p in snap.get("modern_playbooks", [])]
+            merged_playbooks = list(dict.fromkeys(modern_titles + list(policy.get("active_trend_playbooks", []))))[:6]
+            policy["active_trend_playbooks"] = merged_playbooks
+            policy["live_trend_source"] = snap.get("source", "CURATED_FALLBACK")
+            policy["live_trend_keywords"] = [k["keyword"] for k in snap.get("live_keywords", [])[:5]]
+            policy["updated_at_kst"] = datetime.now(KST).isoformat(timespec="seconds")
+            _atomic_write_json(self.policy_path, policy)
+        return {"policy": policy, "trends": snap}
 
     def rollback_to_generation(self, target_gen: int) -> Dict[str, Any]:
         """Safely restores an earlier generation's exact policy snapshot."""
