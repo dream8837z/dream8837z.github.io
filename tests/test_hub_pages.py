@@ -42,12 +42,23 @@ class TestHubPages(unittest.TestCase):
         self.assertIn("주소가 바뀌었을 수 있어요. 아래에서 계산기를 찾아보세요.", nf)
         self.assertIn('name="robots" content="noindex', nf)
 
-    def test_footer_disclosure_exact(self):  # plan 4.4 footer, character for character
-        line = '<p class="ft-meta">일부 링크는 제휴 링크이며 수수료를 받을 수 있습니다. <a href="/about.html#affiliate">자세히 보기</a></p>'
+    def test_footer_disclosure_exact(self):
+        review_line = '<p class="ft-meta">계산 결과는 공공데이터 기준 추정치입니다. <a href="/about.html#disclaimer">면책 안내</a></p>'
         for p, h in self.files.items():
             foot = h.split("<footer", 1)[1]
-            self.assertIn(line, foot, p)
+            self.assertIn(review_line, foot, p)
             self.assertNotIn("제휴 링크 안내", h, p)
+        saved = os.environ.get("MONETIZATION_MODE")
+        os.environ["MONETIZATION_MODE"] = "monetize"
+        try:
+            m_idx = build_hub.render_all()["index.html"]
+            m_line = '<p class="ft-meta">일부 링크는 제휴 링크이며 수수료를 받을 수 있습니다. <a href="/about.html#affiliate">자세히 보기</a></p>'
+            self.assertIn(m_line, m_idx.split("<footer", 1)[1])
+        finally:
+            if saved is None:
+                os.environ.pop("MONETIZATION_MODE", None)
+            else:
+                os.environ["MONETIZATION_MODE"] = saved
 
     def test_guide_data_and_limits(self):  # plan 4.4 (3): agency >= 1 and 'YYYY-MM-DD 기준' in these sections
         idx = self.files["index.html"]
@@ -91,16 +102,27 @@ class TestHubPages(unittest.TestCase):
             self.assertNotIn("adsbygoogle", self.files[p], p)
             self.assertNotIn("pagead2.googlesyndication.com", self.files[p], p)
 
-    def test_affiliate_box(self):  # R-11 order, plan 4.3, H-08
+    def test_affiliate_box(self):  # R-11 + V2 MONETIZATION_MODE gate
         idx = self.files["index.html"]
-        box = idx.split('<aside class="aff-box', 1)[1].split("</aside>", 1)[0]
+        self.assertNotIn('<aside class="aff-box', idx)
+        self.assertNotIn("coupang.com", idx)
+        saved = os.environ.get("MONETIZATION_MODE")
+        os.environ["MONETIZATION_MODE"] = "monetize"
+        try:
+            m_idx = build_hub.render_all()["index.html"]
+        finally:
+            if saved is None:
+                os.environ.pop("MONETIZATION_MODE", None)
+            else:
+                os.environ["MONETIZATION_MODE"] = saved
+        box = m_idx.split('<aside class="aff-box', 1)[1].split("</aside>", 1)[0]
         self.assertLess(box.index("쿠팡 파트너스 활동의 일환"), box.index('class="btn btn-secondary"'))
         self.assertIn(">쿠팡에서 가계부·생활용품 보기</a>", box)
-        self.assertNotIn("AF9272027", idx)
+        self.assertNotIn("AF9272027", m_idx)
         for w in ("특가", "골드박스", "오늘의"):
-            self.assertNotIn(w, idx)
-        self.assertLess(idx.index('id="sec-services"'), idx.index('<aside class="aff-box'))
-        self.assertLess(idx.index('<aside class="aff-box'), idx.index('<footer'))
+            self.assertNotIn(w, m_idx)
+        self.assertLess(m_idx.index('id="sec-guides"'), m_idx.index('<aside class="aff-box'))
+        self.assertLess(m_idx.index('<aside class="aff-box'), m_idx.index('<footer'))
 
     def test_schema(self):  # R-14
         blocks = [json.loads(b) for b in re.findall(r'<script type="application/ld\+json">(.*?)</script>', self.files["index.html"])]

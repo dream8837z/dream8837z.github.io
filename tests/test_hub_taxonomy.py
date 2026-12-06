@@ -43,14 +43,17 @@ class TestHubTaxonomy(unittest.TestCase):
     def test_h2_order(self):
         self.assertEqual(len(self.c.h2), 8, self.c.h2)
         self.assertEqual(self.c.h2[:7], [n["nav_label"] for n in self.nav])
-        self.assertEqual(self.c.h2[7], "다른 서비스")
+        self.assertEqual(self.c.h2[7], "금융·절세 심층 가이드")
 
-    def test_service_cards(self):
-        svc = self.html.split('id="sec-services"', 1)[1].split("</section>", 1)[0]
-        titles = set(re.sub(r"<[^>]+>|\(새 창\)", "", t).strip() for t in re.findall(r'class="card__title"[^>]*>(.*?)</span>(?=<span class="card__desc")', svc))
-        self.assertEqual(titles, {"WealthStack", "ToolForge", "숏폼랩", "KAIRA 습관 기록"})
-        self.assertEqual(len(re.findall(r'class="card__title"[^>]*lang="en"', svc)), 2)
-        self.assertIn('>외부 서비스<', svc)
+    def test_guide_cards(self):
+        sec = self.html.split('id="sec-guides"', 1)[1].split("</section>", 1)[0]
+        self.assertEqual(sec.count('class="card card--guide"'), 6)
+        hrefs = re.findall(r'href="([^"]+)"', sec)
+        guide_hrefs = [h for h in hrefs if "/guides/" in h and h != "/pseo-revenue-autopilot/guides/index.html"]
+        self.assertEqual(len(guide_hrefs), 6)
+        for banned in ("WealthStack", "ToolForge", "숏폼랩"):
+            self.assertNotIn(banned, self.html)
+            self.assertNotIn(banned, (ROOT / "contact.html").read_text(encoding="utf-8"))
 
     def test_header_nav_labels(self):
         nav = self.html.split('class="ygg-nav"', 1)[1].split("</nav>", 1)[0]
