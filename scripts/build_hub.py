@@ -50,8 +50,7 @@ UI_SCRIPT = ("<script>(function(){var b=document.querySelector('.theme-toggle');
              "n.addEventListener('scroll',e,{passive:true});e();})();</script>")
 HUB_INDEX = "/assets/ds/hub-search-index.json"  # F-03: hub pages only; sibling sites keep their own data-index
 HUB_SUB = ("금액만 넣으면 결과가 나오고, 계산에 쓴 공공데이터의 기준일과 출처를 함께 보여 드려요. "
-           '숏폼 제작 대행(숏폼랩), 영문 저축·배당 계산기(<span lang="en">WealthStack</span>), '
-           '개발자 데이터 도구(<span lang="en">ToolForge</span>)도 검색이나 아래 \'다른 서비스\'에서 찾을 수 있어요.')
+           "예적금·대출·연봉·세금·부동산·정부지원·생활 계산기와 심층 가이드를 한곳에서 찾을 수 있어요.")
 DETAILS_OPEN = ("<script>if(matchMedia('(min-width:1080px)').matches)"
                 "document.currentScript.previousElementSibling.open=true</script>")
 
@@ -62,6 +61,10 @@ def load(rel: str):
 
 def env(name: str) -> str:
     return (os.environ.get(name) or "").strip()
+
+
+def monetization_mode() -> str:
+    return "monetize" if env("MONETIZATION_MODE").lower() == "monetize" else "adsense_review"
 
 
 def verification() -> dict:
@@ -164,15 +167,18 @@ class Hub:
 
     def footer(self, note: str = "") -> str:
         svc = "".join(f'<li><a href="{n["href"]}">{E(n["nav_label"])}</a></li>' for n in self.nav)
-        svc += ('<li><a href="/shortform-agency/">숏폼랩</a></li>'
-                '<li><a href="/passive-income-microsaas-autopilot/" lang="en">WealthStack</a></li>'
-                '<li><a href="/devtool-ai-utility-autopilot/" lang="en">ToolForge</a></li>')
+        svc += '<li><a href="/pseo-revenue-autopilot/guides/index.html">심층 가이드</a></li>'
+        meta_line = (
+            '<p class="ft-meta">일부 링크는 제휴 링크이며 수수료를 받을 수 있습니다. <a href="/about.html#affiliate">자세히 보기</a></p>\n'
+            if monetization_mode() == "monetize"
+            else '<p class="ft-meta">계산 결과는 공공데이터 기준 추정치입니다. <a href="/about.html#disclaimer">면책 안내</a></p>\n'
+        )
         return ('<footer class="ygg-footer">\n'
                 f'<nav aria-labelledby="ft-svc"><h2 id="ft-svc">서비스</h2><ul>{svc}</ul></nav>\n'
                 '<nav class="ft-info" aria-labelledby="ft-info"><h2 id="ft-info">사이트 정보</h2><ul>'
                 '<li><a href="/about.html">소개</a></li><li><a href="/contact.html">문의</a></li>'
                 '<li><a href="/privacy.html">개인정보처리방침</a></li><li><a href="/about.html#disclaimer">면책</a></li></ul></nav>\n'
-                '<p class="ft-meta">일부 링크는 제휴 링크이며 수수료를 받을 수 있습니다. <a href="/about.html#affiliate">자세히 보기</a></p>\n'
+                + meta_line
                 + (f"<p>{E(note)}</p>\n" if note else f'<p>출처: 금융감독원, 국토교통부, 국세청 · 기준일 {E(self.c["data_date"])}</p>\n')
                 + "</footer>")
 
@@ -239,17 +245,22 @@ class Hub:
                       f'<details class="guide-more"><summary>{E(n["nav_label"])} 계산 기준 더 보기</summary>'
                       f'<p>{E(self.fmt(sec["more"]))}</p></details>' + DETAILS_OPEN,
                       "</section>"]
-        svc = []
-        for k, s in enumerate(c["services"], 1):
-            svc.append(self.card(f"svc-{k}", s["title"], s["desc"], s["href"], tag=s.get("tag"), kind=s["kind"],
-                                 lang=s.get("lang")))
-        parts += ['<section class="hub-sec" id="sec-services" aria-labelledby="sec-services-h">',
-                  '<h2 id="sec-services-h">다른 서비스</h2>', '<div class="card-grid">' + "".join(svc) + "</div>", "</section>"]
-        a = c["affiliate"]
-        parts += ['<aside class="aff-box hub-aff" aria-label="제휴 상품">', f'<p class="aff-title">{E(a["title"])}</p>',
-                  f'<p class="aff-disc">{E(DISCLOSURE_KO)}</p>',
-                  f'<a class="btn btn-secondary" href="{E(aff_href(a["fallback_href"]))}" target="_blank" '
-                  f'rel="sponsored nofollow noopener">{E(a["button"])}</a>', "</aside>", "</main>"]
+        guide_cards = []
+        for k, g in enumerate(c["guides"], 1):
+            guide_cards.append(self.card(f"gd-{k}", g["title"], g["desc"], g["href"], tag=g.get("tag"), kind="guide",
+                                         slug=g.get("slug")))
+        parts += ['<section class="hub-sec" id="sec-guides" aria-labelledby="sec-guides-h">',
+                  '<h2 id="sec-guides-h"><a href="/pseo-revenue-autopilot/guides/index.html">금융·절세 심층 가이드</a></h2>',
+                  '<div class="guides-grid">' + "".join(guide_cards) + "</div>",
+                  '<p><a class="more-link" href="/pseo-revenue-autopilot/guides/index.html">심층 가이드 전체 보기</a></p>',
+                  "</section>"]
+        if monetization_mode() == "monetize":
+            a = c["affiliate"]
+            parts += ['<aside class="aff-box hub-aff" aria-label="제휴 상품">', f'<p class="aff-title">{E(a["title"])}</p>',
+                      f'<p class="aff-disc">{E(DISCLOSURE_KO)}</p>',
+                      f'<a class="btn btn-secondary" href="{E(aff_href(a["fallback_href"]))}" target="_blank" '
+                      f'rel="sponsored nofollow noopener">{E(a["button"])}</a>', "</aside>"]
+        parts.append("</main>")
         return self.page(head, "\n".join(parts), search=True)
 
     def not_found(self) -> str:
@@ -307,8 +318,6 @@ class Hub:
 <li>입력한 값과 기대한 결과</li>
 <li>참고한 공식 자료(있다면 링크)</li>
 </ul>
-<h2>숏폼 제작 문의</h2>
-<p>병원·법률·로컬 매장 숏폼 제작 상담은 <a href="/shortform-agency/">숏폼랩 페이지</a>에서 받아요.</p>
 <h2>개인정보</h2>
 <p>문의에 개인정보나 계좌 정보를 적지 마세요. 공개 이슈는 누구나 볼 수 있습니다. 자세한 내용은 <a href="/privacy.html">개인정보처리방침</a>을 확인해 주세요.</p>
 </main>"""
@@ -337,6 +346,11 @@ class Hub:
 
     def mock_calc(self) -> str:
         head = self.head("계산기 목업(내부) | 핀툴랩", "디자인 리뷰용 계산기 목업입니다.", "/design-review/mock-calc.html", noindex=True)
+        aff_html = (
+            f'<aside class="aff-box" aria-label="제휴 상품"><p class="aff-title">생활비 줄이는 데 도움 되는 상품</p><p class="aff-disc">{E(DISCLOSURE_KO)}</p><a class="btn btn-secondary" href="#" rel="sponsored nofollow noopener">쿠팡에서 생활용품 할인 상품 보기</a></aside>\n'
+            if monetization_mode() == "monetize"
+            else ""
+        )
         body = f"""<main id="main" class="wrap">
 <nav class="ygg-breadcrumb" aria-label="현재 위치">
 <ol><li><a href="/" data-hit>핀툴랩</a></li><li><a href="/pseo-revenue-autopilot/" data-hit>계산기 홈</a></li><li><a href="/pseo-revenue-autopilot/category/savings/" data-hit>예적금·투자</a></li><li aria-current="page">예금 이자 계산기</li></ol>
@@ -359,8 +373,7 @@ class Hub:
 <p class="review-note">검토: 핀툴랩 편집팀 · 최종 검토일 {E(self.c["review_date"])} · <a href="#method">계산 방법 보기</a></p>
 </section>
 <div class="ad-slot"><span class="ad-label">광고</span><ul class="related" aria-label="관련 도구"><li><a href="/pseo-revenue-autopilot/saving/saving-100man-12m.html">적금 이자 계산기</a></li><li><a href="/pseo-revenue-autopilot/salary/salary-5000man.html">연봉 실수령액 계산기</a></li><li><a href="/pseo-revenue-autopilot/loan/mortgage-3eok-30y.html">대출 상환액 계산기</a></li></ul></div>
-<aside class="aff-box" aria-label="제휴 상품"><p class="aff-title">생활비 줄이는 데 도움 되는 상품</p><p class="aff-disc">{E(DISCLOSURE_KO)}</p><a class="btn btn-secondary" href="#" rel="sponsored nofollow noopener">쿠팡에서 생활용품 할인 상품 보기</a></aside>
-<h2 id="method">계산 방법</h2>
+{aff_html}<h2 id="method">계산 방법</h2>
 <p>세전 이자 = 예치 금액 × 연 금리 × 기간(개월) ÷ 12, 세후 이자 = 세전 이자 × (1 − 0.154).</p>
 </main>"""
         return self.page(head, body, current="savings")

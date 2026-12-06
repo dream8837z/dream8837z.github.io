@@ -36,6 +36,8 @@ jobs:
         with:
           ref: main
       - name: Build _site from the allowlist
+        env:
+          MONETIZATION_MODE: ${{ vars.MONETIZATION_MODE || 'adsense_review' }}
         run: bash scripts/build_site.sh _site
       - name: Decide (skip when unchanged, deploy on lookup failure)
         id: decide

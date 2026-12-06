@@ -253,12 +253,13 @@ class ShortformSite:
         self.portfolio = load_json(DATA_DIR / "portfolio.json", [])
 
     # -- helpers -----------------------------------------------------------------------------------------------
-    def _page(self, title: str, desc: str, path: str, body: str, noindex: bool = False, jsonld: Optional[list] = None,
+    def _page(self, title: str, desc: str, path: str, body: str, noindex: bool = True, jsonld: Optional[list] = None,
               og_type: str = "website", canonical: Optional[str] = None) -> str:
-        head = self.hub.head(title, desc, path, noindex=noindex, jsonld=jsonld, extra_head=ACCENT_STYLE, og_type=og_type)
-        if canonical:
-            head = re.sub(r'<link rel="canonical" href="[^"]+">', f'<link rel="canonical" href="{E(canonical)}">', head)
-            head = re.sub(r'<meta property="og:url" content="[^"]+">', f'<meta property="og:url" content="{E(canonical)}">', head)
+        head = self.hub.head(title, desc, path, noindex=True, jsonld=jsonld, extra_head=ACCENT_STYLE, og_type=og_type)
+        canon_url = f"{self.hub.origin}{path}"
+        head = re.sub(r'<meta name="robots" content="[^"]*">', '<meta name="robots" content="noindex, follow">', head, count=1)
+        if '<link rel="canonical"' not in head:
+            head = head.replace("</head>", f'<link rel="canonical" href="{E(canon_url)}">\n</head>', 1)
         return self.hub.page(head, body, footer_note=OPERATOR_NOTE, scripts=LEAD_SCRIPT)
 
     def _crumb(self, items: List[tuple]) -> str:
