@@ -1,7 +1,7 @@
 {
-  "policy_version": 19,
-  "generation": 18,
-  "updated_at_kst": "2026-12-06T20:42:09+09:00",
+  "policy_version": 21,
+  "generation": 20,
+  "updated_at_kst": "2026-12-07T05:20:12+09:00",
   "ema_fast": 9,
   "ema_slow": 21,
   "rsi_low": 32.0,
@@ -11,5 +11,5 @@
   "min_confidence": 0.58,
   "leverage": 3,
   "margin_usd": 10.0,
-  "last_rationale": "페이퍼 승률 84.6%(11/13) 호조 → TP 목표 4.2x 확장"
+  "last_rationale": "페이퍼 승률 80.0%(12/15) 호조 → TP 목표 4.2x 확장"
 }
