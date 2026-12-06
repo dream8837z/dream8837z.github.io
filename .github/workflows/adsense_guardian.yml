@@ -1,0 +1,76 @@
+name: AdSense Approval Guardian (12h Fleet Sentinel)
+
+on:
+  schedule:
+    # UTC 02:23 / 14:23 (KST 11:23 / 23:23, minute off :00/:30 per H-18)
+    - cron: "23 2,14 * * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Audit mode (live | workspace)"
+        required: false
+        default: "live"
+      dry_run:
+        description: "Do not open or close autopilot-alert issues when true"
+        required: false
+        default: "false"
+      learn_rejection:
+        description: "Optional AdSense rejection text to tighten bounds"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  adsense-guardian:
+    if: vars.AUTOPILOT_PAUSED != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Restore AdSense Fleet Guardian policy & ledger
+        uses: actions/cache/restore@v5
+        with:
+          path: |
+            data/adsense_fleet_policy.json
+            data/adsense_fleet_ledger.json
+          key: adsense-fleet-v1-${{ github.run_id }}
+          restore-keys: |
+            adsense-fleet-v1-
+
+      - name: Run domain-wide AdSense Guardian check
+        env:
+          GUARDIAN_MODE: ${{ inputs.mode || 'live' }}
+          DRY_RUN: ${{ inputs.dry_run || 'false' }}
+          LEARN_REJECTION: ${{ inputs.learn_rejection || '' }}
+          MONETIZATION_MODE: ${{ vars.MONETIZATION_MODE || 'adsense_review' }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          if [ -n "${LEARN_REJECTION:-}" ]; then
+            python3 scripts/adsense_guardian_fleet.py --learn-rejection "$LEARN_REJECTION" --data-dir data
+          fi
+          if [ "$GUARDIAN_MODE" = "workspace" ]; then
+            python3 scripts/adsense_guardian_fleet.py --mode static --site-dir . --repo-root . --data-dir data --fail-on-block
+          else
+            python3 scripts/adsense_guardian_fleet.py --mode live --repo-root . --data-dir data --open-issue
+          fi
+
+      - name: Save AdSense Fleet Guardian policy & ledger
+        if: always() && hashFiles('data/adsense_fleet_policy.json') != ''
+        uses: actions/cache/save@v5
+        with:
+          path: |
+            data/adsense_fleet_policy.json
+            data/adsense_fleet_ledger.json
+          key: adsense-fleet-v1-${{ github.run_id }}

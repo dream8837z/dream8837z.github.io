@@ -39,6 +39,10 @@ jobs:
         env:
           MONETIZATION_MODE: ${{ vars.MONETIZATION_MODE || 'adsense_review' }}
         run: bash scripts/build_site.sh _site
+      - name: AdSense Approval Guardian Pre-Deploy Gate
+        env:
+          MONETIZATION_MODE: ${{ vars.MONETIZATION_MODE || 'adsense_review' }}
+        run: python3 scripts/adsense_guardian_fleet.py --mode static --site-dir _site --repo-root . --fail-on-block
       - name: Decide (skip when unchanged, deploy on lookup failure)
         id: decide
         env:

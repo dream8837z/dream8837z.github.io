@@ -2,3 +2,6 @@ __pycache__/
 *.pyc
 .pytest_cache/
 _site/
+data/adsense_fleet_policy.json
+data/adsense_fleet_ledger.json
+data/adsense_fleet_report.json
