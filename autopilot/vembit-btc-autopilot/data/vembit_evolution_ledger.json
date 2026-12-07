@@ -1,5 +1,23 @@
 [
   {
+    "generation": 22,
+    "policy_version": 23,
+    "evolved_at_kst": "2026-12-07T11:25:40+09:00",
+    "win_rate_pct": 82.4,
+    "settled_trades": 17,
+    "total_pnl_pct": 153.66,
+    "rationale": "페이퍼 승률 82.4%(14/17) 호조 → TP 목표 4.2x 확장"
+  },
+  {
+    "generation": 21,
+    "policy_version": 22,
+    "evolved_at_kst": "2026-12-07T11:25:40+09:00",
+    "win_rate_pct": 81.2,
+    "settled_trades": 16,
+    "total_pnl_pct": 133.32,
+    "rationale": "페이퍼 승률 81.2%(13/16) 호조 → TP 목표 4.2x 확장"
+  },
+  {
     "generation": 20,
     "policy_version": 21,
     "evolved_at_kst": "2026-12-07T05:20:12+09:00",
