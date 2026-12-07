@@ -1,7 +1,9 @@
 """H-16a: ops report -> one autopilot-alert issue; unknown on missing/expired/cancelled data (GitHub API mocked)."""
+import http.server
 import io
 import json
 import sys
+import threading
 import unittest
 import zipfile
 from pathlib import Path
@@ -23,6 +25,7 @@ class FakeGH:
         self.health, self.conclusion, self.artifact = health or {"status": "ok", "reason": "", "ts": "t"}, conclusion, artifact
         self.open_issue, self.fail_runs, self.current = open_issue, fail_runs, current
         self.posts = []
+        self.patches = []
 
     def get(self, path):
         if "/runs?status=completed" in path:
@@ -47,6 +50,9 @@ class FakeGH:
 
     def post(self, path, body):
         self.posts.append((path, body))
+
+    def patch(self, path, body):
+        self.patches.append((path, body))
 
 
 class TestAlertIssue(unittest.TestCase):
@@ -101,6 +107,75 @@ class TestAlertIssue(unittest.TestCase):
         rep = oar.run(gh, "999")
         self.assertEqual(rep["problems"], [])
         self.assertEqual(gh.posts, [])
+        self.assertEqual(gh.patches, [])
+
+    def test_all_ok_closes_open_issue(self):
+        gh = FakeGH(open_issue=True)
+        gh.get_orig = gh.get
+
+        def get(path):
+            if path.endswith("/jobs"):
+                return {"jobs": [{"id": 7, "steps": [{"name": "Promo dispatch", "conclusion": "success"}]}]}
+            if "/annotations" in path:
+                return []
+            return gh.get_orig(path)
+
+        gh.get = get
+        rep = oar.run(gh, "999")
+        self.assertEqual(rep["problems"], [])
+        self.assertEqual(rep["issue"], "closed")
+        self.assertEqual(gh.posts[0][0], "/issues/5/comments")
+        self.assertEqual(gh.patches, [("/issues/5", {"state": "closed"})])
+
+    def test_download_strips_auth_on_cross_host_redirect(self):
+        payload = _zip({"status": "ok", "reason": "", "ts": "2026-12-07T00:00:00Z"})
+        seen_blob_auth = []
+
+        class BlobHandler(http.server.BaseHTTPRequestHandler):
+            def do_GET(self):
+                seen_blob_auth.append(self.headers.get("Authorization"))
+                if self.headers.get("Authorization"):
+                    self.send_response(400)
+                    self.end_headers()
+                    return
+                self.send_response(200)
+                self.end_headers()
+                self.wfile.write(payload)
+
+            def log_message(self, *_a):
+                pass
+
+        blob_srv = http.server.HTTPServer(("127.0.0.1", 0), BlobHandler)
+        blob_port = blob_srv.server_address[1]
+
+        class ApiHandler(http.server.BaseHTTPRequestHandler):
+            def do_GET(self):
+                if self.headers.get("Authorization") != "Bearer secret-tok":
+                    self.send_response(401)
+                    self.end_headers()
+                    return
+                self.send_response(302)
+                self.send_header("Location", f"http://127.0.0.1:{blob_port}/blob.zip")
+                self.end_headers()
+
+            def log_message(self, *_a):
+                pass
+
+        api_srv = http.server.HTTPServer(("127.0.0.1", 0), ApiHandler)
+        api_port = api_srv.server_address[1]
+        t1 = threading.Thread(target=api_srv.serve_forever, daemon=True)
+        t2 = threading.Thread(target=blob_srv.serve_forever, daemon=True)
+        t1.start()
+        t2.start()
+        try:
+            got = oar.GitHub("secret-tok", "o/r").download(f"http://127.0.0.1:{api_port}/artifacts/1/zip")
+            self.assertEqual(got, payload)
+            self.assertEqual(seen_blob_auth, [None])
+        finally:
+            api_srv.shutdown()
+            api_srv.server_close()
+            blob_srv.shutdown()
+            blob_srv.server_close()
 
 
 if __name__ == "__main__":
