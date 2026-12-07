@@ -1,17 +1,17 @@
 {
   "platform": "Vembit",
   "symbol": "BTCUSD",
-  "updated_at_utc": "2026-12-07T02:25:40+00:00",
-  "updated_at_kst": "2026-12-07T11:25:40+09:00",
+  "updated_at_utc": "2026-12-07T13:04:02+00:00",
+  "updated_at_kst": "2026-12-07T22:04:02+09:00",
   "live_enabled_flag": true,
   "execution_mode": "POSITION_OPEN",
   "execution_reason": "Open positions (1) already at max cap 1",
   "live_order_result": null,
   "account": {
-    "cash": 21.06,
-    "equity": 24.76,
-    "available": 21.05,
-    "unrealisedPnl": -0.01,
+    "cash": 20.54,
+    "equity": 24.08,
+    "available": 20.46,
+    "unrealisedPnl": -0.08,
     "marginMode": "cross",
     "openPositions": 1,
     "tradingHalted": false,
@@ -22,22 +22,11 @@
     ]
   },
   "ticker": {
-    "price": 46963.8,
-    "change24h": 7.58445704483729,
-    "high24h": 47383.54,
-    "low24h": 43420.0,
+    "price": 46805.74216,
+    "change24h": 0.35319166544635194,
+    "high24h": 48766.96,
+    "low24h": 45552.11,
     "recent_closes": [
-      44144.1,
-      44038.32,
-      43976.57,
-      43628.11,
-      44012.56,
-      43966.8,
-      44628.42,
-      44956.83,
-      44983.76,
-      46493.13,
-      46068.8,
       45993.66,
       46420.44,
       46699.2,
@@ -50,25 +39,36 @@
       46428.74,
       46202.85,
       46598.7,
-      46963.8
+      47251.69,
+      47200.52,
+      47523.16,
+      47833.78,
+      48118.4,
+      47879.16,
+      48578.07,
+      48091.55,
+      47611.11,
+      47598.97,
+      46807.33,
+      46784.42
     ]
   },
   "signal": {
     "action": "long",
-    "confidence": 0.671,
-    "entry_price": 46963.8,
-    "sl_price": 45599.27,
-    "tp_price": 50147.7,
+    "confidence": 0.641,
+    "entry_price": 46784.42,
+    "sl_price": 45637.17,
+    "tp_price": 49461.32,
     "rr_ratio": 2.33,
     "regime": "TREND_UP",
     "indicators": {
-      "ema_fast": 46430.45,
-      "ema_slow": 45905.45,
-      "rsi_14": 54.58,
-      "atr_14": 758.07,
-      "ema_spread_pct": 1.144
+      "ema_fast": 47353.49,
+      "ema_slow": 46993.1,
+      "rsi_14": 53.57,
+      "atr_14": 637.36,
+      "ema_spread_pct": 0.767
     },
-    "reason": "Bullish EMA(9/21) alignment with healthy RSI 54.58"
+    "reason": "Bullish EMA(9/21) alignment with healthy RSI 53.57"
   },
   "risk_limits": {
     "hard_max_leverage": 5,
@@ -78,23 +78,23 @@
     "sl_tp_mandatory": true
   },
   "paper_stats": {
-    "wins": 13,
+    "wins": 15,
     "losses": 3,
-    "total_pnl_pct": 133.32,
+    "total_pnl_pct": 159.51,
     "open_paper": {
       "side": "long",
-      "entry_price": 46963.8,
-      "sl_price": 45599.27,
-      "tp_price": 50147.7,
+      "entry_price": 46784.42,
+      "sl_price": 45637.17,
+      "tp_price": 49461.32,
       "leverage": 3,
-      "opened_at_kst": "2026-12-07T11:25:40+09:00",
+      "opened_at_kst": "2026-12-07T22:04:02+09:00",
       "age_cycles": 0
     }
   },
   "policy": {
-    "policy_version": 22,
-    "generation": 21,
-    "updated_at_kst": "2026-12-07T11:25:40+09:00",
+    "policy_version": 24,
+    "generation": 23,
+    "updated_at_kst": "2026-12-07T22:04:02+09:00",
     "ema_fast": 9,
     "ema_slow": 21,
     "rsi_low": 32.0,
@@ -104,6 +104,6 @@
     "min_confidence": 0.58,
     "leverage": 3,
     "margin_usd": 10.0,
-    "last_rationale": "페이퍼 승률 81.2%(13/16) 호조 → TP 목표 4.2x 확장"
+    "last_rationale": "페이퍼 승률 83.3%(15/18) 호조 → TP 목표 4.2x 확장"
   }
 }
