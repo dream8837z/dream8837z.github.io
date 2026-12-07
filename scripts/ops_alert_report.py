@@ -14,6 +14,7 @@ import json
 import os
 import sys
 import urllib.error
+import urllib.parse
 import urllib.request
 import zipfile
 from typing import Any, Dict, List, Optional
@@ -28,6 +29,11 @@ WORKFLOWS = [
     "vembit_btc_autopilot.yml",
 ]
 TOKEN_WORKFLOW = "daily_autopilot_cloud.yml"
+
+
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req: Any, fp: Any, code: int, msg: str, headers: Any, newurl: str) -> None:
+        return None
 
 
 class GitHub:
@@ -51,8 +57,33 @@ class GitHub:
     def post(self, path: str, body: dict) -> Any:
         return self._req("POST", path, body)
 
+    def patch(self, path: str, body: dict) -> Any:
+        return self._req("PATCH", path, body)
+
     def download(self, url: str) -> bytes:
-        return self._req("GET", url, raw=True)
+        opener = urllib.request.build_opener(_NoRedirect())
+        cur = url
+        for _ in range(4):
+            req = urllib.request.Request(cur, method="GET", headers={
+                "Authorization": f"Bearer {self.token}", "Accept": "application/vnd.github+json",
+                "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "ygg-ops-report"})
+            try:
+                with opener.open(req, timeout=20) as r:
+                    return r.read()
+            except urllib.error.HTTPError as exc:
+                if exc.code in (301, 302, 303, 307, 308):
+                    loc = exc.headers.get("Location") if exc.headers else None
+                    if not loc:
+                        raise
+                    target = urllib.parse.urljoin(cur, loc)
+                    if urllib.parse.urlsplit(target).netloc == urllib.parse.urlsplit(cur).netloc:
+                        cur = target
+                        continue
+                    blob_req = urllib.request.Request(target, method="GET", headers={"User-Agent": "ygg-ops-report"})
+                    with urllib.request.urlopen(blob_req, timeout=20) as br:
+                        return br.read()
+                raise
+        raise RuntimeError("too_many_redirects")
 
 
 def last_completed_run(gh: Any, wf: str, current_run_id: str) -> Optional[Dict[str, Any]]:
@@ -94,6 +125,8 @@ def token_health(gh: Any, run: Optional[Dict[str, Any]]) -> Dict[str, str]:
             data = json.loads(z.read("token_health.json").decode())
         status = str(data.get("status") or "unknown")
         return {"status": status, "reason": str(data.get("reason") or "")}
+    except urllib.error.HTTPError as exc:
+        return {"status": "unknown", "reason": f"artifact_unreadable:http_{exc.code}"}
     except Exception:
         return {"status": "unknown", "reason": "artifact_unreadable"}
 
@@ -174,6 +207,18 @@ def upsert_issue(gh: Any, body: str) -> str:
     return "created"
 
 
+def close_resolved_issue(gh: Any, body: str) -> str:
+    if not hasattr(gh, "patch"):
+        return "none"
+    issues = gh.get(f"/issues?state=open&labels={LABEL}&per_page=50") or []
+    for it in issues:
+        if it.get("title") == ISSUE_TITLE and "pull_request" not in it:
+            gh.post(f"/issues/{it['number']}/comments", {"body": "### 회복 확인 완료\n\n" + body})
+            gh.patch(f"/issues/{it['number']}", {"state": "closed"})
+            return "closed"
+    return "none"
+
+
 def run(gh: Any, current_run_id: str, dry_run: bool = False, summary_path: Optional[str] = None) -> Dict[str, Any]:
     report = collect(gh, current_run_id)
     text = render(report)
@@ -190,6 +235,8 @@ def run(gh: Any, current_run_id: str, dry_run: bool = False, summary_path: Optio
             report["issue"] = upsert_issue(gh, text + "\n확인 필요:\n" + "\n".join(f"- {p}" for p in probs))
         else:
             report["issue"] = "dry_run"
+    elif not dry_run and hasattr(gh, "patch"):
+        report["issue"] = close_resolved_issue(gh, text)
     return report
 
 
