@@ -1,15 +1,15 @@
 {
-  "policy_version": 27,
-  "generation": 26,
-  "updated_at_kst": "2026-12-08T11:55:23+09:00",
+  "policy_version": 1,
+  "generation": 0,
+  "updated_at_kst": "2026-12-08T19:20:00+09:00",
   "ema_fast": 9,
   "ema_slow": 21,
   "rsi_low": 32.0,
   "rsi_high": 68.0,
-  "atr_sl_mult": 1.8,
-  "atr_tp_mult": 4.2,
-  "min_confidence": 0.58,
-  "leverage": 3,
+  "atr_sl_mult": 2.0,
+  "atr_tp_mult": 3.2,
+  "min_confidence": 0.65,
+  "leverage": 2,
   "margin_usd": 10.0,
-  "last_rationale": "페이퍼 승률 85.0%(17/20) 호조 → TP 목표 4.2x 확장"
+  "last_rationale": "보수적 BTCUSD 추세 추종 시드 (EMA50 필터 + 2x 레버리지)"
 }

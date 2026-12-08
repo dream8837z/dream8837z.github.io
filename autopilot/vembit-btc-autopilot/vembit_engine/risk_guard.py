@@ -10,6 +10,7 @@ HARD_MIN_MARGIN_USD = 1.0
 HARD_MAX_OPEN_POSITIONS = 1
 HARD_MIN_RR = 1.5
 HARD_MAX_BALANCE_ALLOC_PCT = 0.10
+HARD_MAX_CONSECUTIVE_LOSSES = 3
 
 
 def validate_live_order(
@@ -18,6 +19,7 @@ def validate_live_order(
     signal: Dict[str, Any],
     policy: Dict[str, Any],
     live_enabled: bool,
+    paper_ledger: Dict[str, Any] | None = None,
 ) -> Dict[str, Any]:
     """Validate whether a live order may execute or must safely degrade to paper learning."""
     if account.get("tradingHalted") or account.get("apiTradingHalted"):
@@ -27,12 +29,12 @@ def validate_live_order(
     if action not in ("long", "short"):
         return {"mode": "HOLD", "approved": False, "reason": signal.get("reason") or "Signal is hold"}
 
-    min_conf = float(policy.get("min_confidence", 0.62))
+    min_conf = float(policy.get("min_confidence", 0.65))
     conf = float(signal.get("confidence", 0.0))
     if conf < min_conf:
         return {"mode": "HOLD", "approved": False, "reason": f"Confidence {conf:.2f} below min_confidence {min_conf:.2f}"}
 
-    leverage = int(policy.get("leverage", 3))
+    leverage = int(policy.get("leverage", 2))
     if leverage < 1 or leverage > HARD_MAX_LEVERAGE:
         return {"mode": "REJECTED", "approved": False, "reason": f"Leverage {leverage}x exceeds hard cap {HARD_MAX_LEVERAGE}x"}
 
@@ -55,6 +57,17 @@ def validate_live_order(
             "approved": False,
             "reason": f"Open positions ({len(positions)}) already at max cap {HARD_MAX_OPEN_POSITIONS}",
         }
+
+    if isinstance(paper_ledger, dict):
+        closed = paper_ledger.get("closed") or []
+        if len(closed) >= HARD_MAX_CONSECUTIVE_LOSSES and all(
+            float(t.get("pnl_pct", 0.0)) <= 0 for t in closed[:HARD_MAX_CONSECUTIVE_LOSSES]
+        ):
+            return {
+                "mode": "CIRCUIT_BREAKER",
+                "approved": False,
+                "reason": f"Circuit breaker: {HARD_MAX_CONSECUTIVE_LOSSES} consecutive losses",
+            }
 
     available = float(account.get("available") or 0.0)
     if not live_enabled:

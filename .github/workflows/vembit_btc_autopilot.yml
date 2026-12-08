@@ -8,7 +8,7 @@ on:
       live_enabled:
         description: "Enable live order placement when account has available USD balance"
         required: false
-        default: "true"
+        default: "false"
 
 permissions:
   contents: write
@@ -27,16 +27,16 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Verification Gate (Vembit Strategy & Risk Guard Unit Tests)
+        working-directory: autopilot/vembit-btc-autopilot
+        run: python -m unittest discover -s tests -t . -v
+
       - name: Run Vembit BTCUSD Autopilot Cycle
         working-directory: autopilot/vembit-btc-autopilot
         env:
           VEMBIT_API_KEY: ${{ secrets.VEMBIT_API_KEY }}
-          VEMBIT_LIVE_ENABLED: ${{ github.event.inputs.live_enabled || 'true' }}
+          VEMBIT_LIVE_ENABLED: ${{ github.event.inputs.live_enabled || 'false' }}
         run: python -m vembit_engine run
-
-      - name: Verification Gate (Vembit Strategy & Risk Guard Unit Tests)
-        working-directory: autopilot/vembit-btc-autopilot
-        run: python -m unittest discover -s tests -t . -v
 
       - name: Rebuild MLOps HQ Dashboard
         working-directory: autopilot/mlops-fleet-engine
