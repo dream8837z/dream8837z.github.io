@@ -1,5 +1,14 @@
 [
   {
+    "generation": 17,
+    "policy_version": 17,
+    "evolved_at_kst": "2026-12-10T05:47:59+09:00",
+    "fleet_health_score": 87.0,
+    "pass_rate_recent_pct": 78.4,
+    "attention_count": 0,
+    "rationale": "전체 클라우드 파이프라인 정상 → 백오프 30s 최적화 및 목표 건강도 92.5% 상향"
+  },
+  {
     "generation": 16,
     "policy_version": 16,
     "evolved_at_kst": "2026-12-09T12:47:03+09:00",
