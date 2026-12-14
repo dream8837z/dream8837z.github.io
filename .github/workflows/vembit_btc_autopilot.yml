@@ -58,7 +58,7 @@ jobs:
         run: python -m mlops_engine build-ui
 
       - name: Restore safe_push drop counter
-        uses: actions/cache/restore@v5
+        uses: actions/cache/restore@v6
         with:
           path: ${{ runner.temp }}/ygg-drops
           key: ygg-drops-vembit_btc_autopilot-${{ github.run_id }}
@@ -85,7 +85,7 @@ jobs:
 
       - name: Save safe_push drop counter
         if: always()
-        uses: actions/cache/save@v5
+        uses: actions/cache/save@v6
         with:
           path: ${{ runner.temp }}/ygg-drops
           key: ygg-drops-vembit_btc_autopilot-${{ github.run_id }}

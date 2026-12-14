@@ -47,7 +47,7 @@ jobs:
         run: python -m unittest discover -s tests -t . -v
 
       - name: Restore safe_push drop counter
-        uses: actions/cache/restore@v5
+        uses: actions/cache/restore@v6
         with:
           path: ${{ runner.temp }}/ygg-drops
           key: ygg-drops-mlops_fleet_evolution-${{ github.run_id }}
@@ -74,7 +74,7 @@ jobs:
 
       - name: Save safe_push drop counter
         if: always()
-        uses: actions/cache/save@v5
+        uses: actions/cache/save@v6
         with:
           path: ${{ runner.temp }}/ygg-drops
           key: ygg-drops-mlops_fleet_evolution-${{ github.run_id }}
