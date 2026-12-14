@@ -175,7 +175,12 @@ class TestAdSenseGuardianFleet(unittest.TestCase):
             )
             self.assertEqual(rep.critical_findings, [], rep.findings)
             self.assertEqual(rep.metrics["css_sha_unique_count"], 1)
-            self.assertEqual(rep.metrics["standalone_defaults"], {"microsaas": False, "devtool": False})
+            # Sibling repos are only present in a full local workspace; in a
+            # single-repo checkout (CI) standalone_defaults is empty. Every
+            # mounted satellite must still be locked to False.
+            self.assertTrue(all(v is False for v in rep.metrics["standalone_defaults"].values()))
+            if len(rep.metrics["standalone_defaults"]) == 2:
+                self.assertEqual(rep.metrics["standalone_defaults"], {"microsaas": False, "devtool": False})
 
     def test_live_mode_streak_alert_issue_recovery_and_fail_closed(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -254,10 +259,10 @@ class TestAdSenseGuardianFleet(unittest.TestCase):
 
     def test_workflows_satisfy_policy_constraints(self) -> None:
         node24_expected = {
-            "actions/checkout@v5",
-            "actions/setup-python@v6",
-            "actions/cache/restore@v5",
-            "actions/cache/save@v5",
+            "actions/checkout@v7",
+            "actions/setup-python@v7",
+            "actions/cache/restore@v6",
+            "actions/cache/save@v6",
             "actions/configure-pages@v6",
             "actions/upload-pages-artifact@v5",
             "actions/deploy-pages@v5",

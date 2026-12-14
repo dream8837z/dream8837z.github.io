@@ -33,14 +33,14 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
 
       - name: Restore AdSense Fleet Guardian policy & ledger
-        uses: actions/cache/restore@v5
+        uses: actions/cache/restore@v6
         with:
           path: |
             data/adsense_fleet_policy.json
@@ -68,7 +68,7 @@ jobs:
 
       - name: Save AdSense Fleet Guardian policy & ledger
         if: always() && hashFiles('data/adsense_fleet_policy.json') != ''
-        uses: actions/cache/save@v5
+        uses: actions/cache/save@v6
         with:
           path: |
             data/adsense_fleet_policy.json
