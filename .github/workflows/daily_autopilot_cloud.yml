@@ -239,3 +239,16 @@ jobs:
           else
             gh issue create --title "$title" --label autopilot-alert --body "$body"
           fi
+
+      # 2단계 최종 게이트: YouTube 발행은 핵심 산출물이므로 실패 시 Job을 실패로
+      # 전환한다. 단, 게이트를 블로그 발행(safe_push)·아티팩트·알림 이슈 이후
+      # 마지막에 두어 일시적 외부 실패가 발행을 막지 않고, 다음 스케줄 실행도
+      # 영향받지 않는다. promo(Threads/webhook)는 보조 배포 채널이라 일시 장애로
+      # 전체를 붉게 만들지 않도록 경고+알림 이슈까지만 유지한다.
+      - name: Final gate (YouTube publish failure fails the job)
+        if: always() && !cancelled() && steps.yt.outcome == 'failure'
+        run: |
+          echo "::error title=youtube_publish_gate::YouTube publish failed; failing job after publish/alert steps completed"
+          echo "### 최종 게이트 실패: YouTube publish" >> "$GITHUB_STEP_SUMMARY"
+          echo "- promo outcome: ${{ steps.promo.outcome }} (경고 유지, 게이트 제외)" >> "$GITHUB_STEP_SUMMARY"
+          exit 1

@@ -4,9 +4,15 @@ on:
   schedule:
     - cron: "15 */6 * * *"
   workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Skip push (safe_push) when true"
+        required: false
+        default: "false"
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
   group: mlops-fleet-evolution
@@ -14,29 +20,89 @@ concurrency:
 
 jobs:
   evolve-and-deploy-hq:
+    if: vars.AUTOPILOT_PAUSED != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      contents: write
+      issues: write
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
 
       - name: Collect Fleet Telemetry, Run Bounded Evolution & Build MLOps HQ
+        id: engine
         working-directory: autopilot/mlops-fleet-engine
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python -m mlops_engine run
 
       - name: Verification Gate (MLOps Engine Unit Tests)
+        id: verify
         working-directory: autopilot/mlops-fleet-engine
         run: python -m unittest discover -s tests -t . -v
 
-      - name: Commit & Push Evolved Policy, Telemetry & Dashboard to Main
+      - name: Restore safe_push drop counter
+        uses: actions/cache/restore@v5
+        with:
+          path: ${{ runner.temp }}/ygg-drops
+          key: ygg-drops-mlops_fleet_evolution-${{ github.run_id }}
+          restore-keys: |
+            ygg-drops-mlops_fleet_evolution-
+
+      # 상태 커밋 푸시는 공통 safe_push 정책으로 통일한다: rebase 재시도(최대 3회,
+      # 7s/14s 백오프), 충돌 시 regenerate/ledger/precious 규칙 적용, drop 카운터.
+      # 기존 `git pull --rebase || true`는 rebase 실패를 숨긴 채 푸시했다.
+      - name: Commit & Push Evolved Policy, Telemetry & Dashboard (safe_push)
+        id: publish
+        env:
+          DRY_RUN: ${{ inputs.dry_run || 'false' }}
+          COMMIT_PATHS: "autopilot/mlops-fleet-engine/data/ mlops-hq/index.html"
+          COMMIT_MSG: "chore(mlops): autonomous fleet telemetry & HUD evolution"
+          SAFE_PUSH_DROPS_FILE: ${{ runner.temp }}/ygg-drops/count
         run: |
           git config user.name "mlops-evolution-bot"
           git config user.email "mlops-evolution-bot@users.noreply.github.com"
-          git add autopilot/mlops-fleet-engine/data/ mlops-hq/index.html
-          git diff --cached --quiet || git commit -m "chore(mlops): autonomous fleet telemetry & HUD evolution"
-          git pull --rebase --autostash origin main || true
-          git push origin HEAD
+          read -r -a paths <<< "$COMMIT_PATHS"
+          git add -- "${paths[@]}"
+          git diff --cached --quiet || git commit -m "$COMMIT_MSG"
+          bash scripts/safe_push.sh
+
+      - name: Save safe_push drop counter
+        if: always()
+        uses: actions/cache/save@v5
+        with:
+          path: ${{ runner.temp }}/ygg-drops
+          key: ygg-drops-mlops_fleet_evolution-${{ github.run_id }}
+
+      - name: Alert issue (workflow failed)
+        if: failure()
+        timeout-minutes: 3
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          STEP_OUTCOMES: "engine=${{ steps.engine.outcome }},verify=${{ steps.verify.outcome }},publish=${{ steps.publish.outcome }}"
+        run: |
+          title="autopilot-alert: github.io evolve-and-deploy-hq failed"
+          body="$(printf '%s\n' \
+            "저장소: ${{ github.repository }}" \
+            "워크플로: ${{ github.workflow }} / Job: ${{ github.job }}" \
+            "실행: $RUN_URL (시도 ${{ github.run_attempt }})" \
+            "SHA: ${{ github.sha }}" \
+            "단계 outcome: $STEP_OUTCOMES" \
+            "로그 원문은 비밀값 유출 위험 때문에 첨부하지 않습니다. 실행 URL의 로그와 진단 아티팩트를 확인하세요.")"
+          echo "::error title=autopilot_failed::$title"
+          echo "### 실패 알림: $title" >> "$GITHUB_STEP_SUMMARY"
+          printf '%s\n' "$body" >> "$GITHUB_STEP_SUMMARY"
+          gh label create autopilot-alert --color B60205 --force >/dev/null
+          num="$(gh issue list --label autopilot-alert --state open --search "in:title evolve-and-deploy-hq" --json number,title \
+            --jq "map(select(.title == \"$title\")) | .[0].number // empty")"
+          if [ -n "$num" ]; then
+            gh issue comment "$num" --body "$body"
+          else
+            gh issue create --title "$title" --label autopilot-alert --body "$body"
+          fi
