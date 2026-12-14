@@ -22,7 +22,7 @@ from vembit_engine.strategy import evaluate_signal
 KST = timezone(timedelta(hours=9))
 
 
-def run_cycle(live_enabled: bool = True, state_path: Path | None = None) -> Dict[str, Any]:
+def run_cycle(live_enabled: bool = False, state_path: Path | None = None, data_dir: Path | None = None) -> Dict[str, Any]:
     client = VembitClient()
     if not client.api_key:
         raise RuntimeError("VEMBIT_API_KEY environment variable is required")
@@ -32,9 +32,21 @@ def run_cycle(live_enabled: bool = True, state_path: Path | None = None) -> Dict
     ticker = client.get_ticker("BTCUSD")
     candles = client.get_candles("BTCUSD", interval="1h", limit=100)
 
-    policy = load_policy()
+    base_dir = data_dir or DATA_DIR
+    policy_path = base_dir / "vembit_policy.json"
+    ledger_path = base_dir / "paper_ledger.json"
+    evo_path = base_dir / "vembit_evolution_ledger.json"
+
+    policy = load_policy(policy_path)
+    existing_ledger = None
+    if ledger_path.exists():
+        try:
+            existing_ledger = json.loads(ledger_path.read_text(encoding="utf-8"))
+        except Exception:
+            existing_ledger = None
+
     signal = evaluate_signal(candles, policy)
-    decision = validate_live_order(account, positions, signal, policy, live_enabled=live_enabled)
+    decision = validate_live_order(account, positions, signal, policy, live_enabled=live_enabled, paper_ledger=existing_ledger)
 
     live_order_result = None
     if decision["mode"] == "LIVE_APPROVED" and decision.get("approved"):
@@ -49,8 +61,13 @@ def run_cycle(live_enabled: bool = True, state_path: Path | None = None) -> Dict
             client_order_id=ts_id,
         )
 
-    paper_res = settle_and_record_paper_trades(candles, signal, policy)
-    evolved_policy = evolve_strategy_policy(paper_res["ledger"])
+    paper_res = settle_and_record_paper_trades(candles, signal, policy, ledger_path=ledger_path)
+    evolved_policy = evolve_strategy_policy(
+        paper_res["ledger"],
+        policy_path=policy_path,
+        evo_path=evo_path,
+        settled_this_cycle=bool(paper_res["settled"]),
+    )
 
     now_utc = datetime.now(timezone.utc)
     now_kst = now_utc.astimezone(KST)
@@ -99,7 +116,7 @@ def run_cycle(live_enabled: bool = True, state_path: Path | None = None) -> Dict
         "policy": evolved_policy,
     }
 
-    out_path = state_path or (DATA_DIR / "vembit_state.json")
+    out_path = state_path or (base_dir / "vembit_state.json")
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(state, ensure_ascii=False, indent=2), encoding="utf-8")
     return state
@@ -118,7 +135,7 @@ def main() -> None:
             print(json.dumps({"ok": False, "error": "No vembit_state.json yet"}))
         return
 
-    live_flag = os.getenv("VEMBIT_LIVE_ENABLED", "true").strip().lower() in ("1", "true", "yes")
+    live_flag = os.getenv("VEMBIT_LIVE_ENABLED", "false").strip().lower() in ("1", "true", "yes")
     res = run_cycle(live_enabled=live_flag)
     print(
         json.dumps(

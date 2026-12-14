@@ -23,6 +23,8 @@ POLICY_BOUNDS = {
     "margin_usd": (1.0, 50.0),
 }
 
+ROUND_TRIP_FEE_SLIPPAGE = 0.0015
+
 DEFAULT_POLICY = {
     "policy_version": 1,
     "generation": 0,
@@ -31,12 +33,12 @@ DEFAULT_POLICY = {
     "ema_slow": 21,
     "rsi_low": 32.0,
     "rsi_high": 68.0,
-    "atr_sl_mult": 1.8,
-    "atr_tp_mult": 3.0,
-    "min_confidence": 0.62,
-    "leverage": 3,
+    "atr_sl_mult": 2.0,
+    "atr_tp_mult": 3.2,
+    "min_confidence": 0.65,
+    "leverage": 2,
     "margin_usd": 10.0,
-    "last_rationale": "초기 보수적 BTCUSD 전략 시드",
+    "last_rationale": "보수적 BTCUSD 추세 추종 시드 (EMA50 필터 + 2x 레버리지)",
 }
 
 
@@ -93,7 +95,7 @@ def settle_and_record_paper_trades(
         entry = float(open_pos["entry_price"])
         sl = float(open_pos["sl_price"])
         tp = float(open_pos["tp_price"])
-        lev = int(open_pos.get("leverage", 3))
+        lev = int(open_pos.get("leverage", 2))
         exit_price = None
         outcome = None
 
@@ -116,11 +118,13 @@ def settle_and_record_paper_trades(
 
         if exit_price is not None and entry > 0:
             raw_ret = ((exit_price - entry) / entry) * (1.0 if side == "long" else -1.0)
-            leveraged_ret_pct = round(raw_ret * lev * 100.0, 2)
+            net_ret = raw_ret - ROUND_TRIP_FEE_SLIPPAGE
+            leveraged_ret_pct = round(net_ret * lev * 100.0, 2)
             settled_trade = {
                 **open_pos,
                 "exit_price": round(exit_price, 2),
                 "outcome": outcome,
+                "fee_slippage_pct": round(ROUND_TRIP_FEE_SLIPPAGE * lev * 100.0, 2),
                 "pnl_pct": leveraged_ret_pct,
                 "closed_at_kst": now_kst,
             }
@@ -133,13 +137,13 @@ def settle_and_record_paper_trades(
             ledger["total_pnl_pct"] = round(float(ledger.get("total_pnl_pct", 0.0)) + leveraged_ret_pct, 2)
             ledger["open"] = None
 
-    if ledger.get("open") is None and signal.get("action") in ("long", "short") and float(signal.get("confidence", 0)) >= float(policy.get("min_confidence", 0.62)):
+    if ledger.get("open") is None and signal.get("action") in ("long", "short") and float(signal.get("confidence", 0)) >= float(policy.get("min_confidence", 0.65)):
         ledger["open"] = {
             "side": signal["action"],
             "entry_price": signal["entry_price"],
             "sl_price": signal["sl_price"],
             "tp_price": signal["tp_price"],
-            "leverage": int(policy.get("leverage", 3)),
+            "leverage": int(policy.get("leverage", 2)),
             "opened_at_kst": now_kst,
             "age_cycles": 0,
         }
@@ -153,16 +157,21 @@ def evolve_strategy_policy(
     paper_ledger: Dict[str, Any],
     policy_path: Optional[Path] = None,
     evo_path: Optional[Path] = None,
+    settled_this_cycle: bool = True,
 ) -> Dict[str, Any]:
     """Bounded self-evolution step updating EMA/SL/TP/confidence parameters from settled paper trades."""
     p_file = policy_path or (DATA_DIR / "vembit_policy.json")
     e_file = evo_path or (DATA_DIR / "vembit_evolution_ledger.json")
 
     current = load_policy(p_file)
+    if not settled_this_cycle:
+        return current
+
     wins = int(paper_ledger.get("wins", 0))
     losses = int(paper_ledger.get("losses", 0))
     total = wins + losses
     win_rate = round((wins / total) * 100.0, 1) if total else 0.0
+    total_pnl = float(paper_ledger.get("total_pnl_pct", 0.0))
 
     new_pol = dict(current)
     new_pol["generation"] = int(current.get("generation", 0)) + 1
@@ -170,16 +179,23 @@ def evolve_strategy_policy(
     now_kst = datetime.now(KST).isoformat(timespec="seconds")
     new_pol["updated_at_kst"] = now_kst
 
-    if total >= 3 and win_rate < 45.0:
+    if total >= 5 and (win_rate < 45.0 or total_pnl < 0):
         new_pol["min_confidence"] = round(min(0.80, float(current["min_confidence"]) + 0.02), 2)
         new_pol["atr_sl_mult"] = round(min(2.6, float(current["atr_sl_mult"]) + 0.1), 2)
-        rationale = f"페이퍼 승률 {win_rate}%({wins}/{total}) 보수화 → 최소 신뢰도 {new_pol['min_confidence']}, SL 배수 {new_pol['atr_sl_mult']}x"
-    elif total >= 3 and win_rate >= 60.0:
-        new_pol["min_confidence"] = round(max(0.58, float(current["min_confidence"]) - 0.01), 2)
-        new_pol["atr_tp_mult"] = round(min(4.2, float(current["atr_tp_mult"]) + 0.1), 2)
+        new_pol["leverage"] = max(1, int(current["leverage"]) - 1)
+        rationale = (
+            f"페이퍼 성과 부진(승률 {win_rate}% {wins}/{total}, 누적 {total_pnl}%) 보수화 "
+            f"→ 최소 신뢰도 {new_pol['min_confidence']}, SL {new_pol['atr_sl_mult']}x, 레버리지 {new_pol['leverage']}x"
+        )
+    elif total >= 10 and win_rate >= 60.0 and total_pnl > 0:
+        new_pol["min_confidence"] = round(max(0.62, float(current["min_confidence"]) - 0.01), 2)
+        new_pol["atr_tp_mult"] = round(min(3.6, float(current["atr_tp_mult"]) + 0.1), 2)
         rationale = f"페이퍼 승률 {win_rate}%({wins}/{total}) 호조 → TP 목표 {new_pol['atr_tp_mult']}x 확장"
     else:
-        rationale = f"초기/안정 구간(승률 {win_rate}%, 표본 {total}건) — 안전 가드레일(3x, R:R {round(new_pol['atr_tp_mult']/new_pol['atr_sl_mult'], 2)}) 유지"
+        rationale = (
+            f"초기/안정 구간(승률 {win_rate}%, 표본 {total}건) — 안전 가드레일"
+            f"({new_pol['leverage']}x, R:R {round(new_pol['atr_tp_mult']/new_pol['atr_sl_mult'], 2)}) 유지"
+        )
 
     new_pol["last_rationale"] = rationale
     verify_policy_bounds(new_pol)

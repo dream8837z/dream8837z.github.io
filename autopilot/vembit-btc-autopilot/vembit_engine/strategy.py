@@ -73,8 +73,10 @@ def evaluate_signal(candles: List[Dict[str, Any]], policy: Dict[str, Any]) -> Di
 
     fast_series = _ema(closes, ema_fast_p)
     slow_series = _ema(closes, ema_slow_p)
+    ema50_series = _ema(closes, 50)
     fast_now, slow_now = fast_series[-1], slow_series[-1]
     fast_prev, slow_prev = fast_series[-2], slow_series[-2]
+    ema50_now = ema50_series[-1]
     rsi_val = _rsi(closes, 14)
     atr_val = max(_atr(candles, 14), price * 0.004)
 
@@ -93,22 +95,22 @@ def evaluate_signal(candles: List[Dict[str, Any]], policy: Dict[str, Any]) -> Di
     crossed_up = fast_prev <= slow_prev and fast_now > slow_now
     crossed_down = fast_prev >= slow_prev and fast_now < slow_now
 
-    if regime == "TREND_UP" and 45.0 <= rsi_val <= rsi_high:
+    if regime == "TREND_UP" and price > ema50_now and 45.0 <= rsi_val <= rsi_high:
         action = "long"
         confidence = min(0.90, 0.58 + (0.08 if crossed_up else 0.0) + min(0.18, abs(spread_pct) * 0.08))
-        reason = f"Bullish EMA({ema_fast_p}/{ema_slow_p}) alignment with healthy RSI {rsi_val}"
-    elif regime == "TREND_DOWN" and rsi_low <= rsi_val <= 55.0:
+        reason = f"Bullish EMA({ema_fast_p}/{ema_slow_p}/50) alignment with healthy RSI {rsi_val}"
+    elif regime == "TREND_DOWN" and price < ema50_now and rsi_low <= rsi_val <= 55.0:
         action = "short"
         confidence = min(0.90, 0.58 + (0.08 if crossed_down else 0.0) + min(0.18, abs(spread_pct) * 0.08))
-        reason = f"Bearish EMA({ema_fast_p}/{ema_slow_p}) alignment with RSI {rsi_val}"
+        reason = f"Bearish EMA({ema_fast_p}/{ema_slow_p}/50) alignment with RSI {rsi_val}"
     elif rsi_val <= rsi_low:
-        action = "long"
-        confidence = 0.63
-        reason = f"Oversold RSI mean-reversion trigger ({rsi_val} <= {rsi_low})"
+        action = "hold"
+        confidence = 0.45
+        reason = f"Counter-trend oversold RSI ({rsi_val}) blocked by EMA trend filter"
     elif rsi_val >= rsi_high:
-        action = "short"
-        confidence = 0.63
-        reason = f"Overbought RSI mean-reversion trigger ({rsi_val} >= {rsi_high})"
+        action = "hold"
+        confidence = 0.45
+        reason = f"Counter-trend overbought RSI ({rsi_val}) blocked by EMA trend filter"
 
     sl_dist = atr_val * sl_mult
     tp_dist = atr_val * tp_mult
@@ -134,6 +136,7 @@ def evaluate_signal(candles: List[Dict[str, Any]], policy: Dict[str, Any]) -> Di
         "indicators": {
             "ema_fast": round(fast_now, 2),
             "ema_slow": round(slow_now, 2),
+            "ema_50": round(ema50_now, 2),
             "rsi_14": rsi_val,
             "atr_14": round(atr_val, 2),
             "ema_spread_pct": round(spread_pct, 3),

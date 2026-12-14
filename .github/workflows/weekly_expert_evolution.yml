@@ -24,10 +24,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
           cache: "pip"
@@ -44,7 +44,7 @@ jobs:
         run: python -m unittest tests.test_agency_autopilot.TestHooksLibrary tests.test_agency_autopilot.TestScriptPlanner tests.test_agency_autopilot.TestAgencyEconomics tests.test_agency_autopilot.TestEndToEndAgencyPipeline.test_autonomous_evolution_cycle_stays_within_safe_bounds -v
 
       - name: Restore safe_push drop counter
-        uses: actions/cache/restore@v5
+        uses: actions/cache/restore@v6
         with:
           path: ${{ runner.temp }}/ygg-drops
           key: ygg-drops-weekly_expert_evolution-${{ github.run_id }}
@@ -67,12 +67,12 @@ jobs:
 
       - name: Save safe_push drop counter
         if: always()
-        uses: actions/cache/save@v5
+        uses: actions/cache/save@v6
         with:
           path: ${{ runner.temp }}/ygg-drops
           key: ygg-drops-weekly_expert_evolution-${{ github.run_id }}
 
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: expert-evolution-report

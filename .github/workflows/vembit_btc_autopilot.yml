@@ -8,10 +8,15 @@ on:
       live_enabled:
         description: "Enable live order placement when account has available USD balance"
         required: false
-        default: "true"
+        default: "false"
+      dry_run:
+        description: "Skip push (safe_push) when true"
+        required: false
+        default: "false"
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
   group: vembit-btc-autopilot
@@ -19,34 +24,96 @@ concurrency:
 
 jobs:
   trade-and-evolve:
+    # 저장소 공통 kill switch. vars.AUTOPILOT_PAUSED=true면 거래 사이클 포함 전체 중단.
+    # 기본값(미설정)에서는 기존과 동일하게 실행된다.
+    if: vars.AUTOPILOT_PAUSED != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      contents: write
+      issues: write
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
 
+      - name: Verification Gate (Vembit Strategy & Risk Guard Unit Tests)
+        id: verify
+        working-directory: autopilot/vembit-btc-autopilot
+        run: python -m unittest discover -s tests -t . -v
+
       - name: Run Vembit BTCUSD Autopilot Cycle
+        id: engine
         working-directory: autopilot/vembit-btc-autopilot
         env:
           VEMBIT_API_KEY: ${{ secrets.VEMBIT_API_KEY }}
-          VEMBIT_LIVE_ENABLED: ${{ github.event.inputs.live_enabled || 'true' }}
+          VEMBIT_LIVE_ENABLED: ${{ github.event.inputs.live_enabled || 'false' }}
         run: python -m vembit_engine run
-
-      - name: Verification Gate (Vembit Strategy & Risk Guard Unit Tests)
-        working-directory: autopilot/vembit-btc-autopilot
-        run: python -m unittest discover -s tests -t . -v
 
       - name: Rebuild MLOps HQ Dashboard
         working-directory: autopilot/mlops-fleet-engine
         run: python -m mlops_engine build-ui
 
-      - name: Persist Vembit Learning State & Updated HQ
+      - name: Restore safe_push drop counter
+        uses: actions/cache/restore@v6
+        with:
+          path: ${{ runner.temp }}/ygg-drops
+          key: ygg-drops-vembit_btc_autopilot-${{ github.run_id }}
+          restore-keys: |
+            ygg-drops-vembit_btc_autopilot-
+
+      # 상태 커밋 푸시는 공통 safe_push 정책으로 통일한다: rebase 재시도(최대 3회,
+      # 7s/14s 백오프), 충돌 시 regenerate/ledger/precious 규칙 적용, drop 카운터.
+      # 기존 `git pull --rebase || true`는 rebase 실패를 숨긴 채 푸시했다.
+      - name: Persist Vembit Learning State & Updated HQ (safe_push)
+        id: publish
+        env:
+          DRY_RUN: ${{ inputs.dry_run || 'false' }}
+          COMMIT_PATHS: "autopilot/vembit-btc-autopilot/data/ mlops-hq/index.html"
+          COMMIT_MSG: "chore(vembit): hourly BTCUSD signal, learning & HQ sync"
+          SAFE_PUSH_DROPS_FILE: ${{ runner.temp }}/ygg-drops/count
         run: |
           git config user.name "vembit-autopilot-bot"
           git config user.email "vembit-autopilot-bot@users.noreply.github.com"
-          git add autopilot/vembit-btc-autopilot/data/ mlops-hq/index.html
-          git diff --cached --quiet || git commit -m "chore(vembit): hourly BTCUSD signal, learning & HQ sync"
-          git pull --rebase --autostash origin main || true
-          git push origin HEAD
+          read -r -a paths <<< "$COMMIT_PATHS"
+          git add -- "${paths[@]}"
+          git diff --cached --quiet || git commit -m "$COMMIT_MSG"
+          bash scripts/safe_push.sh
+
+      - name: Save safe_push drop counter
+        if: always()
+        uses: actions/cache/save@v6
+        with:
+          path: ${{ runner.temp }}/ygg-drops
+          key: ygg-drops-vembit_btc_autopilot-${{ github.run_id }}
+
+      - name: Alert issue (workflow failed)
+        if: failure()
+        timeout-minutes: 3
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          STEP_OUTCOMES: "verify=${{ steps.verify.outcome }},engine=${{ steps.engine.outcome }},publish=${{ steps.publish.outcome }}"
+        run: |
+          title="autopilot-alert: github.io trade-and-evolve failed"
+          body="$(printf '%s\n' \
+            "저장소: ${{ github.repository }}" \
+            "워크플로: ${{ github.workflow }} / Job: ${{ github.job }}" \
+            "실행: $RUN_URL (시도 ${{ github.run_attempt }})" \
+            "SHA: ${{ github.sha }}" \
+            "단계 outcome: $STEP_OUTCOMES" \
+            "로그 원문은 비밀값 유출 위험 때문에 첨부하지 않습니다. 실행 URL의 로그와 진단 아티팩트를 확인하세요.")"
+          echo "::error title=autopilot_failed::$title"
+          echo "### 실패 알림: $title" >> "$GITHUB_STEP_SUMMARY"
+          printf '%s\n' "$body" >> "$GITHUB_STEP_SUMMARY"
+          gh label create autopilot-alert --color B60205 --force >/dev/null
+          num="$(gh issue list --label autopilot-alert --state open --search "in:title trade-and-evolve" --json number,title \
+            --jq "map(select(.title == \"$title\")) | .[0].number // empty")"
+          if [ -n "$num" ]; then
+            gh issue comment "$num" --body "$body"
+          else
+            gh issue create --title "$title" --label autopilot-alert --body "$body"
+          fi
