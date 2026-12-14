@@ -26,9 +26,9 @@
           "/pseo-revenue-autopilot/invest/avg-10000-20000.html"
         ],
         [
-          "예금 24개월",
-          "2년 만기 세후 이자",
-          "/pseo-revenue-autopilot/deposit/deposit-10000man-24m.html"
+          "적립식 복리",
+          "월 100만 원 20년 투자",
+          "/pseo-revenue-autopilot/invest/dca-100man-20y-7pct.html"
         ]
       ],
       "summary": "목돈을 한 번에 맡길지, 매달 나눠 부을지 정할 때는 예금과 적금 계산기를 같은 금액으로 한 번씩 돌려 보세요. 이미 모아 둔 돈이면 예금이, 월급에서 떼어 모을 돈이면 적금 결과가 실제 상황에 가까워요. 만기만 다르게 넣어 봐도 이자 차이가 바로 보입니다.",
@@ -66,8 +66,8 @@
         ],
         [
           "퇴직금",
-          "월급 250만 원 3년 근속",
-          "/pseo-revenue-autopilot/severance/sev-250man-3y.html"
+          "월급 350만 원 5년 근속",
+          "/pseo-revenue-autopilot/severance/sev-350man-5y.html"
         ],
         [
           "양도소득세",
@@ -164,36 +164,51 @@
         ]
       ],
       "summary": "분양 공고의 ㎡를 평으로 바꾸거나, 블로그에 올릴 사진 용량을 줄이거나, 복사한 JSON을 읽기 쉽게 정리할 때 쓰는 도구를 모았어요. 파일과 입력값은 브라우저 안에서만 처리되고 서버로 보내지 않습니다. 설치나 가입 없이 바로 쓸 수 있어요.",
-      "more": "넓이는 국가기술표준원이 안내하는 법정계량단위 ㎡를 기준으로, 1평을 400/121㎡(약 3.3058㎡)로 환산하고, 아파트 공급면적과 전용면적이 다르니 공고문의 어느 숫자인지 먼저 확인해 주세요. 이미지 변환은 브라우저 안에서 처리되며, 변환 과정에서 촬영 정보 같은 메타데이터가 지워질 수 있어요. 개발자용 도구를 더 찾는다면 영문 사이트 ToolForge에 인코딩·검증 도구가 정리돼 있습니다. 환산 기준과 도구 설명은 {data_date} 기준이에요."
+      "more": "넓이는 국가기술표준원이 안내하는 법정계량단위 ㎡를 기준으로, 1평을 400/121㎡(약 3.3058㎡)로 환산하고, 아파트 공급면적과 전용면적이 다르니 공고문의 어느 숫자인지 먼저 확인해 주세요. 이미지 변환은 브라우저 안에서 처리되며, 변환 과정에서 촬영 정보 같은 메타데이터가 지워질 수 있어요. 개발자용 인코딩·검증 도구도 설치 없이 브라우저에서 함께 쓰실 수 있습니다. 환산 기준과 도구 설명은 {data_date} 기준이에요."
     }
   ],
-  "services": [
+  "guides": [
     {
-      "title": "WealthStack",
-      "desc": "Savings and dividend calculators",
-      "href": "/passive-income-microsaas-autopilot/",
-      "lang": "en",
-      "kind": "service"
+      "title": "연말정산 환급·공제 전략",
+      "desc": "신용카드·체크카드 공제율과 연금저축·IRP 세액공제",
+      "href": "/pseo-revenue-autopilot/guides/year-end-tax-refund-guide.html",
+      "tag": "연말정산",
+      "slug": "year-end-tax-refund-guide"
     },
     {
-      "title": "ToolForge",
-      "desc": "Format and decode developer data",
-      "href": "/devtool-ai-utility-autopilot/",
-      "lang": "en",
-      "kind": "service"
+      "title": "주담대 상환방식·DSR",
+      "desc": "원리금균등·원금균등·체증식 총이자와 한도 변화 분석",
+      "href": "/pseo-revenue-autopilot/guides/mortgage-repayment-guide.html",
+      "tag": "주택대출",
+      "slug": "mortgage-repayment-guide"
     },
     {
-      "title": "숏폼랩",
-      "desc": "병원·법률·로컬 숏폼 제작 대행",
-      "href": "/shortform-agency/",
-      "kind": "service"
+      "title": "예적금 이자·절세 비교",
+      "desc": "단리·복리 세후수령액과 비과세·ISA 활용 기준 정리",
+      "href": "/pseo-revenue-autopilot/guides/deposit-vs-saving-guide.html",
+      "tag": "예적금",
+      "slug": "deposit-vs-saving-guide"
     },
     {
-      "title": "KAIRA 습관 기록",
-      "desc": "습관 기록·집중 시간 외부 앱",
-      "href": "https://kaira-admath.pages.dev/",
-      "kind": "external",
-      "tag": "외부 서비스"
+      "title": "연봉 실수령·4대보험",
+      "desc": "국민연금·건강보험 요율과 비과세 식대 반영 계산법",
+      "href": "/pseo-revenue-autopilot/guides/salary-deduction-guide.html",
+      "tag": "급여·공제",
+      "slug": "salary-deduction-guide"
+    },
+    {
+      "title": "전세·월세 전환율 비교",
+      "desc": "전월세전환율과 전세대출 금리·기회비용 비교 기준",
+      "href": "/pseo-revenue-autopilot/guides/jeonse-vs-wolse-guide.html",
+      "tag": "전월세",
+      "slug": "jeonse-vs-wolse-guide"
+    },
+    {
+      "title": "퇴직금·IRP 수령 비교",
+      "desc": "일시금 퇴직소득세 공제와 연금 수령 시 30~40% 감면",
+      "href": "/pseo-revenue-autopilot/guides/severance-irp-guide.html",
+      "tag": "퇴직금",
+      "slug": "severance-irp-guide"
     }
   ],
   "affiliate": {

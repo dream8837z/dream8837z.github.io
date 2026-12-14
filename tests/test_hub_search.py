@@ -18,7 +18,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 HUB_INDEX = "/assets/ds/hub-search-index.json"
-SERVICES = {"/shortform-agency/", "/devtool-ai-utility-autopilot/", "/passive-income-microsaas-autopilot/"}
+GUIDES_ENTRY = "/pseo-revenue-autopilot/guides/index.html"
+FEATURED = {
+    GUIDES_ENTRY,
+    "/pseo-revenue-autopilot/",
+    "/contact.html",
+}
 
 JS = r"""
 const { chromium } = require('playwright');
@@ -48,7 +53,7 @@ const opts = p => p.$$eval('[role=option]:not(.ygg-search__all)', os => os.map(o
   await b.close(); console.log(JSON.stringify(out));
 })().catch(e => { console.error(e); process.exit(2); });
 """
-QUERIES = ["숏폼", "영상 제작", "제작 대행", "숏폼 제작 문의", "문의", "WealthStack", "ToolForge", "계산기 홈"]
+QUERIES = ["연말정산", "주담대", "퇴직금", "심층 가이드", "계산기 홈"]
 
 
 def _port():
@@ -59,16 +64,17 @@ class TestHubSearchStatic(unittest.TestCase):
     def test_index_schema(self):
         items = json.loads((ROOT / HUB_INDEX.lstrip("/")).read_text(encoding="utf-8"))
         urls = {it["u"] for it in items}
-        self.assertTrue(SERVICES | {"/pseo-revenue-autopilot/"} <= urls, urls)
+        self.assertTrue(FEATURED <= urls, urls)
         for it in items:
             self.assertTrue(set(it) <= {"t", "u", "c", "site", "lang", "k", "svc"}, it)
-            self.assertEqual((it["site"], it["c"]), ("hub", "다른 서비스"))
+            self.assertEqual((it["site"], it["c"]), ("hub", "심층 가이드"))
             self.assertTrue(it["u"].startswith("/"))
-        self.assertEqual({it["u"] for it in items if it.get("svc")}, SERVICES)
+            for banned in ("WealthStack", "ToolForge", "숏폼랩"):
+                self.assertNotIn(banned, json.dumps(it, ensure_ascii=False))
+        self.assertEqual({it["u"] for it in items if it.get("svc")}, {GUIDES_ENTRY})
 
     def test_synonyms(self):
         syn = json.loads((ROOT / "assets/ds/search_synonyms.json").read_text(encoding="utf-8"))
-        self.assertTrue({"영상 제작", "제작 대행"} <= set(syn["숏폼"]))
         self.assertIn("문의", syn)
 
     def test_hub_index_only_on_hub_pages(self):
@@ -79,13 +85,14 @@ class TestHubSearchStatic(unittest.TestCase):
         default = re.search(r"var DEFAULT_INDEX = \[(.*?)\];", js, re.S).group(1)
         self.assertNotIn("hub-search-index", default)  # sibling sites never load it
 
-    def test_hero_subtitle_names_services(self):  # F-06
+    def test_hero_subtitle_single_brand(self):  # F-06 single brand FinToolLab
         idx = (ROOT / "index.html").read_text(encoding="utf-8")
         sub = re.search(r'<p class="hero__sub">(.*?)</p>', idx, re.S).group(1)
         text = re.sub(r"<[^>]+>", "", sub)
         self.assertTrue(text.startswith("금액만 넣으면 결과가 나오고, 계산에 쓴 공공데이터의 기준일과 출처를 함께 보여 드려요."))
-        for name in ("숏폼랩", "WealthStack", "ToolForge", "다른 서비스"):
-            self.assertIn(name, text)
+        self.assertIn("심층 가이드", text)
+        for name in ("숏폼랩", "WealthStack", "ToolForge"):
+            self.assertNotIn(name, text)
         self.assertNotIn("<a ", sub)  # no small inline tap targets in the hero (L-07)
 
     def test_shortform_mail_as_text(self):  # F-09
@@ -122,21 +129,16 @@ class TestHubSearchBrowser(unittest.TestCase):
         self.assertEqual(self.o["hub"]["first_load_hub_index"], 0)
         self.assertGreaterEqual(self.o["hub"]["hub_index_requests"], 1)
 
-    def test_service_queries(self):
+    def test_guide_queries(self):
         c = self.o["hub"]["cases"]
-        for q in ("숏폼", "영상 제작", "제작 대행", "숏폼 제작 문의"):
-            self.assertTrue(c[q], q)
-            self.assertEqual(c[q][0], "/shortform-agency/", (q, c[q]))
-        self.assertIn("/shortform-agency/", c["문의"])
-        self.assertEqual(c["WealthStack"][0], "/passive-income-microsaas-autopilot/")
-        self.assertEqual(c["ToolForge"][0], "/devtool-ai-utility-autopilot/")
+        self.assertIn("/pseo-revenue-autopilot/guides/year-end-tax-refund-guide.html", c["연말정산"])
+        self.assertIn("/pseo-revenue-autopilot/guides/index.html", c["심층 가이드"])
         self.assertIn("/pseo-revenue-autopilot/", c["계산기 홈"])
 
-    def test_empty_state_offers_other_services(self):
+    def test_empty_state_offers_guides(self):
         h = self.o["hub"]
         self.assertEqual(h["empty"], "검색 결과가 없어요. '연봉'이나 '전세대출'로 찾아보세요.")
-        self.assertEqual(set(h["empty_opts"]), SERVICES)
-        self.assertEqual(h["empty_groups"], ["다른 서비스"])
+        self.assertEqual(set(h["empty_opts"]), {GUIDES_ENTRY})
         self.assertEqual(h["empty_all"], ["/pseo-revenue-autopilot/"])
         self.assertEqual(h["live"], "결과 0개")
 
@@ -145,7 +147,7 @@ class TestHubSearchBrowser(unittest.TestCase):
         self.assertEqual(r["hub_index_requests"], 0)
         self.assertEqual(r["empty_opts"], [])
         self.assertEqual(r["empty_groups"], [])
-        self.assertEqual(r["cases"]["숏폼"], [])
+        self.assertEqual(r["cases"]["연말정산"], [])
 
 
 if __name__ == "__main__":

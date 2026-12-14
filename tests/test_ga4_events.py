@@ -54,16 +54,21 @@ class TestGa4Events(unittest.TestCase):
     def setUpClass(cls):
         cls.tmp = Path(tempfile.mkdtemp())
         saved = os.environ.get("GA4_MEASUREMENT_ID")
+        saved_mode = os.environ.get("MONETIZATION_MODE")
         try:
             os.environ["GA4_MEASUREMENT_ID"] = "G-TEST1234"
+            os.environ["MONETIZATION_MODE"] = "monetize"
             (cls.tmp / "ga4").mkdir()
             (cls.tmp / "ga4/index.html").write_text(build_hub.render_all()["index.html"], encoding="utf-8")
             os.environ.pop("GA4_MEASUREMENT_ID")
+            os.environ.pop("MONETIZATION_MODE")
             (cls.tmp / "plain").mkdir()
             (cls.tmp / "plain/index.html").write_text(build_hub.render_all()["index.html"], encoding="utf-8")
         finally:
             if saved is not None:
                 os.environ["GA4_MEASUREMENT_ID"] = saved
+            if saved_mode is not None:
+                os.environ["MONETIZATION_MODE"] = saved_mode
         port = _port()
         srv = subprocess.Popen([sys.executable, str(ROOT / "scripts/serve_gzip.py"), str(ROOT), str(port),
                                 "--mount", f"/ga4/={cls.tmp / 'ga4'}", "--mount", f"/plain/={cls.tmp / 'plain'}"],

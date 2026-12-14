@@ -4,15 +4,16 @@ import unittest
 
 from tests._wf import WF_DIR, all_workflows, load
 
-# Node24 majors (checked against each action's action.yml `runs.using`, 2026-12-03).
+# Node24 majors (checked against each action's action.yml `runs.using`, 2026-12-03;
+# checkout/setup-python/upload-artifact/cache raised by Dependabot merges on main, 2026-12-14).
 NODE24 = {
-    "actions/checkout": 5,
-    "actions/setup-python": 6,
-    "actions/upload-artifact": 6,
+    "actions/checkout": 7,
+    "actions/setup-python": 7,
+    "actions/upload-artifact": 7,
     "actions/download-artifact": 7,
-    "actions/cache": 5,
-    "actions/cache/restore": 5,
-    "actions/cache/save": 5,
+    "actions/cache": 6,
+    "actions/cache/restore": 6,
+    "actions/cache/save": 6,
     "actions/configure-pages": 6,
     "actions/upload-pages-artifact": 5,
     "actions/deploy-pages": 5,

@@ -52,15 +52,16 @@ class TestBlogGates(unittest.TestCase):
             for j in range(i + 1, len(bodies)):
                 self.assertLess(st.jaccard(bodies[i], bodies[j]), 0.5)
 
-    def test_legacy_posts_canonical_to_guide(self):
+    def test_legacy_and_public_pages_noindex_self_canonical(self):
         site = st.ShortformSite()
         files = site.render_all()
-        for old, slug in site.matrix["legacy_posts"].items():
-            if old.startswith("_"):
-                continue
-            h = files[f"blog/{old}.html"]
-            self.assertIn(f'<link rel="canonical" href="{site.hub.origin}/shortform-agency/blog/{slug}.html">', h)
-            self.assertNotIn("noindex", h)  # R-01: never noindex together with a foreign canonical
+        html_rels = [rel for rel in files if rel.endswith(".html")]
+        self.assertGreaterEqual(len(html_rels), 18)
+        for rel in html_rels:
+            h = files[rel]
+            want_path = rel[:-len("index.html")] if rel.endswith("index.html") else rel
+            self.assertIn('<meta name="robots" content="noindex, follow">', h, rel)
+            self.assertIn(f'<link rel="canonical" href="{site.hub.origin}/shortform-agency/{want_path}">', h, rel)
 
     def test_output_stable(self):
         a = st.ShortformSite().render_all("2026-12-03")
