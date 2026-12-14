@@ -30,7 +30,7 @@ jobs:
           SHA: ${{ inputs.sha }}
         run: |
           if ! printf '%s' "$SHA" | grep -qE '^[0-9a-f]{7,40}$'; then echo "::error::invalid sha"; exit 1; fi
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with:
           ref: ${{ inputs.sha }}
       - name: Build _site (allowlist of the current main, files of the requested commit)
