@@ -72,7 +72,7 @@ jobs:
           path: ${{ runner.temp }}/ygg-drops
           key: ygg-drops-weekly_expert_evolution-${{ github.run_id }}
 
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: expert-evolution-report
