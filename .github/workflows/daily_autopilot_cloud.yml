@@ -42,7 +42,7 @@ jobs:
         run: |
           python -m company_engine run
           python -m unittest discover -s tests -t . -v
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: ai-company-daily-output
@@ -155,7 +155,7 @@ jobs:
           if [ "$PROMO_OUTCOME" != "success" ]; then echo "::warning title=promo::promo dispatch $PROMO_OUTCOME"; fi
           if [ "$YT_OUTCOME" != "success" ]; then echo "::warning title=youtube_publish::youtube publish $YT_OUTCOME"; fi
 
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: token_health
@@ -197,7 +197,7 @@ jobs:
           path: ${{ runner.temp }}/ygg-drops
           key: ygg-drops-daily_autopilot_cloud-${{ github.run_id }}
 
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: shortform-agency-daily-deliverables
