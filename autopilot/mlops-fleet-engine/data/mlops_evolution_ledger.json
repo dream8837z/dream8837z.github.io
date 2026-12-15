@@ -1,5 +1,14 @@
 [
   {
+    "generation": 24,
+    "policy_version": 24,
+    "evolved_at_kst": "2026-12-15T19:02:03+09:00",
+    "fleet_health_score": 74.3,
+    "pass_rate_recent_pct": 66.7,
+    "attention_count": 1,
+    "rationale": "1개 파이프라인 경고 감지 → 재시도 백오프 45s로 상향, 감시 주기 6h 유지"
+  },
+  {
     "generation": 23,
     "policy_version": 23,
     "evolved_at_kst": "2026-12-14T16:48:55+09:00",

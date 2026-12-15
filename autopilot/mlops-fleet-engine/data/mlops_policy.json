@@ -1,22 +1,24 @@
 {
-  "policy_version": 23,
-  "generation": 23,
-  "updated_at_kst": "2026-12-14T16:48:55+09:00",
-  "retry_backoff_sec": 30,
+  "policy_version": 24,
+  "generation": 24,
+  "updated_at_kst": "2026-12-15T19:02:03+09:00",
+  "retry_backoff_sec": 45,
   "stale_threshold_hours": 12,
   "health_target_pct": 95.5,
   "evolution_cadence_hours": 6,
   "auto_degrade_on_oauth_error": true,
-  "priority_remediation_order": [],
+  "priority_remediation_order": [
+    "pseo-revenue-autopilot"
+  ],
   "last_metrics": {
     "total_repos": 7,
     "active_cloud_pipelines": 7,
-    "healthy_pipelines": 7,
-    "attention_count": 0,
+    "healthy_pipelines": 6,
+    "attention_count": 1,
     "static_or_local_count": 0,
-    "pass_rate_recent_pct": 76.5,
-    "fleet_health_score": 85.9,
+    "pass_rate_recent_pct": 66.7,
+    "fleet_health_score": 74.3,
     "total_recent_runs_sampled": 51
   },
-  "last_rationale": "전체 클라우드 파이프라인 정상 → 백오프 30s 최적화 및 목표 건강도 95.5% 상향"
+  "last_rationale": "1개 파이프라인 경고 감지 → 재시도 백오프 45s로 상향, 감시 주기 6h 유지"
 }
