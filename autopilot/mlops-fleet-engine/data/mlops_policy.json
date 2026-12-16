@@ -1,8 +1,8 @@
 {
-  "policy_version": 24,
-  "generation": 24,
-  "updated_at_kst": "2026-12-15T19:02:03+09:00",
-  "retry_backoff_sec": 45,
+  "policy_version": 25,
+  "generation": 25,
+  "updated_at_kst": "2026-12-16T14:54:39+09:00",
+  "retry_backoff_sec": 60,
   "stale_threshold_hours": 12,
   "health_target_pct": 95.5,
   "evolution_cadence_hours": 6,
@@ -16,9 +16,9 @@
     "healthy_pipelines": 6,
     "attention_count": 1,
     "static_or_local_count": 0,
-    "pass_rate_recent_pct": 66.7,
-    "fleet_health_score": 74.3,
+    "pass_rate_recent_pct": 68.6,
+    "fleet_health_score": 75.4,
     "total_recent_runs_sampled": 51
   },
-  "last_rationale": "1개 파이프라인 경고 감지 → 재시도 백오프 45s로 상향, 감시 주기 6h 유지"
+  "last_rationale": "1개 파이프라인 경고 감지 → 재시도 백오프 60s로 상향, 감시 주기 6h 유지"
 }
