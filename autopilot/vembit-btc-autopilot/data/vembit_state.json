@@ -1,11 +1,11 @@
 {
   "platform": "Vembit",
   "symbol": "BTCUSD",
-  "updated_at_utc": "2026-12-16T23:56:30+00:00",
-  "updated_at_kst": "2026-12-17T08:56:30+09:00",
+  "updated_at_utc": "2026-12-17T05:37:15+00:00",
+  "updated_at_kst": "2026-12-17T14:37:15+09:00",
   "live_enabled_flag": false,
   "execution_mode": "HOLD",
-  "execution_reason": "Confidence 0.61 below min_confidence 0.65",
+  "execution_reason": "Counter-trend overbought RSI (82.24) blocked by EMA trend filter",
   "live_order_result": null,
   "account": {
     "cash": 3.53,
@@ -22,17 +22,11 @@
     ]
   },
   "ticker": {
-    "price": 44051.42077,
-    "change24h": -0.7255012975130378,
-    "high24h": 45239.99,
+    "price": 45050.99735,
+    "change24h": 0.03632170702374529,
+    "high24h": 45363.0,
     "low24h": 42507.0,
     "recent_closes": [
-      44477.01,
-      44618.33,
-      44847.27,
-      44830.5,
-      45061.24,
-      44757.47,
       44401.06,
       44574.74,
       44307.76,
@@ -50,26 +44,32 @@
       43835.18,
       43978.93,
       43920.31,
-      44051.42
+      44039.94,
+      44373.55,
+      45042.19,
+      44770.42,
+      45105.98,
+      45014.38,
+      45052.45
     ]
   },
   "signal": {
-    "action": "short",
-    "confidence": 0.613,
-    "entry_price": 44051.42,
-    "sl_price": 45134.73,
-    "tp_price": 42318.11,
+    "action": "hold",
+    "confidence": 0.45,
+    "entry_price": 45052.45,
+    "sl_price": null,
+    "tp_price": null,
     "rr_ratio": 1.6,
-    "regime": "TREND_DOWN",
+    "regime": "TREND_UP",
     "indicators": {
-      "ema_fast": 43768.3,
-      "ema_slow": 43947.02,
-      "ema_50": 44661.82,
-      "rsi_14": 53.41,
-      "atr_14": 541.66,
-      "ema_spread_pct": -0.407
+      "ema_fast": 44641.76,
+      "ema_slow": 44370.5,
+      "ema_50": 44715.67,
+      "rsi_14": 82.24,
+      "atr_14": 516.49,
+      "ema_spread_pct": 0.611
     },
-    "reason": "Bearish EMA(9/21/50) alignment with RSI 53.41"
+    "reason": "Counter-trend overbought RSI (82.24) blocked by EMA trend filter"
   },
   "risk_limits": {
     "hard_max_leverage": 5,
