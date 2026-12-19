@@ -1,11 +1,11 @@
 {
   "platform": "Vembit",
   "symbol": "BTCUSD",
-  "updated_at_utc": "2026-12-19T19:42:35+00:00",
-  "updated_at_kst": "2026-12-20T04:42:35+09:00",
+  "updated_at_utc": "2026-12-19T22:55:32+00:00",
+  "updated_at_kst": "2026-12-20T07:55:32+09:00",
   "live_enabled_flag": false,
   "execution_mode": "HOLD",
-  "execution_reason": "Confidence 0.62 below min_confidence 0.65",
+  "execution_reason": "Confidence 0.61 below min_confidence 0.65",
   "live_order_result": null,
   "account": {
     "cash": 3.53,
@@ -22,14 +22,11 @@
     ]
   },
   "ticker": {
-    "price": 47033.68061,
-    "change24h": 2.7890535274232757,
+    "price": 47173.98,
+    "change24h": 3.075710227210668,
     "high24h": 47478.0,
-    "low24h": 45469.83,
+    "low24h": 45611.9,
     "recent_closes": [
-      45678.8,
-      46021.59,
-      45722.38,
       45741.38,
       46255.51,
       47022.36,
@@ -50,26 +47,29 @@
       47181.24,
       46841.23,
       46863.99,
-      47033.76
+      46925.47,
+      46989.43,
+      47217.73,
+      47173.99
     ]
   },
   "signal": {
     "action": "long",
-    "confidence": 0.62,
-    "entry_price": 47033.76,
-    "sl_price": 46422.71,
-    "tp_price": 48011.45,
+    "confidence": 0.613,
+    "entry_price": 47173.99,
+    "sl_price": 46627.77,
+    "tp_price": 48047.96,
     "rr_ratio": 1.6,
     "regime": "TREND_UP",
     "indicators": {
-      "ema_fast": 47044.98,
-      "ema_slow": 46813.19,
-      "ema_50": 46191.86,
-      "rsi_14": 49.49,
-      "atr_14": 305.53,
-      "ema_spread_pct": 0.495
+      "ema_fast": 47080.22,
+      "ema_slow": 46885.31,
+      "ema_50": 46302.64,
+      "rsi_14": 56.25,
+      "atr_14": 273.11,
+      "ema_spread_pct": 0.416
     },
-    "reason": "Bullish EMA(9/21/50) alignment with healthy RSI 49.49"
+    "reason": "Bullish EMA(9/21/50) alignment with healthy RSI 56.25"
   },
   "risk_limits": {
     "hard_max_leverage": 5,
@@ -89,7 +89,7 @@
       "tp_price": 48370.21,
       "leverage": 2,
       "opened_at_kst": "2026-12-20T00:47:47+09:00",
-      "age_cycles": 1
+      "age_cycles": 2
     }
   },
   "policy": {
