@@ -1,11 +1,11 @@
 {
   "platform": "Vembit",
   "symbol": "BTCUSD",
-  "updated_at_utc": "2026-12-19T10:36:59+00:00",
-  "updated_at_kst": "2026-12-19T19:36:59+09:00",
+  "updated_at_utc": "2026-12-19T15:47:47+00:00",
+  "updated_at_kst": "2026-12-20T00:47:47+09:00",
   "live_enabled_flag": false,
-  "execution_mode": "HOLD",
-  "execution_reason": "Counter-trend overbought RSI (71.87) blocked by EMA trend filter",
+  "execution_mode": "PAPER_FALLBACK",
+  "execution_reason": "VEMBIT_LIVE_ENABLED is false — running paper learning mode",
   "live_order_result": null,
   "account": {
     "cash": 3.53,
@@ -22,16 +22,11 @@
     ]
   },
   "ticker": {
-    "price": 47016.40678,
-    "change24h": 6.085960970379388,
+    "price": 47374.15613,
+    "change24h": 5.10987562312685,
     "high24h": 47478.0,
-    "low24h": 43817.8,
+    "low24h": 45006.6,
     "recent_closes": [
-      44534.4,
-      44322.9,
-      44106.18,
-      44774.07,
-      45370.62,
       45469.69,
       45664.33,
       45805.81,
@@ -50,26 +45,31 @@
       47245.02,
       47024.46,
       47073.59,
-      47009.64
+      47168.08,
+      47230.03,
+      47207.88,
+      47299.1,
+      47284.09,
+      47374.2
     ]
   },
   "signal": {
-    "action": "hold",
-    "confidence": 0.45,
-    "entry_price": 47009.64,
-    "sl_price": null,
-    "tp_price": null,
+    "action": "long",
+    "confidence": 0.653,
+    "entry_price": 47374.2,
+    "sl_price": 46751.7,
+    "tp_price": 48370.21,
     "rr_ratio": 1.6,
     "regime": "TREND_UP",
     "indicators": {
-      "ema_fast": 46898.79,
-      "ema_slow": 46407.09,
-      "ema_50": 45769.22,
-      "rsi_14": 71.87,
-      "atr_14": 467.51,
-      "ema_spread_pct": 1.06
+      "ema_fast": 47175.93,
+      "ema_slow": 46749.33,
+      "ema_50": 46077.92,
+      "rsi_14": 62.46,
+      "atr_14": 311.25,
+      "ema_spread_pct": 0.913
     },
-    "reason": "Counter-trend overbought RSI (71.87) blocked by EMA trend filter"
+    "reason": "Bullish EMA(9/21/50) alignment with healthy RSI 62.46"
   },
   "risk_limits": {
     "hard_max_leverage": 5,
@@ -82,7 +82,15 @@
     "wins": 0,
     "losses": 0,
     "total_pnl_pct": 0.0,
-    "open_paper": null
+    "open_paper": {
+      "side": "long",
+      "entry_price": 47374.2,
+      "sl_price": 46751.7,
+      "tp_price": 48370.21,
+      "leverage": 2,
+      "opened_at_kst": "2026-12-20T00:47:47+09:00",
+      "age_cycles": 0
+    }
   },
   "policy": {
     "policy_version": 1,
