@@ -1,11 +1,11 @@
 {
   "platform": "Vembit",
   "symbol": "BTCUSD",
-  "updated_at_utc": "2026-12-19T15:47:47+00:00",
-  "updated_at_kst": "2026-12-20T00:47:47+09:00",
+  "updated_at_utc": "2026-12-19T19:42:35+00:00",
+  "updated_at_kst": "2026-12-20T04:42:35+09:00",
   "live_enabled_flag": false,
-  "execution_mode": "PAPER_FALLBACK",
-  "execution_reason": "VEMBIT_LIVE_ENABLED is false — running paper learning mode",
+  "execution_mode": "HOLD",
+  "execution_reason": "Confidence 0.62 below min_confidence 0.65",
   "live_order_result": null,
   "account": {
     "cash": 3.53,
@@ -22,15 +22,11 @@
     ]
   },
   "ticker": {
-    "price": 47374.15613,
-    "change24h": 5.10987562312685,
+    "price": 47033.68061,
+    "change24h": 2.7890535274232757,
     "high24h": 47478.0,
-    "low24h": 45006.6,
+    "low24h": 45469.83,
     "recent_closes": [
-      45469.69,
-      45664.33,
-      45805.81,
-      45780.69,
       45678.8,
       46021.59,
       45722.38,
@@ -50,26 +46,30 @@
       47207.88,
       47299.1,
       47284.09,
-      47374.2
+      47248.31,
+      47181.24,
+      46841.23,
+      46863.99,
+      47033.76
     ]
   },
   "signal": {
     "action": "long",
-    "confidence": 0.653,
-    "entry_price": 47374.2,
-    "sl_price": 46751.7,
-    "tp_price": 48370.21,
+    "confidence": 0.62,
+    "entry_price": 47033.76,
+    "sl_price": 46422.71,
+    "tp_price": 48011.45,
     "rr_ratio": 1.6,
     "regime": "TREND_UP",
     "indicators": {
-      "ema_fast": 47175.93,
-      "ema_slow": 46749.33,
-      "ema_50": 46077.92,
-      "rsi_14": 62.46,
-      "atr_14": 311.25,
-      "ema_spread_pct": 0.913
+      "ema_fast": 47044.98,
+      "ema_slow": 46813.19,
+      "ema_50": 46191.86,
+      "rsi_14": 49.49,
+      "atr_14": 305.53,
+      "ema_spread_pct": 0.495
     },
-    "reason": "Bullish EMA(9/21/50) alignment with healthy RSI 62.46"
+    "reason": "Bullish EMA(9/21/50) alignment with healthy RSI 49.49"
   },
   "risk_limits": {
     "hard_max_leverage": 5,
@@ -89,7 +89,7 @@
       "tp_price": 48370.21,
       "leverage": 2,
       "opened_at_kst": "2026-12-20T00:47:47+09:00",
-      "age_cycles": 0
+      "age_cycles": 1
     }
   },
   "policy": {
