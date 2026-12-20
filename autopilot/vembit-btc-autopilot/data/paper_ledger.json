@@ -1,15 +1,22 @@
 {
-  "open": {
-    "side": "long",
-    "entry_price": 47374.2,
-    "sl_price": 46751.7,
-    "tp_price": 48370.21,
-    "leverage": 2,
-    "opened_at_kst": "2026-12-20T00:47:47+09:00",
-    "age_cycles": 3
-  },
-  "closed": [],
+  "open": null,
+  "closed": [
+    {
+      "side": "long",
+      "entry_price": 47374.2,
+      "sl_price": 46751.7,
+      "tp_price": 48370.21,
+      "leverage": 2,
+      "opened_at_kst": "2026-12-20T00:47:47+09:00",
+      "age_cycles": 4,
+      "exit_price": 46751.7,
+      "outcome": "SL_HIT",
+      "fee_slippage_pct": 0.3,
+      "pnl_pct": -2.93,
+      "closed_at_kst": "2026-12-20T16:53:40+09:00"
+    }
+  ],
   "wins": 0,
-  "losses": 0,
-  "total_pnl_pct": 0.0
+  "losses": 1,
+  "total_pnl_pct": -2.93
 }

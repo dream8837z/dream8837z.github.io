@@ -1,7 +1,7 @@
 {
-  "policy_version": 1,
-  "generation": 0,
-  "updated_at_kst": "2026-12-08T19:20:00+09:00",
+  "policy_version": 2,
+  "generation": 1,
+  "updated_at_kst": "2026-12-20T16:53:40+09:00",
   "ema_fast": 9,
   "ema_slow": 21,
   "rsi_low": 32.0,
@@ -11,5 +11,5 @@
   "min_confidence": 0.65,
   "leverage": 2,
   "margin_usd": 10.0,
-  "last_rationale": "보수적 BTCUSD 추세 추종 시드 (EMA50 필터 + 2x 레버리지)"
+  "last_rationale": "초기/안정 구간(승률 0.0%, 표본 1건) — 안전 가드레일(2x, R:R 1.6) 유지"
 }

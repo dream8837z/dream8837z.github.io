@@ -1,1 +1,11 @@
-[]
+[
+  {
+    "generation": 1,
+    "policy_version": 2,
+    "evolved_at_kst": "2026-12-20T16:53:40+09:00",
+    "win_rate_pct": 0.0,
+    "settled_trades": 1,
+    "total_pnl_pct": -2.93,
+    "rationale": "초기/안정 구간(승률 0.0%, 표본 1건) — 안전 가드레일(2x, R:R 1.6) 유지"
+  }
+]

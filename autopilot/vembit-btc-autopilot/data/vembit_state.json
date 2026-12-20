@@ -1,8 +1,8 @@
 {
   "platform": "Vembit",
   "symbol": "BTCUSD",
-  "updated_at_utc": "2026-12-20T01:47:26+00:00",
-  "updated_at_kst": "2026-12-20T10:47:26+09:00",
+  "updated_at_utc": "2026-12-20T07:53:40+00:00",
+  "updated_at_kst": "2026-12-20T16:53:40+09:00",
   "live_enabled_flag": false,
   "execution_mode": "HOLD",
   "execution_reason": "Neutral consolidation — awaiting high-conviction setup",
@@ -22,17 +22,11 @@
     ]
   },
   "ticker": {
-    "price": 46939.76,
-    "change24h": -0.31155453181232373,
+    "price": 46571.82676,
+    "change24h": -1.53656395749556,
     "high24h": 47478.0,
-    "low24h": 46579.72,
+    "low24h": 46147.98,
     "recent_closes": [
-      46771.64,
-      46931.9,
-      46910.35,
-      47048.0,
-      47063.99,
-      47245.02,
       47024.46,
       47073.59,
       47168.08,
@@ -50,24 +44,30 @@
       47166.0,
       47076.66,
       46981.6,
-      46938.17
+      47001.12,
+      46671.75,
+      46503.0,
+      46400.55,
+      46470.1,
+      46533.84,
+      46571.98
     ]
   },
   "signal": {
     "action": "hold",
     "confidence": 0.45,
-    "entry_price": 46938.17,
+    "entry_price": 46571.98,
     "sl_price": null,
     "tp_price": null,
     "rr_ratio": 1.6,
-    "regime": "TREND_UP",
+    "regime": "TREND_DOWN",
     "indicators": {
-      "ema_fast": 47034.76,
-      "ema_slow": 46911.92,
-      "ema_50": 46373.87,
-      "rsi_14": 38.11,
-      "atr_14": 267.42,
-      "ema_spread_pct": 0.262
+      "ema_fast": 46660.79,
+      "ema_slow": 46745.96,
+      "ema_50": 46409.15,
+      "rsi_14": 40.41,
+      "atr_14": 279.2,
+      "ema_spread_pct": -0.182
     },
     "reason": "Neutral consolidation — awaiting high-conviction setup"
   },
@@ -80,22 +80,14 @@
   },
   "paper_stats": {
     "wins": 0,
-    "losses": 0,
-    "total_pnl_pct": 0.0,
-    "open_paper": {
-      "side": "long",
-      "entry_price": 47374.2,
-      "sl_price": 46751.7,
-      "tp_price": 48370.21,
-      "leverage": 2,
-      "opened_at_kst": "2026-12-20T00:47:47+09:00",
-      "age_cycles": 3
-    }
+    "losses": 1,
+    "total_pnl_pct": -2.93,
+    "open_paper": null
   },
   "policy": {
-    "policy_version": 1,
-    "generation": 0,
-    "updated_at_kst": "2026-12-08T19:20:00+09:00",
+    "policy_version": 2,
+    "generation": 1,
+    "updated_at_kst": "2026-12-20T16:53:40+09:00",
     "ema_fast": 9,
     "ema_slow": 21,
     "rsi_low": 32.0,
@@ -105,6 +97,6 @@
     "min_confidence": 0.65,
     "leverage": 2,
     "margin_usd": 10.0,
-    "last_rationale": "보수적 BTCUSD 추세 추종 시드 (EMA50 필터 + 2x 레버리지)"
+    "last_rationale": "초기/안정 구간(승률 0.0%, 표본 1건) — 안전 가드레일(2x, R:R 1.6) 유지"
   }
 }
