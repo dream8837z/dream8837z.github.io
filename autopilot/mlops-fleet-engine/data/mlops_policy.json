@@ -1,7 +1,7 @@
 {
-  "policy_version": 38,
-  "generation": 38,
-  "updated_at_kst": "2026-12-20T13:53:22+09:00",
+  "policy_version": 39,
+  "generation": 39,
+  "updated_at_kst": "2026-12-20T21:04:53+09:00",
   "retry_backoff_sec": 30,
   "stale_threshold_hours": 12,
   "health_target_pct": 99.0,
