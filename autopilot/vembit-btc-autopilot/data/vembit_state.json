@@ -1,8 +1,8 @@
 {
   "platform": "Vembit",
   "symbol": "BTCUSD",
-  "updated_at_utc": "2026-12-22T03:47:13+00:00",
-  "updated_at_kst": "2026-12-22T12:47:13+09:00",
+  "updated_at_utc": "2026-12-22T11:18:39+00:00",
+  "updated_at_kst": "2026-12-22T20:18:39+09:00",
   "live_enabled_flag": false,
   "execution_mode": "HOLD",
   "execution_reason": "Neutral consolidation — awaiting high-conviction setup",
@@ -22,19 +22,11 @@
     ]
   },
   "ticker": {
-    "price": 45743.21313,
-    "change24h": 0.34108555988322137,
-    "high24h": 46085.11,
+    "price": 45559.59366,
+    "change24h": 0.8883025435992633,
+    "high24h": 45917.13,
     "low24h": 44468.0,
     "recent_closes": [
-      45688.63,
-      45773.52,
-      45857.7,
-      45977.76,
-      45298.48,
-      45341.9,
-      45119.23,
-      45159.03,
       45062.17,
       45167.05,
       45079.58,
@@ -50,24 +42,32 @@
       45023.53,
       45085.88,
       45474.31,
-      45741.66
+      45861.88,
+      45623.16,
+      44812.27,
+      44858.66,
+      44959.38,
+      45533.89,
+      45377.22,
+      45612.01,
+      45561.06
     ]
   },
   "signal": {
     "action": "hold",
     "confidence": 0.45,
-    "entry_price": 45741.66,
+    "entry_price": 45561.06,
     "sl_price": null,
     "tp_price": null,
     "rr_ratio": 1.6,
     "regime": "RANGE",
     "indicators": {
-      "ema_fast": 45244.13,
-      "ema_slow": 45298.87,
-      "ema_50": 45652.38,
-      "rsi_14": 64.4,
-      "atr_14": 382.12,
-      "ema_spread_pct": -0.121
+      "ema_fast": 45361.78,
+      "ema_slow": 45319.79,
+      "ema_50": 45552.85,
+      "rsi_14": 59.49,
+      "atr_14": 424.44,
+      "ema_spread_pct": 0.093
     },
     "reason": "Neutral consolidation — awaiting high-conviction setup"
   },
