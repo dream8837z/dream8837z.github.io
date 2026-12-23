@@ -1,11 +1,11 @@
 {
   "platform": "Vembit",
   "symbol": "BTCUSD",
-  "updated_at_utc": "2026-12-23T07:02:06+00:00",
-  "updated_at_kst": "2026-12-23T16:02:06+09:00",
+  "updated_at_utc": "2026-12-23T14:46:18+00:00",
+  "updated_at_kst": "2026-12-23T23:46:18+09:00",
   "live_enabled_flag": false,
-  "execution_mode": "PAPER_FALLBACK",
-  "execution_reason": "VEMBIT_LIVE_ENABLED is false — running paper learning mode",
+  "execution_mode": "HOLD",
+  "execution_reason": "Neutral consolidation — awaiting high-conviction setup",
   "live_order_result": null,
   "account": {
     "cash": 3.53,
@@ -22,18 +22,11 @@
     ]
   },
   "ticker": {
-    "price": 47323.52,
-    "change24h": 5.643374318068263,
+    "price": 46575.85344,
+    "change24h": 2.6046078372843007,
     "high24h": 49588.0,
-    "low24h": 44729.86,
+    "low24h": 44952.53,
     "recent_closes": [
-      45533.89,
-      45377.22,
-      45612.01,
-      45278.8,
-      45225.59,
-      45156.0,
-      45486.19,
       45562.22,
       45370.63,
       45062.4,
@@ -50,26 +43,33 @@
       47238.07,
       47112.09,
       47276.57,
-      47327.29
+      47433.26,
+      47288.81,
+      47169.53,
+      47211.62,
+      47233.43,
+      47246.11,
+      46887.55,
+      46575.19
     ]
   },
   "signal": {
-    "action": "long",
-    "confidence": 0.657,
-    "entry_price": 47327.29,
-    "sl_price": 45875.44,
-    "tp_price": 49650.26,
+    "action": "hold",
+    "confidence": 0.45,
+    "entry_price": 46575.19,
+    "sl_price": null,
+    "tp_price": null,
     "rr_ratio": 1.6,
     "regime": "TREND_UP",
     "indicators": {
-      "ema_fast": 47206.23,
-      "ema_slow": 46754.03,
-      "ema_50": 46272.22,
-      "rsi_14": 67.68,
-      "atr_14": 725.93,
-      "ema_spread_pct": 0.967
+      "ema_fast": 47043.73,
+      "ema_slow": 46902.75,
+      "ema_50": 46475.69,
+      "rsi_14": 32.09,
+      "atr_14": 421.93,
+      "ema_spread_pct": 0.301
     },
-    "reason": "Bullish EMA(9/21/50) alignment with healthy RSI 67.68"
+    "reason": "Neutral consolidation — awaiting high-conviction setup"
   },
   "risk_limits": {
     "hard_max_leverage": 5,
@@ -89,7 +89,7 @@
       "tp_price": 49650.26,
       "leverage": 2,
       "opened_at_kst": "2026-12-23T16:02:06+09:00",
-      "age_cycles": 0
+      "age_cycles": 1
     }
   },
   "policy": {
