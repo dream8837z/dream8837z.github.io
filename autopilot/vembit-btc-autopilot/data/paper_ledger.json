@@ -1,5 +1,13 @@
 {
-  "open": null,
+  "open": {
+    "side": "long",
+    "entry_price": 47327.29,
+    "sl_price": 45875.44,
+    "tp_price": 49650.26,
+    "leverage": 2,
+    "opened_at_kst": "2026-12-23T16:02:06+09:00",
+    "age_cycles": 0
+  },
   "closed": [
     {
       "side": "long",

@@ -1,11 +1,11 @@
 {
   "platform": "Vembit",
   "symbol": "BTCUSD",
-  "updated_at_utc": "2026-12-23T00:19:52+00:00",
-  "updated_at_kst": "2026-12-23T09:19:52+09:00",
+  "updated_at_utc": "2026-12-23T07:02:06+00:00",
+  "updated_at_kst": "2026-12-23T16:02:06+09:00",
   "live_enabled_flag": false,
-  "execution_mode": "HOLD",
-  "execution_reason": "Counter-trend overbought RSI (68.01) blocked by EMA trend filter",
+  "execution_mode": "PAPER_FALLBACK",
+  "execution_reason": "VEMBIT_LIVE_ENABLED is false — running paper learning mode",
   "live_order_result": null,
   "account": {
     "cash": 3.53,
@@ -22,18 +22,11 @@
     ]
   },
   "ticker": {
-    "price": 47775.2,
-    "change24h": 6.241929038471759,
+    "price": 47323.52,
+    "change24h": 5.643374318068263,
     "high24h": 49588.0,
-    "low24h": 44640.09,
+    "low24h": 44729.86,
     "recent_closes": [
-      45085.88,
-      45474.31,
-      45861.88,
-      45623.16,
-      44812.27,
-      44858.66,
-      44959.38,
       45533.89,
       45377.22,
       45612.01,
@@ -50,26 +43,33 @@
       48030.33,
       48754.54,
       48033.77,
-      47782.19
+      47497.25,
+      47236.54,
+      47470.53,
+      47043.86,
+      47238.07,
+      47112.09,
+      47276.57,
+      47327.29
     ]
   },
   "signal": {
-    "action": "hold",
-    "confidence": 0.45,
-    "entry_price": 47782.19,
-    "sl_price": null,
-    "tp_price": null,
+    "action": "long",
+    "confidence": 0.657,
+    "entry_price": 47327.29,
+    "sl_price": 45875.44,
+    "tp_price": 49650.26,
     "rr_ratio": 1.6,
     "regime": "TREND_UP",
     "indicators": {
-      "ema_fast": 47109.28,
-      "ema_slow": 46315.18,
-      "ema_50": 45950.33,
-      "rsi_14": 68.01,
-      "atr_14": 666.54,
-      "ema_spread_pct": 1.715
+      "ema_fast": 47206.23,
+      "ema_slow": 46754.03,
+      "ema_50": 46272.22,
+      "rsi_14": 67.68,
+      "atr_14": 725.93,
+      "ema_spread_pct": 0.967
     },
-    "reason": "Counter-trend overbought RSI (68.01) blocked by EMA trend filter"
+    "reason": "Bullish EMA(9/21/50) alignment with healthy RSI 67.68"
   },
   "risk_limits": {
     "hard_max_leverage": 5,
@@ -82,7 +82,15 @@
     "wins": 0,
     "losses": 1,
     "total_pnl_pct": -2.93,
-    "open_paper": null
+    "open_paper": {
+      "side": "long",
+      "entry_price": 47327.29,
+      "sl_price": 45875.44,
+      "tp_price": 49650.26,
+      "leverage": 2,
+      "opened_at_kst": "2026-12-23T16:02:06+09:00",
+      "age_cycles": 0
+    }
   },
   "policy": {
     "policy_version": 2,
