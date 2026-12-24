@@ -1,8 +1,8 @@
 {
   "platform": "Vembit",
   "symbol": "BTCUSD",
-  "updated_at_utc": "2026-12-23T20:33:06+00:00",
-  "updated_at_kst": "2026-12-24T05:33:06+09:00",
+  "updated_at_utc": "2026-12-24T01:19:02+00:00",
+  "updated_at_kst": "2026-12-24T10:19:02+09:00",
   "live_enabled_flag": false,
   "execution_mode": "HOLD",
   "execution_reason": "Confidence 0.59 below min_confidence 0.65",
@@ -22,16 +22,11 @@
     ]
   },
   "ticker": {
-    "price": 47223.43451,
-    "change24h": 1.7395168952443627,
-    "high24h": 49588.0,
+    "price": 47177.61397,
+    "change24h": -0.5418320539234708,
+    "high24h": 47610.0,
     "low24h": 46132.61,
     "recent_closes": [
-      48030.33,
-      48754.54,
-      48033.77,
-      47497.25,
-      47236.54,
       47470.53,
       47043.86,
       47238.07,
@@ -50,26 +45,31 @@
       46950.16,
       46910.55,
       47088.19,
-      47223.42
+      47199.02,
+      46967.77,
+      47067.0,
+      47066.75,
+      47024.41,
+      47177.61
     ]
   },
   "signal": {
     "action": "long",
-    "confidence": 0.594,
-    "entry_price": 47223.42,
-    "sl_price": 46484.99,
-    "tp_price": 48404.91,
+    "confidence": 0.593,
+    "entry_price": 47177.61,
+    "sl_price": 46388.57,
+    "tp_price": 48440.08,
     "rr_ratio": 1.6,
     "regime": "TREND_UP",
     "indicators": {
-      "ema_fast": 47013.42,
-      "ema_slow": 46930.08,
-      "ema_50": 46569.59,
-      "rsi_14": 48.57,
-      "atr_14": 369.21,
-      "ema_spread_pct": 0.178
+      "ema_fast": 47055.0,
+      "ema_slow": 46981.09,
+      "ema_50": 46664.11,
+      "rsi_14": 48.51,
+      "atr_14": 394.52,
+      "ema_spread_pct": 0.157
     },
-    "reason": "Bullish EMA(9/21/50) alignment with healthy RSI 48.57"
+    "reason": "Bullish EMA(9/21/50) alignment with healthy RSI 48.51"
   },
   "risk_limits": {
     "hard_max_leverage": 5,
@@ -89,7 +89,7 @@
       "tp_price": 49650.26,
       "leverage": 2,
       "opened_at_kst": "2026-12-23T16:02:06+09:00",
-      "age_cycles": 2
+      "age_cycles": 3
     }
   },
   "policy": {
