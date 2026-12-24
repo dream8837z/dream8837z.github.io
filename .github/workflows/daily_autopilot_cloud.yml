@@ -202,7 +202,6 @@ jobs:
         with:
           name: shortform-agency-daily-deliverables
           path: |
-            autopilot/shortform-agency-autopilot/output/**/*.mp4
             autopilot/shortform-agency-autopilot/output/**/*.png
             autopilot/shortform-agency-autopilot/output/**/*.jpg
             autopilot/shortform-agency-autopilot/output/**/*.webp
@@ -210,7 +209,7 @@ jobs:
             autopilot/shortform-agency-autopilot/output/**/*.md
             autopilot/shortform-agency-autopilot/output/**/*.json
           if-no-files-found: ignore
-          retention-days: 14
+          retention-days: 3
 
       - name: Alert issue (workflow failed)
         if: always() && (failure() || steps.promo.outcome == 'failure' || steps.yt.outcome == 'failure')

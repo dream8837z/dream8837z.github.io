@@ -18,6 +18,7 @@ permissions:
   pages: write
   id-token: write
   deployments: read
+  actions: write
 
 concurrency:
   group: pages
@@ -61,7 +62,18 @@ jobs:
         if: steps.decide.outputs.deploy == 'true'
         with:
           path: _site
-          retention-days: 7
+          retention-days: 1
       - id: deployment
         if: steps.decide.outputs.deploy == 'true'
         uses: actions/deploy-pages@v5
+
+      - name: Delete older github-pages artifacts (keep latest only)
+        if: steps.decide.outputs.deploy == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/${{ github.repository }}/actions/artifacts?per_page=100" --paginate \
+            --jq '.artifacts[] | select(.name=="github-pages") | .id' | tail -n +2 \
+          | while read -r id; do
+              [ -n "$id" ] && gh api -X DELETE "repos/${{ github.repository }}/actions/artifacts/$id" || true
+            done
