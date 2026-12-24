@@ -1,11 +1,11 @@
 {
   "platform": "Vembit",
   "symbol": "BTCUSD",
-  "updated_at_utc": "2026-12-24T08:39:55+00:00",
-  "updated_at_kst": "2026-12-24T17:39:55+09:00",
+  "updated_at_utc": "2026-12-24T16:19:41+00:00",
+  "updated_at_kst": "2026-12-25T01:19:41+09:00",
   "live_enabled_flag": false,
   "execution_mode": "HOLD",
-  "execution_reason": "Counter-trend overbought RSI (80.27) blocked by EMA trend filter",
+  "execution_reason": "Counter-trend overbought RSI (95.01) blocked by EMA trend filter",
   "live_order_result": null,
   "account": {
     "cash": 3.53,
@@ -22,19 +22,11 @@
     ]
   },
   "ticker": {
-    "price": 48134.91102,
-    "change24h": 1.8797489099259415,
-    "high24h": 48282.4,
-    "low24h": 46132.61,
+    "price": 49875.83191,
+    "change24h": 6.66163091734957,
+    "high24h": 49964.84,
+    "low24h": 46734.46,
     "recent_closes": [
-      47169.53,
-      47211.62,
-      47233.43,
-      47246.11,
-      46887.55,
-      46594.99,
-      46677.58,
-      46753.48,
       46950.16,
       46910.55,
       47088.19,
@@ -50,26 +42,34 @@
       47743.85,
       47624.14,
       47820.59,
-      48134.77
+      48087.83,
+      48248.31,
+      48223.1,
+      48318.56,
+      48504.61,
+      48579.28,
+      49052.56,
+      49370.39,
+      49883.62
     ]
   },
   "signal": {
     "action": "hold",
     "confidence": 0.45,
-    "entry_price": 48134.77,
+    "entry_price": 49883.62,
     "sl_price": null,
     "tp_price": null,
     "rr_ratio": 1.6,
     "regime": "TREND_UP",
     "indicators": {
-      "ema_fast": 47559.4,
-      "ema_slow": 47286.52,
-      "ema_50": 46874.27,
-      "rsi_14": 80.27,
-      "atr_14": 334.23,
-      "ema_spread_pct": 0.577
+      "ema_fast": 48798.87,
+      "ema_slow": 48140.74,
+      "ema_50": 47417.5,
+      "rsi_14": 95.01,
+      "atr_14": 464.62,
+      "ema_spread_pct": 1.367
     },
-    "reason": "Counter-trend overbought RSI (80.27) blocked by EMA trend filter"
+    "reason": "Counter-trend overbought RSI (95.01) blocked by EMA trend filter"
   },
   "risk_limits": {
     "hard_max_leverage": 5,
@@ -79,23 +79,15 @@
     "sl_tp_mandatory": true
   },
   "paper_stats": {
-    "wins": 0,
+    "wins": 1,
     "losses": 1,
-    "total_pnl_pct": -2.93,
-    "open_paper": {
-      "side": "long",
-      "entry_price": 47327.29,
-      "sl_price": 45875.44,
-      "tp_price": 49650.26,
-      "leverage": 2,
-      "opened_at_kst": "2026-12-23T16:02:06+09:00",
-      "age_cycles": 4
-    }
+    "total_pnl_pct": 6.59,
+    "open_paper": null
   },
   "policy": {
-    "policy_version": 2,
-    "generation": 1,
-    "updated_at_kst": "2026-12-20T16:53:40+09:00",
+    "policy_version": 3,
+    "generation": 2,
+    "updated_at_kst": "2026-12-25T01:19:41+09:00",
     "ema_fast": 9,
     "ema_slow": 21,
     "rsi_low": 32.0,
@@ -105,6 +97,6 @@
     "min_confidence": 0.65,
     "leverage": 2,
     "margin_usd": 10.0,
-    "last_rationale": "초기/안정 구간(승률 0.0%, 표본 1건) — 안전 가드레일(2x, R:R 1.6) 유지"
+    "last_rationale": "초기/안정 구간(승률 50.0%, 표본 2건) — 안전 가드레일(2x, R:R 1.6) 유지"
   }
 }
