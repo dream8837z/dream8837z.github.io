@@ -1,7 +1,7 @@
 {
   "owner": "dream8837z",
-  "collected_at_utc": "2026-12-25T05:53:35+00:00",
-  "collected_at_kst": "2026-12-25T14:53:35+09:00",
+  "collected_at_utc": "2026-12-25T13:38:43+00:00",
+  "collected_at_kst": "2026-12-25T22:38:43+09:00",
   "api_mode": "live",
   "total_repos": 7,
   "filtered_out_static_count": 9,
@@ -20,19 +20,19 @@
       "full_name": "dream8837z/dream8837z.github.io",
       "private": false,
       "default_branch": "main",
-      "pushed_at": "2026-12-25T03:20:24Z",
+      "pushed_at": "2026-12-25T10:10:55Z",
       "html_url": "https://github.com/dream8837z/dream8837z.github.io",
       "description": "Unified 713+ page hub of free finance calculators, B2B Micro-SaaS web apps, and client-side developer & AI utilities.",
       "health": "HEALTHY",
       "pass_rate_recent_pct": 75.0,
       "latest_run": {
-        "id": 51735179205,
+        "id": 51793647534,
         "name": "MLOps Fleet Telemetry, Self-Evolution & HQ Deploy (Every 6h)",
         "status": "in_progress",
         "conclusion": "",
         "event": "schedule",
-        "created_at": "2026-12-25T05:53:24Z",
-        "html_url": "https://github.com/dream8837z/dream8837z.github.io/actions/runs/51735179205",
+        "created_at": "2026-12-25T13:38:35Z",
+        "html_url": "https://github.com/dream8837z/dream8837z.github.io/actions/runs/51793647534",
         "jobs": [
           {
             "name": "evolve-and-deploy-hq",
@@ -45,13 +45,13 @@
       },
       "recent_runs": [
         {
-          "id": 51735179205,
+          "id": 51793647534,
           "name": "MLOps Fleet Telemetry, Self-Evolution & HQ Deploy (Every 6h)",
           "status": "in_progress",
           "conclusion": "",
           "event": "schedule",
-          "created_at": "2026-12-25T05:53:24Z",
-          "html_url": "https://github.com/dream8837z/dream8837z.github.io/actions/runs/51735179205",
+          "created_at": "2026-12-25T13:38:35Z",
+          "html_url": "https://github.com/dream8837z/dream8837z.github.io/actions/runs/51793647534",
           "jobs": [
             {
               "name": "evolve-and-deploy-hq",
@@ -63,103 +63,103 @@
           ]
         },
         {
-          "id": 51716151318,
-          "name": "Pages Artifact Deploy (allowlist only)",
-          "status": "completed",
-          "conclusion": "skipped",
-          "event": "workflow_run",
-          "created_at": "2026-12-25T03:20:31Z",
-          "html_url": "https://github.com/dream8837z/dream8837z.github.io/actions/runs/51716151318",
-          "jobs": [
-            {
-              "name": "deploy",
-              "status": "completed",
-              "conclusion": "skipped",
-              "duration_sec": 0,
-              "failed_step": ""
-            }
-          ]
-        },
-        {
-          "id": 51716137064,
+          "id": 51768359110,
           "name": "pages build and deployment",
           "status": "completed",
           "conclusion": "success",
           "event": "dynamic",
-          "created_at": "2026-12-25T03:20:25Z",
-          "html_url": "https://github.com/dream8837z/dream8837z.github.io/actions/runs/51716137064",
+          "created_at": "2026-12-25T10:10:57Z",
+          "html_url": "https://github.com/dream8837z/dream8837z.github.io/actions/runs/51768359110",
           "jobs": [
             {
               "name": "build",
               "status": "completed",
               "conclusion": "success",
-              "duration_sec": 8,
-              "failed_step": ""
-            },
-            {
-              "name": "deploy",
-              "status": "completed",
-              "conclusion": "success",
-              "duration_sec": 9,
+              "duration_sec": 7,
               "failed_step": ""
             },
             {
               "name": "report-build-status",
               "status": "completed",
               "conclusion": "success",
-              "duration_sec": 5,
+              "duration_sec": 3,
+              "failed_step": ""
+            },
+            {
+              "name": "deploy",
+              "status": "completed",
+              "conclusion": "success",
+              "duration_sec": 10,
               "failed_step": ""
             }
           ]
         },
         {
-          "id": 51716079718,
-          "name": "Expert Policy Evolution (twice daily)",
-          "status": "completed",
-          "conclusion": "success",
-          "event": "schedule",
-          "created_at": "2026-12-25T03:20:01Z",
-          "html_url": "https://github.com/dream8837z/dream8837z.github.io/actions/runs/51716079718",
-          "jobs": []
-        },
-        {
-          "id": 51708737316,
-          "name": "pages build and deployment",
-          "status": "completed",
-          "conclusion": "success",
-          "event": "dynamic",
-          "created_at": "2026-12-25T02:22:13Z",
-          "html_url": "https://github.com/dream8837z/dream8837z.github.io/actions/runs/51708737316",
-          "jobs": []
-        },
-        {
-          "id": 51708699614,
+          "id": 51768327132,
           "name": "Vembit BTCUSD Live Autopilot & Bounded MLOps (Hourly)",
           "status": "completed",
           "conclusion": "success",
           "event": "schedule",
-          "created_at": "2026-12-25T02:21:56Z",
-          "html_url": "https://github.com/dream8837z/dream8837z.github.io/actions/runs/51708699614",
+          "created_at": "2026-12-25T10:10:42Z",
+          "html_url": "https://github.com/dream8837z/dream8837z.github.io/actions/runs/51768327132",
+          "jobs": [
+            {
+              "name": "trade-and-evolve",
+              "status": "completed",
+              "conclusion": "success",
+              "duration_sec": 9,
+              "failed_step": ""
+            }
+          ]
+        },
+        {
+          "id": 51761147942,
+          "name": "AdSense Approval Guardian (12h Fleet Sentinel)",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "schedule",
+          "created_at": "2026-12-25T09:13:42Z",
+          "html_url": "https://github.com/dream8837z/dream8837z.github.io/actions/runs/51761147942",
           "jobs": []
         },
         {
-          "id": 51681187283,
+          "id": 51736601131,
+          "name": "Pages Artifact Deploy (allowlist only)",
+          "status": "completed",
+          "conclusion": "skipped",
+          "event": "workflow_run",
+          "created_at": "2026-12-25T06:04:49Z",
+          "html_url": "https://github.com/dream8837z/dream8837z.github.io/actions/runs/51736601131",
+          "jobs": []
+        },
+        {
+          "id": 51735775009,
+          "name": "Daily Cloud Autopilot and Promo",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "schedule",
+          "created_at": "2026-12-25T05:58:19Z",
+          "html_url": "https://github.com/dream8837z/dream8837z.github.io/actions/runs/51735775009",
+          "jobs": []
+        },
+        {
+          "id": 51735220826,
           "name": "pages build and deployment",
           "status": "completed",
           "conclusion": "success",
           "event": "dynamic",
-          "created_at": "2026-12-24T22:49:15Z",
-          "html_url": "https://github.com/dream8837z/dream8837z.github.io/actions/runs/51681187283",
+          "created_at": "2026-12-25T05:53:45Z",
+          "html_url": "https://github.com/dream8837z/dream8837z.github.io/actions/runs/51735220826",
           "jobs": []
         },
         {
-          "id": 51681148255,
+          "id": 51735179205,
           "name": "MLOps Fleet Telemetry, Self-Evolution & HQ Deploy (Every 6h)",
           "status": "completed",
           "conclusion": "success",
           "event": "schedule",
-          "created_at": "2026-12-24T22:48:57Z",
-          "html_url": "https://github.com/dream8837z/dream8837z.github.io/actions/runs/51681148255",
+          "created_at": "2026-12-25T05:53:24Z",
+          "html_url": "https://github.com/dream8837z/dream8837z.github.io/actions/runs/51735179205",
           "jobs": []
         }
       ],
@@ -952,9 +952,9 @@
       ],
       "status_code": 200,
       "ok": true,
-      "latency_ms": 202,
+      "latency_ms": 122,
       "error": "",
-      "checked_at_kst": "2026-12-25T14:53:40+09:00"
+      "checked_at_kst": "2026-12-25T22:38:50+09:00"
     },
     {
       "name": "핀툴랩 505종 공공API 계산기",
@@ -967,9 +967,9 @@
       ],
       "status_code": 200,
       "ok": true,
-      "latency_ms": 132,
+      "latency_ms": 145,
       "error": "",
-      "checked_at_kst": "2026-12-25T14:53:40+09:00"
+      "checked_at_kst": "2026-12-25T22:38:50+09:00"
     },
     {
       "name": "ToolForge Pro 95종 DevTools",
@@ -981,9 +981,9 @@
       ],
       "status_code": 200,
       "ok": true,
-      "latency_ms": 115,
+      "latency_ms": 145,
       "error": "",
-      "checked_at_kst": "2026-12-25T14:53:40+09:00"
+      "checked_at_kst": "2026-12-25T22:38:50+09:00"
     },
     {
       "name": "WealthStack Studio 113종 (EN)",
@@ -995,9 +995,9 @@
       ],
       "status_code": 200,
       "ok": true,
-      "latency_ms": 136,
+      "latency_ms": 132,
       "error": "",
-      "checked_at_kst": "2026-12-25T14:53:40+09:00"
+      "checked_at_kst": "2026-12-25T22:38:50+09:00"
     },
     {
       "name": "B2B 숏폼 무인 에이전시",
@@ -1009,9 +1009,9 @@
       ],
       "status_code": 200,
       "ok": true,
-      "latency_ms": 163,
+      "latency_ms": 109,
       "error": "",
-      "checked_at_kst": "2026-12-25T14:53:40+09:00"
+      "checked_at_kst": "2026-12-25T22:38:51+09:00"
     },
     {
       "name": "무소음 복리 스튜디오",
@@ -1022,9 +1022,9 @@
       ],
       "status_code": 200,
       "ok": true,
-      "latency_ms": 196,
+      "latency_ms": 205,
       "error": "",
-      "checked_at_kst": "2026-12-25T14:53:40+09:00"
+      "checked_at_kst": "2026-12-25T22:38:51+09:00"
     },
     {
       "name": "KAIRA 88일 리추얼 OS",
@@ -1036,9 +1036,9 @@
       ],
       "status_code": 200,
       "ok": true,
-      "latency_ms": 284,
+      "latency_ms": 370,
       "error": "",
-      "checked_at_kst": "2026-12-25T14:53:40+09:00"
+      "checked_at_kst": "2026-12-25T22:38:51+09:00"
     },
     {
       "name": "할렐루야 찬양대 라이브 앱",
@@ -1049,9 +1049,9 @@
       ],
       "status_code": 0,
       "ok": false,
-      "latency_ms": 86,
+      "latency_ms": 148,
       "error": "<urlopen error [Errno -2] Name or service not known>",
-      "checked_at_kst": "2026-12-25T14:53:40+09:00"
+      "checked_at_kst": "2026-12-25T22:38:51+09:00"
     },
     {
       "name": "QUANT AUTOBOT v8.0 (Upbit · Binance)",
@@ -1064,9 +1064,9 @@
       ],
       "status_code": 200,
       "ok": true,
-      "latency_ms": 607,
+      "latency_ms": 601,
       "error": "",
-      "checked_at_kst": "2026-12-25T14:53:41+09:00"
+      "checked_at_kst": "2026-12-25T22:38:51+09:00"
     }
   ],
   "diagnostics": [
@@ -1078,7 +1078,7 @@
       "failed_step": "—",
       "root_cause": "최근 모든 워크플로우 및 배포 파이프라인 정상 통과",
       "remediation": "자동 스케줄 유지",
-      "actions_url": "https://github.com/dream8837z/dream8837z.github.io/actions/runs/51735179205"
+      "actions_url": "https://github.com/dream8837z/dream8837z.github.io/actions/runs/51793647534"
     },
     {
       "repo": "devtool-ai-utility-autopilot",
@@ -1223,11 +1223,11 @@
     "vembit_btc": {
       "platform": "Vembit",
       "symbol": "BTCUSD",
-      "updated_at_utc": "2026-12-25T02:22:09+00:00",
-      "updated_at_kst": "2026-12-25T11:22:09+09:00",
+      "updated_at_utc": "2026-12-25T10:10:53+00:00",
+      "updated_at_kst": "2026-12-25T19:10:53+09:00",
       "live_enabled_flag": false,
-      "execution_mode": "PAPER_FALLBACK",
-      "execution_reason": "VEMBIT_LIVE_ENABLED is false — running paper learning mode",
+      "execution_mode": "HOLD",
+      "execution_reason": "Counter-trend overbought RSI (89.37) blocked by EMA trend filter",
       "live_order_result": null,
       "account": {
         "cash": 3.53,
@@ -1244,19 +1244,11 @@
         ]
       },
       "ticker": {
-        "price": 49461.76195,
-        "change24h": 4.847090967827548,
-        "high24h": 49964.84,
-        "low24h": 47000.47,
+        "price": 50344.06595,
+        "change24h": 4.35759541294825,
+        "high24h": 50567.55,
+        "low24h": 48080.84,
         "recent_closes": [
-          47166.39,
-          47199.45,
-          47743.85,
-          47624.14,
-          47820.59,
-          48087.83,
-          48248.31,
-          48223.1,
           48318.56,
           48504.61,
           48579.28,
@@ -1272,26 +1264,34 @@
           49211.88,
           49342.25,
           49554.56,
-          49459.51
+          49371.67,
+          49372.75,
+          49351.37,
+          49696.13,
+          49741.92,
+          49836.88,
+          50065.81,
+          50374.99,
+          50342.96
         ]
       },
       "signal": {
-        "action": "long",
-        "confidence": 0.65,
-        "entry_price": 49459.51,
-        "sl_price": 48347.73,
-        "tp_price": 51238.37,
+        "action": "hold",
+        "confidence": 0.45,
+        "entry_price": 50342.96,
+        "sl_price": null,
+        "tp_price": null,
         "rr_ratio": 1.6,
         "regime": "TREND_UP",
         "indicators": {
-          "ema_fast": 49159.2,
-          "ema_slow": 48734.18,
-          "ema_50": 47952.52,
-          "rsi_14": 61.92,
-          "atr_14": 555.89,
-          "ema_spread_pct": 0.872
+          "ema_fast": 49874.93,
+          "ema_slow": 49366.01,
+          "ema_50": 48472.49,
+          "rsi_14": 89.37,
+          "atr_14": 424.5,
+          "ema_spread_pct": 1.031
         },
-        "reason": "Bullish EMA(9/21/50) alignment with healthy RSI 61.92"
+        "reason": "Counter-trend overbought RSI (89.37) blocked by EMA trend filter"
       },
       "risk_limits": {
         "hard_max_leverage": 5,
@@ -1311,7 +1311,7 @@
           "tp_price": 51238.37,
           "leverage": 2,
           "opened_at_kst": "2026-12-25T11:22:09+09:00",
-          "age_cycles": 0
+          "age_cycles": 1
         }
       },
       "policy": {
