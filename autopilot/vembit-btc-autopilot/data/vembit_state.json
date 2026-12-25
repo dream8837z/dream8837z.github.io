@@ -1,11 +1,11 @@
 {
   "platform": "Vembit",
   "symbol": "BTCUSD",
-  "updated_at_utc": "2026-12-25T10:10:53+00:00",
-  "updated_at_kst": "2026-12-25T19:10:53+09:00",
+  "updated_at_utc": "2026-12-25T17:36:49+00:00",
+  "updated_at_kst": "2026-12-26T02:36:49+09:00",
   "live_enabled_flag": false,
   "execution_mode": "HOLD",
-  "execution_reason": "Counter-trend overbought RSI (89.37) blocked by EMA trend filter",
+  "execution_reason": "Confidence 0.60 below min_confidence 0.65",
   "live_order_result": null,
   "account": {
     "cash": 3.53,
@@ -22,18 +22,11 @@
     ]
   },
   "ticker": {
-    "price": 50344.06595,
-    "change24h": 4.35759541294825,
-    "high24h": 50567.55,
-    "low24h": 48080.84,
+    "price": 49402.04995,
+    "change24h": -0.6739616335922033,
+    "high24h": 50704.68,
+    "low24h": 48201.01,
     "recent_closes": [
-      48318.56,
-      48504.61,
-      48579.28,
-      49052.56,
-      49370.39,
-      49793.51,
-      49601.4,
       48692.97,
       48363.15,
       48593.34,
@@ -50,26 +43,33 @@
       49836.88,
       50065.81,
       50374.99,
-      50342.96
+      50420.31,
+      50342.85,
+      50275.17,
+      49769.67,
+      49479.99,
+      49462.77,
+      49538.29,
+      49402.49
     ]
   },
   "signal": {
-    "action": "hold",
-    "confidence": 0.45,
-    "entry_price": 50342.96,
-    "sl_price": null,
-    "tp_price": null,
+    "action": "long",
+    "confidence": 0.604,
+    "entry_price": 49402.49,
+    "sl_price": 48496.8,
+    "tp_price": 50851.59,
     "rr_ratio": 1.6,
     "regime": "TREND_UP",
     "indicators": {
-      "ema_fast": 49874.93,
-      "ema_slow": 49366.01,
-      "ema_50": 48472.49,
-      "rsi_14": 89.37,
-      "atr_14": 424.5,
-      "ema_spread_pct": 1.031
+      "ema_fast": 49678.76,
+      "ema_slow": 49528.69,
+      "ema_50": 48767.76,
+      "rsi_14": 50.66,
+      "atr_14": 452.84,
+      "ema_spread_pct": 0.303
     },
-    "reason": "Counter-trend overbought RSI (89.37) blocked by EMA trend filter"
+    "reason": "Bullish EMA(9/21/50) alignment with healthy RSI 50.66"
   },
   "risk_limits": {
     "hard_max_leverage": 5,
@@ -89,7 +89,7 @@
       "tp_price": 51238.37,
       "leverage": 2,
       "opened_at_kst": "2026-12-25T11:22:09+09:00",
-      "age_cycles": 1
+      "age_cycles": 2
     }
   },
   "policy": {
