@@ -1,11 +1,11 @@
 {
   "platform": "Vembit",
   "symbol": "BTCUSD",
-  "updated_at_utc": "2026-12-25T22:43:07+00:00",
-  "updated_at_kst": "2026-12-26T07:43:07+09:00",
+  "updated_at_utc": "2026-12-26T02:52:21+00:00",
+  "updated_at_kst": "2026-12-26T11:52:21+09:00",
   "live_enabled_flag": false,
   "execution_mode": "HOLD",
-  "execution_reason": "Confidence 0.60 below min_confidence 0.65",
+  "execution_reason": "Neutral consolidation — awaiting high-conviction setup",
   "live_order_result": null,
   "account": {
     "cash": 3.53,
@@ -22,15 +22,11 @@
     ]
   },
   "ticker": {
-    "price": 49870.02673,
-    "change24h": 1.7950304578651068,
+    "price": 49599.9006,
+    "change24h": 0.41473921268208297,
     "high24h": 50704.68,
-    "low24h": 48844.04,
+    "low24h": 49126.0,
     "recent_closes": [
-      49211.88,
-      49342.25,
-      49554.56,
-      49371.67,
       49372.75,
       49351.37,
       49696.13,
@@ -50,26 +46,30 @@
       49458.78,
       49399.89,
       49821.94,
-      49867.14
+      49940.09,
+      49908.24,
+      49913.88,
+      50014.09,
+      49598.99
     ]
   },
   "signal": {
-    "action": "long",
-    "confidence": 0.596,
-    "entry_price": 49867.14,
-    "sl_price": 49011.98,
-    "tp_price": 51235.39,
+    "action": "hold",
+    "confidence": 0.45,
+    "entry_price": 49598.99,
+    "sl_price": null,
+    "tp_price": null,
     "rr_ratio": 1.6,
     "regime": "TREND_UP",
     "indicators": {
-      "ema_fast": 49665.54,
-      "ema_slow": 49566.73,
-      "ema_50": 48916.99,
-      "rsi_14": 45.43,
-      "atr_14": 427.58,
-      "ema_spread_pct": 0.199
+      "ema_fast": 49770.61,
+      "ema_slow": 49660.54,
+      "ema_50": 49062.01,
+      "rsi_14": 35.3,
+      "atr_14": 416.44,
+      "ema_spread_pct": 0.222
     },
-    "reason": "Bullish EMA(9/21/50) alignment with healthy RSI 45.43"
+    "reason": "Neutral consolidation — awaiting high-conviction setup"
   },
   "risk_limits": {
     "hard_max_leverage": 5,
@@ -89,7 +89,7 @@
       "tp_price": 51238.37,
       "leverage": 2,
       "opened_at_kst": "2026-12-25T11:22:09+09:00",
-      "age_cycles": 3
+      "age_cycles": 4
     }
   },
   "policy": {
