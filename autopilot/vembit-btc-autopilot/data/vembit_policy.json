@@ -1,7 +1,7 @@
 {
-  "policy_version": 3,
-  "generation": 2,
-  "updated_at_kst": "2026-12-25T01:19:41+09:00",
+  "policy_version": 4,
+  "generation": 3,
+  "updated_at_kst": "2026-12-28T08:39:56+09:00",
   "ema_fast": 9,
   "ema_slow": 21,
   "rsi_low": 32.0,
@@ -11,5 +11,5 @@
   "min_confidence": 0.65,
   "leverage": 2,
   "margin_usd": 10.0,
-  "last_rationale": "초기/안정 구간(승률 50.0%, 표본 2건) — 안전 가드레일(2x, R:R 1.6) 유지"
+  "last_rationale": "초기/안정 구간(승률 33.3%, 표본 3건) — 안전 가드레일(2x, R:R 1.6) 유지"
 }
