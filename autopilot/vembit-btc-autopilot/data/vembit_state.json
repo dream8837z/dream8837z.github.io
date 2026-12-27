@@ -1,11 +1,11 @@
 {
   "platform": "Vembit",
   "symbol": "BTCUSD",
-  "updated_at_utc": "2026-12-27T14:23:17+00:00",
-  "updated_at_kst": "2026-12-27T23:23:17+09:00",
+  "updated_at_utc": "2026-12-27T19:35:21+00:00",
+  "updated_at_kst": "2026-12-28T04:35:21+09:00",
   "live_enabled_flag": false,
   "execution_mode": "HOLD",
-  "execution_reason": "Confidence 0.60 below min_confidence 0.65",
+  "execution_reason": "Counter-trend overbought RSI (71.04) blocked by EMA trend filter",
   "live_order_result": null,
   "account": {
     "cash": 3.53,
@@ -22,16 +22,11 @@
     ]
   },
   "ticker": {
-    "price": 49757.46113,
-    "change24h": 0.7950598379661049,
-    "high24h": 50228.04,
+    "price": 50143.68869,
+    "change24h": 1.3842946171811372,
+    "high24h": 50419.29,
     "low24h": 48966.67,
     "recent_closes": [
-      49379.53,
-      49364.5,
-      49392.82,
-      49632.32,
-      49505.9,
       49445.82,
       49226.15,
       49262.72,
@@ -50,26 +45,31 @@
       50018.58,
       49798.47,
       49596.87,
-      49742.94
+      49845.94,
+      49938.65,
+      49894.36,
+      50177.93,
+      50199.41,
+      50143.53
     ]
   },
   "signal": {
-    "action": "long",
-    "confidence": 0.6,
-    "entry_price": 49742.94,
-    "sl_price": 49120.51,
-    "tp_price": 50738.82,
+    "action": "hold",
+    "confidence": 0.45,
+    "entry_price": 50143.53,
+    "sl_price": null,
+    "tp_price": null,
     "rr_ratio": 1.6,
     "regime": "TREND_UP",
     "indicators": {
-      "ema_fast": 49673.95,
-      "ema_slow": 49550.4,
-      "ema_50": 49377.61,
-      "rsi_14": 63.58,
-      "atr_14": 311.22,
-      "ema_spread_pct": 0.249
+      "ema_fast": 49967.45,
+      "ema_slow": 49758.47,
+      "ema_50": 49499.8,
+      "rsi_14": 71.04,
+      "atr_14": 341.33,
+      "ema_spread_pct": 0.42
     },
-    "reason": "Bullish EMA(9/21/50) alignment with healthy RSI 63.58"
+    "reason": "Counter-trend overbought RSI (71.04) blocked by EMA trend filter"
   },
   "risk_limits": {
     "hard_max_leverage": 5,
@@ -89,7 +89,7 @@
       "tp_price": 51238.37,
       "leverage": 2,
       "opened_at_kst": "2026-12-25T11:22:09+09:00",
-      "age_cycles": 10
+      "age_cycles": 11
     }
   },
   "policy": {
