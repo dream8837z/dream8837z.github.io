@@ -1,0 +1,68 @@
+name: Prune github-pages Artifacts (hourly)
+
+# Pages is on the legacy branch deploy (build_type=legacy), so the dynamic
+# pages-build-deployment workflow creates a fresh ~25MB "github-pages"
+# artifact on every push to main. The keep-latest step in
+# pages_artifact_deploy.yml never runs while PAGES_ARTIFACT_ENABLED is not
+# "true" (that workflow is skipped), so those artifacts piled up inside
+# their 1-day retention and filled the account-wide Actions storage quota.
+# This pruner keeps the newest github-pages artifact and deletes the rest
+# once they are at least an hour old, so an in-flight deployment is never
+# touched. It uploads nothing and does not affect the deploy itself.
+on:
+  schedule:
+    - cron: "23 * * * *"
+  workflow_dispatch:
+
+permissions:
+  actions: write
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  prune:
+    if: vars.AUTOPILOT_PAUSED != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Delete older github-pages artifacts (keep latest)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          cutoff="$(date -u -d '1 hour ago' +%FT%TZ)"
+          list="$(gh api "repos/$REPO/actions/artifacts?per_page=100" --paginate \
+            --jq '[.artifacts[] | select(.name == "github-pages" and (.expired | not))]
+                  | sort_by(.created_at) | reverse
+                  | .[] | [.id, .created_at, .size_in_bytes] | @tsv')"
+          if [ -z "$list" ]; then
+            echo "prune: no github-pages artifacts" | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          kept=0; deleted=0; freed=0; failed=0; first=1
+          while IFS=$'\t' read -r id created size; do
+            [ -n "$id" ] || continue
+            if [ "$first" = "1" ]; then
+              first=0; kept=$((kept + 1))
+              echo "keep latest $id ($created, $size bytes)"
+              continue
+            fi
+            if [[ "$created" > "$cutoff" ]]; then
+              kept=$((kept + 1))
+              echo "keep recent $id ($created, under 1h old)"
+              continue
+            fi
+            if gh api -X DELETE "repos/$REPO/actions/artifacts/$id" > /dev/null; then
+              deleted=$((deleted + 1)); freed=$((freed + size))
+              echo "deleted $id ($created, $size bytes)"
+            else
+              failed=$((failed + 1))
+              echo "::warning title=prune_pages_artifacts::delete failed for artifact $id"
+            fi
+          done <<< "$list"
+          echo "prune: kept=$kept deleted=$deleted freed_bytes=$freed failed=$failed" \
+            | tee -a "$GITHUB_STEP_SUMMARY"
+          if [ "$failed" -gt 0 ]; then exit 1; fi
