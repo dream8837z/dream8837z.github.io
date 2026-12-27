@@ -1,5 +1,14 @@
 [
   {
+    "generation": 60,
+    "policy_version": 60,
+    "evolved_at_kst": "2026-12-27T22:06:40+09:00",
+    "fleet_health_score": 80.0,
+    "pass_rate_recent_pct": 66.7,
+    "attention_count": 0,
+    "rationale": "전체 클라우드 파이프라인 정상 → 백오프 235s 최적화 및 목표 건강도 99.0% 상향"
+  },
+  {
     "generation": 59,
     "policy_version": 59,
     "evolved_at_kst": "2026-12-27T14:37:41+09:00",
@@ -259,14 +268,5 @@
     "pass_rate_recent_pct": 74.5,
     "attention_count": 0,
     "rationale": "전체 클라우드 파이프라인 정상 → 백오프 100s 최적화 및 목표 건강도 96.5% 상향"
-  },
-  {
-    "generation": 30,
-    "policy_version": 30,
-    "evolved_at_kst": "2026-12-18T06:59:59+09:00",
-    "fleet_health_score": 83.5,
-    "pass_rate_recent_pct": 72.5,
-    "attention_count": 0,
-    "rationale": "전체 클라우드 파이프라인 정상 → 백오프 110s 최적화 및 목표 건강도 96.0% 상향"
   }
 ]
