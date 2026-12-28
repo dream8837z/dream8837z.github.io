@@ -1,5 +1,14 @@
 [
   {
+    "generation": 63,
+    "policy_version": 63,
+    "evolved_at_kst": "2026-12-29T07:22:41+09:00",
+    "fleet_health_score": 75.4,
+    "pass_rate_recent_pct": 68.6,
+    "attention_count": 1,
+    "rationale": "1개 파이프라인 경고 감지 → 재시도 백오프 230s로 상향, 감시 주기 6h 유지"
+  },
+  {
     "generation": 62,
     "policy_version": 62,
     "evolved_at_kst": "2026-12-28T15:15:17+09:00",
@@ -259,14 +268,5 @@
     "pass_rate_recent_pct": 74.5,
     "attention_count": 0,
     "rationale": "전체 클라우드 파이프라인 정상 → 백오프 70s 최적화 및 목표 건강도 98.0% 상향"
-  },
-  {
-    "generation": 33,
-    "policy_version": 33,
-    "evolved_at_kst": "2026-12-19T06:54:50+09:00",
-    "fleet_health_score": 83.5,
-    "pass_rate_recent_pct": 72.5,
-    "attention_count": 0,
-    "rationale": "전체 클라우드 파이프라인 정상 → 백오프 80s 최적화 및 목표 건강도 97.5% 상향"
   }
 ]
