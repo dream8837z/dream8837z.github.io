@@ -1,11 +1,11 @@
 {
   "platform": "Vembit",
   "symbol": "BTCUSD",
-  "updated_at_utc": "2026-12-28T05:56:29+00:00",
-  "updated_at_kst": "2026-12-28T14:56:29+09:00",
+  "updated_at_utc": "2026-12-28T16:14:43+00:00",
+  "updated_at_kst": "2026-12-29T01:14:43+09:00",
   "live_enabled_flag": false,
   "execution_mode": "HOLD",
-  "execution_reason": "Counter-trend oversold RSI (17.61) blocked by EMA trend filter",
+  "execution_reason": "Confidence 0.61 below min_confidence 0.65",
   "live_order_result": null,
   "account": {
     "cash": 3.53,
@@ -22,22 +22,11 @@
     ]
   },
   "ticker": {
-    "price": 48385.96,
-    "change24h": -1.7646483189368667,
+    "price": 48474.83137,
+    "change24h": -3.0474674650369593,
     "high24h": 50419.29,
-    "low24h": 48234.0,
+    "low24h": 47676.34,
     "recent_closes": [
-      49334.52,
-      49607.01,
-      49770.26,
-      49678.95,
-      49790.88,
-      50018.58,
-      49798.47,
-      49596.87,
-      49845.94,
-      49938.65,
-      49894.36,
       50177.93,
       50199.41,
       50198.7,
@@ -50,26 +39,37 @@
       48519.63,
       48596.83,
       48345.97,
-      48385.95
+      48412.09,
+      48398.5,
+      48008.42,
+      48222.83,
+      48333.89,
+      48200.29,
+      48151.58,
+      48324.83,
+      48620.7,
+      48532.14,
+      48553.92,
+      48473.42
     ]
   },
   "signal": {
-    "action": "hold",
-    "confidence": 0.45,
-    "entry_price": 48385.95,
-    "sl_price": null,
-    "tp_price": null,
+    "action": "short",
+    "confidence": 0.615,
+    "entry_price": 48473.42,
+    "sl_price": 49211.74,
+    "tp_price": 47292.09,
     "rr_ratio": 1.6,
     "regime": "TREND_DOWN",
     "indicators": {
-      "ema_fast": 48857.17,
-      "ema_slow": 49220.75,
-      "ema_50": 49328.62,
-      "rsi_14": 17.61,
-      "atr_14": 400.23,
-      "ema_spread_pct": -0.739
+      "ema_fast": 48466.37,
+      "ema_slow": 48678.27,
+      "ema_50": 49006.52,
+      "rsi_14": 48.82,
+      "atr_14": 369.16,
+      "ema_spread_pct": -0.435
     },
-    "reason": "Counter-trend oversold RSI (17.61) blocked by EMA trend filter"
+    "reason": "Bearish EMA(9/21/50) alignment with RSI 48.82"
   },
   "risk_limits": {
     "hard_max_leverage": 5,
