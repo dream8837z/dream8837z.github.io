@@ -1,24 +1,25 @@
 {
-  "policy_version": 67,
-  "generation": 67,
-  "updated_at_kst": "2026-12-30T23:17:13+09:00",
-  "retry_backoff_sec": 290,
+  "policy_version": 68,
+  "generation": 68,
+  "updated_at_kst": "2026-12-31T08:34:57+09:00",
+  "retry_backoff_sec": 300,
   "stale_threshold_hours": 12,
   "health_target_pct": 99.0,
   "evolution_cadence_hours": 6,
   "auto_degrade_on_oauth_error": true,
   "priority_remediation_order": [
+    "dream8837z.github.io",
     "pseo-revenue-autopilot"
   ],
   "last_metrics": {
     "total_repos": 7,
     "active_cloud_pipelines": 7,
-    "healthy_pipelines": 6,
-    "attention_count": 1,
+    "healthy_pipelines": 5,
+    "attention_count": 2,
     "static_or_local_count": 0,
-    "pass_rate_recent_pct": 76.5,
-    "fleet_health_score": 80.2,
+    "pass_rate_recent_pct": 72.5,
+    "fleet_health_score": 72.1,
     "total_recent_runs_sampled": 51
   },
-  "last_rationale": "1개 파이프라인 경고 감지 → 재시도 백오프 290s로 상향, 감시 주기 6h 유지"
+  "last_rationale": "2개 파이프라인 경고 감지 → 재시도 백오프 300s로 상향, 감시 주기 6h 유지"
 }
