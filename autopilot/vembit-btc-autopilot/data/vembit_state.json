@@ -1,11 +1,11 @@
 {
   "platform": "Vembit",
   "symbol": "BTCUSD",
-  "updated_at_utc": "2026-12-31T00:58:22+00:00",
-  "updated_at_kst": "2026-12-31T09:58:22+09:00",
+  "updated_at_utc": "2026-12-31T07:51:28+00:00",
+  "updated_at_kst": "2026-12-31T16:51:28+09:00",
   "live_enabled_flag": false,
   "execution_mode": "HOLD",
-  "execution_reason": "Counter-trend overbought RSI (76.12) blocked by EMA trend filter",
+  "execution_reason": "Counter-trend overbought RSI (83.1) blocked by EMA trend filter",
   "live_order_result": null,
   "account": {
     "cash": 3.53,
@@ -22,18 +22,11 @@
     ]
   },
   "ticker": {
-    "price": 51039.85,
-    "change24h": 5.970249346404141,
-    "high24h": 51169.94,
-    "low24h": 47703.3,
+    "price": 51340.28132,
+    "change24h": 5.569167309763208,
+    "high24h": 51691.63,
+    "low24h": 48198.09,
     "recent_closes": [
-      48179.39,
-      48230.9,
-      47896.45,
-      47929.21,
-      48678.95,
-      48658.84,
-      48622.79,
       48834.0,
       48654.95,
       48836.83,
@@ -50,26 +43,33 @@
       48872.97,
       49648.48,
       49999.78,
-      51033.69
+      51036.47,
+      50855.01,
+      51015.66,
+      51129.28,
+      51359.07,
+      51418.95,
+      50986.59,
+      51341.18
     ]
   },
   "signal": {
     "action": "hold",
     "confidence": 0.45,
-    "entry_price": 51033.69,
+    "entry_price": 51341.18,
     "sl_price": null,
     "tp_price": null,
     "rr_ratio": 1.6,
     "regime": "TREND_UP",
     "indicators": {
-      "ema_fast": 49435.2,
-      "ema_slow": 48980.12,
-      "ema_50": 48761.84,
-      "rsi_14": 76.12,
-      "atr_14": 510.91,
-      "ema_spread_pct": 0.929
+      "ema_fast": 50832.46,
+      "ema_slow": 50051.0,
+      "ema_50": 49348.86,
+      "rsi_14": 83.1,
+      "atr_14": 569.36,
+      "ema_spread_pct": 1.561
     },
-    "reason": "Counter-trend overbought RSI (76.12) blocked by EMA trend filter"
+    "reason": "Counter-trend overbought RSI (83.1) blocked by EMA trend filter"
   },
   "risk_limits": {
     "hard_max_leverage": 5,
