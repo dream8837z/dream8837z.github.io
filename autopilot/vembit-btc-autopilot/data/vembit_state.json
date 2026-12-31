@@ -1,11 +1,11 @@
 {
   "platform": "Vembit",
   "symbol": "BTCUSD",
-  "updated_at_utc": "2026-12-31T16:15:16+00:00",
-  "updated_at_kst": "2027-01-01T01:15:16+09:00",
+  "updated_at_utc": "2026-12-31T22:35:39+00:00",
+  "updated_at_kst": "2027-01-01T07:35:39+09:00",
   "live_enabled_flag": false,
   "execution_mode": "HOLD",
-  "execution_reason": "Counter-trend oversold RSI (26.78) blocked by EMA trend filter",
+  "execution_reason": "Counter-trend oversold RSI (23.65) blocked by EMA trend filter",
   "live_order_result": null,
   "account": {
     "cash": 3.53,
@@ -22,17 +22,11 @@
     ]
   },
   "ticker": {
-    "price": 49540.38,
-    "change24h": 1.6260661270037058,
+    "price": 49550.11,
+    "change24h": -0.1142585521054684,
     "high24h": 51691.63,
-    "low24h": 48198.09,
+    "low24h": 48874.01,
     "recent_closes": [
-      48413.23,
-      48389.09,
-      48319.77,
-      48279.81,
-      48872.97,
-      49648.48,
       49999.78,
       51036.47,
       50855.01,
@@ -50,26 +44,32 @@
       50961.61,
       50732.0,
       49645.02,
-      49537.85
+      49166.69,
+      49149.89,
+      49121.04,
+      49337.65,
+      49283.0,
+      49420.54,
+      49549.25
     ]
   },
   "signal": {
     "action": "hold",
     "confidence": 0.45,
-    "entry_price": 49537.85,
+    "entry_price": 49549.25,
     "sl_price": null,
     "tp_price": null,
     "rr_ratio": 1.6,
-    "regime": "TREND_UP",
+    "regime": "TREND_DOWN",
     "indicators": {
-      "ema_fast": 50424.08,
-      "ema_slow": 50321.93,
-      "ema_50": 49728.14,
-      "rsi_14": 26.78,
-      "atr_14": 455.87,
-      "ema_spread_pct": 0.203
+      "ema_fast": 49621.55,
+      "ema_slow": 49872.51,
+      "ema_50": 49639.78,
+      "rsi_14": 23.65,
+      "atr_14": 435.09,
+      "ema_spread_pct": -0.503
     },
-    "reason": "Counter-trend oversold RSI (26.78) blocked by EMA trend filter"
+    "reason": "Counter-trend oversold RSI (23.65) blocked by EMA trend filter"
   },
   "risk_limits": {
     "hard_max_leverage": 5,
