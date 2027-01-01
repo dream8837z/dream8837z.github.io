@@ -1,11 +1,11 @@
 {
   "platform": "Vembit",
   "symbol": "BTCUSD",
-  "updated_at_utc": "2027-01-01T12:31:05+00:00",
-  "updated_at_kst": "2027-01-01T21:31:05+09:00",
+  "updated_at_utc": "2027-01-01T20:46:26+00:00",
+  "updated_at_kst": "2027-01-02T05:46:26+09:00",
   "live_enabled_flag": false,
   "execution_mode": "HOLD",
-  "execution_reason": "Confidence 0.59 below min_confidence 0.65",
+  "execution_reason": "Confidence 0.61 below min_confidence 0.65",
   "live_order_result": null,
   "account": {
     "cash": 3.53,
@@ -22,19 +22,11 @@
     ]
   },
   "ticker": {
-    "price": 49459.43,
-    "change24h": -2.9348323330037,
-    "high24h": 51234.56,
-    "low24h": 48874.01,
+    "price": 48917.50446,
+    "change24h": -0.6594452363347613,
+    "high24h": 49728.99,
+    "low24h": 48611.0,
     "recent_closes": [
-      50961.61,
-      50732.0,
-      49645.02,
-      49166.69,
-      49149.89,
-      49121.04,
-      49337.65,
-      49283.0,
       49420.54,
       49603.87,
       49382.95,
@@ -50,26 +42,34 @@
       49511.65,
       49581.43,
       49468.14,
-      49459.31
+      49382.41,
+      49535.82,
+      48957.47,
+      49102.63,
+      49160.11,
+      49203.07,
+      49015.15,
+      49090.8,
+      48917.49
     ]
   },
   "signal": {
     "action": "short",
-    "confidence": 0.593,
-    "entry_price": 49459.31,
-    "sl_price": 49881.11,
-    "tp_price": 48784.42,
+    "confidence": 0.606,
+    "entry_price": 48917.49,
+    "sl_price": 49467.97,
+    "tp_price": 48036.73,
     "rr_ratio": 1.6,
     "regime": "TREND_DOWN",
     "indicators": {
-      "ema_fast": 49437.85,
-      "ema_slow": 49516.47,
-      "ema_50": 49500.64,
-      "rsi_14": 44.81,
-      "atr_14": 210.9,
-      "ema_spread_pct": -0.159
+      "ema_fast": 49131.73,
+      "ema_slow": 49291.27,
+      "ema_50": 49396.92,
+      "rsi_14": 37.37,
+      "atr_14": 275.24,
+      "ema_spread_pct": -0.324
     },
-    "reason": "Bearish EMA(9/21/50) alignment with RSI 44.81"
+    "reason": "Bearish EMA(9/21/50) alignment with RSI 37.37"
   },
   "risk_limits": {
     "hard_max_leverage": 5,
