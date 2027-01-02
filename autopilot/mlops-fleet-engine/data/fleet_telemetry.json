@@ -1,7 +1,7 @@
 {
   "owner": "dream8837z",
-  "collected_at_utc": "2027-01-01T19:47:18+00:00",
-  "collected_at_kst": "2027-01-02T04:47:18+09:00",
+  "collected_at_utc": "2027-01-02T06:00:05+00:00",
+  "collected_at_kst": "2027-01-02T15:00:05+09:00",
   "api_mode": "live",
   "total_repos": 7,
   "filtered_out_static_count": 9,
@@ -20,19 +20,19 @@
       "full_name": "dream8837z/dream8837z.github.io",
       "private": false,
       "default_branch": "main",
-      "pushed_at": "2027-01-01T18:59:30Z",
+      "pushed_at": "2027-01-02T03:39:32Z",
       "html_url": "https://github.com/dream8837z/dream8837z.github.io",
       "description": "Unified 713+ page hub of free finance calculators, B2B Micro-SaaS web apps, and client-side developer & AI utilities.",
       "health": "HEALTHY",
-      "pass_rate_recent_pct": 50.0,
+      "pass_rate_recent_pct": 75.0,
       "latest_run": {
-        "id": 53190152899,
+        "id": 53257297437,
         "name": "MLOps Fleet Telemetry, Self-Evolution & HQ Deploy (Every 6h)",
         "status": "in_progress",
         "conclusion": "",
         "event": "schedule",
-        "created_at": "2027-01-01T19:46:54Z",
-        "html_url": "https://github.com/dream8837z/dream8837z.github.io/actions/runs/53190152899",
+        "created_at": "2027-01-02T05:59:59Z",
+        "html_url": "https://github.com/dream8837z/dream8837z.github.io/actions/runs/53257297437",
         "jobs": [
           {
             "name": "evolve-and-deploy-hq",
@@ -45,13 +45,13 @@
       },
       "recent_runs": [
         {
-          "id": 53190152899,
+          "id": 53257297437,
           "name": "MLOps Fleet Telemetry, Self-Evolution & HQ Deploy (Every 6h)",
           "status": "in_progress",
           "conclusion": "",
           "event": "schedule",
-          "created_at": "2027-01-01T19:46:54Z",
-          "html_url": "https://github.com/dream8837z/dream8837z.github.io/actions/runs/53190152899",
+          "created_at": "2027-01-02T05:59:59Z",
+          "html_url": "https://github.com/dream8837z/dream8837z.github.io/actions/runs/53257297437",
           "jobs": [
             {
               "name": "evolve-and-deploy-hq",
@@ -63,13 +63,13 @@
           ]
         },
         {
-          "id": 53184406262,
+          "id": 53243288869,
           "name": "Pages Artifact Deploy (allowlist only)",
           "status": "completed",
           "conclusion": "skipped",
           "event": "workflow_run",
-          "created_at": "2027-01-01T18:59:38Z",
-          "html_url": "https://github.com/dream8837z/dream8837z.github.io/actions/runs/53184406262",
+          "created_at": "2027-01-02T03:39:40Z",
+          "html_url": "https://github.com/dream8837z/dream8837z.github.io/actions/runs/53243288869",
           "jobs": [
             {
               "name": "deploy",
@@ -81,16 +81,23 @@
           ]
         },
         {
-          "id": 53184395399,
+          "id": 53243278307,
           "name": "pages build and deployment",
           "status": "completed",
           "conclusion": "success",
           "event": "dynamic",
-          "created_at": "2027-01-01T18:59:32Z",
-          "html_url": "https://github.com/dream8837z/dream8837z.github.io/actions/runs/53184395399",
+          "created_at": "2027-01-02T03:39:33Z",
+          "html_url": "https://github.com/dream8837z/dream8837z.github.io/actions/runs/53243278307",
           "jobs": [
             {
               "name": "build",
+              "status": "completed",
+              "conclusion": "success",
+              "duration_sec": 8,
+              "failed_step": ""
+            },
+            {
+              "name": "report-build-status",
               "status": "completed",
               "conclusion": "success",
               "duration_sec": 7,
@@ -100,66 +107,59 @@
               "name": "deploy",
               "status": "completed",
               "conclusion": "success",
-              "duration_sec": 9,
-              "failed_step": ""
-            },
-            {
-              "name": "report-build-status",
-              "status": "completed",
-              "conclusion": "success",
-              "duration_sec": 3,
+              "duration_sec": 8,
               "failed_step": ""
             }
           ]
         },
         {
-          "id": 53184361521,
+          "id": 53243246295,
           "name": "Expert Policy Evolution (twice daily)",
           "status": "completed",
           "conclusion": "success",
           "event": "schedule",
-          "created_at": "2027-01-01T18:59:14Z",
-          "html_url": "https://github.com/dream8837z/dream8837z.github.io/actions/runs/53184361521",
+          "created_at": "2027-01-02T03:39:13Z",
+          "html_url": "https://github.com/dream8837z/dream8837z.github.io/actions/runs/53243246295",
           "jobs": []
         },
         {
-          "id": 53183748670,
+          "id": 53232318708,
+          "name": "pages build and deployment",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "dynamic",
+          "created_at": "2027-01-02T01:54:34Z",
+          "html_url": "https://github.com/dream8837z/dream8837z.github.io/actions/runs/53232318708",
+          "jobs": []
+        },
+        {
+          "id": 53232297335,
+          "name": "Vembit BTCUSD Live Autopilot & Bounded MLOps (Hourly)",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "schedule",
+          "created_at": "2027-01-02T01:54:21Z",
+          "html_url": "https://github.com/dream8837z/dream8837z.github.io/actions/runs/53232297335",
+          "jobs": []
+        },
+        {
+          "id": 53225164647,
           "name": "Prune github-pages Artifacts (hourly)",
           "status": "completed",
           "conclusion": "success",
           "event": "schedule",
-          "created_at": "2027-01-01T18:53:57Z",
-          "html_url": "https://github.com/dream8837z/dream8837z.github.io/actions/runs/53183748670",
+          "created_at": "2027-01-02T00:47:55Z",
+          "html_url": "https://github.com/dream8837z/dream8837z.github.io/actions/runs/53225164647",
           "jobs": []
         },
         {
-          "id": 53171789179,
-          "name": "Pages Artifact Deploy (allowlist only)",
-          "status": "completed",
-          "conclusion": "skipped",
-          "event": "workflow_run",
-          "created_at": "2027-01-01T17:16:04Z",
-          "html_url": "https://github.com/dream8837z/dream8837z.github.io/actions/runs/53171789179",
-          "jobs": []
-        },
-        {
-          "id": 53171750830,
-          "name": "Daily Ops Report and Alert Issue (KST 18:07)",
+          "id": 53201805964,
+          "name": "AdSense Approval Guardian (12h Fleet Sentinel)",
           "status": "completed",
           "conclusion": "success",
           "event": "schedule",
-          "created_at": "2027-01-01T17:15:45Z",
-          "html_url": "https://github.com/dream8837z/dream8837z.github.io/actions/runs/53171750830",
-          "jobs": []
-        },
-        {
-          "id": 53168467252,
-          "name": "Pages Artifact Deploy (allowlist only)",
-          "status": "completed",
-          "conclusion": "skipped",
-          "event": "workflow_run",
-          "created_at": "2027-01-01T16:48:44Z",
-          "html_url": "https://github.com/dream8837z/dream8837z.github.io/actions/runs/53168467252",
+          "created_at": "2027-01-01T21:23:52Z",
+          "html_url": "https://github.com/dream8837z/dream8837z.github.io/actions/runs/53201805964",
           "jobs": []
         }
       ],
@@ -327,24 +327,56 @@
       "health": "HEALTHY",
       "pass_rate_recent_pct": 87.5,
       "latest_run": {
-        "id": 53173988461,
-        "name": "Daily Kakao ops report",
+        "id": 53238654033,
+        "name": "Daily Micro-SaaS & Passive Income pSEO Sync & Deploy",
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
-        "created_at": "2027-01-01T17:33:50Z",
-        "html_url": "https://github.com/dream8837z/passive-income-microsaas-autopilot/actions/runs/53173988461",
+        "created_at": "2027-01-02T02:55:16Z",
+        "html_url": "https://github.com/dream8837z/passive-income-microsaas-autopilot/actions/runs/53238654033",
         "jobs": [
           {
-            "name": "send-kakao-report",
+            "name": "build-and-audit",
             "status": "completed",
             "conclusion": "success",
-            "duration_sec": 48,
+            "duration_sec": 16,
+            "failed_step": ""
+          },
+          {
+            "name": "deploy-pages",
+            "status": "completed",
+            "conclusion": "success",
+            "duration_sec": 9,
             "failed_step": ""
           }
         ]
       },
       "recent_runs": [
+        {
+          "id": 53238654033,
+          "name": "Daily Micro-SaaS & Passive Income pSEO Sync & Deploy",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "schedule",
+          "created_at": "2027-01-02T02:55:16Z",
+          "html_url": "https://github.com/dream8837z/passive-income-microsaas-autopilot/actions/runs/53238654033",
+          "jobs": [
+            {
+              "name": "build-and-audit",
+              "status": "completed",
+              "conclusion": "success",
+              "duration_sec": 16,
+              "failed_step": ""
+            },
+            {
+              "name": "deploy-pages",
+              "status": "completed",
+              "conclusion": "success",
+              "duration_sec": 9,
+              "failed_step": ""
+            }
+          ]
+        },
         {
           "id": 53173988461,
           "name": "Daily Kakao ops report",
@@ -371,22 +403,7 @@
           "event": "schedule",
           "created_at": "2027-01-01T03:14:21Z",
           "html_url": "https://github.com/dream8837z/passive-income-microsaas-autopilot/actions/runs/53080803454",
-          "jobs": [
-            {
-              "name": "build-and-audit",
-              "status": "completed",
-              "conclusion": "success",
-              "duration_sec": 12,
-              "failed_step": ""
-            },
-            {
-              "name": "deploy-pages",
-              "status": "completed",
-              "conclusion": "success",
-              "duration_sec": 11,
-              "failed_step": ""
-            }
-          ]
+          "jobs": []
         },
         {
           "id": 53023601036,
@@ -437,16 +454,6 @@
           "created_at": "2026-12-30T02:59:37Z",
           "html_url": "https://github.com/dream8837z/passive-income-microsaas-autopilot/actions/runs/52667243220",
           "jobs": []
-        },
-        {
-          "id": 52573917096,
-          "name": "Daily Kakao ops report",
-          "status": "completed",
-          "conclusion": "success",
-          "event": "schedule",
-          "created_at": "2026-12-29T17:22:28Z",
-          "html_url": "https://github.com/dream8837z/passive-income-microsaas-autopilot/actions/runs/52573917096",
-          "jobs": []
         }
       ],
       "telemetry_source": "live_api"
@@ -471,31 +478,56 @@
       "health": "HEALTHY",
       "pass_rate_recent_pct": 100.0,
       "latest_run": {
-        "id": 53169267703,
+        "id": 53227780547,
         "name": "Daily pSEO Data Sync & Deploy",
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
-        "created_at": "2027-01-01T16:55:29Z",
-        "html_url": "https://github.com/dream8837z/pseo-revenue-autopilot/actions/runs/53169267703",
+        "created_at": "2027-01-02T01:11:58Z",
+        "html_url": "https://github.com/dream8837z/pseo-revenue-autopilot/actions/runs/53227780547",
         "jobs": [
           {
             "name": "build-and-audit",
             "status": "completed",
             "conclusion": "success",
-            "duration_sec": 418,
+            "duration_sec": 416,
             "failed_step": ""
           },
           {
             "name": "deploy-pages",
             "status": "completed",
             "conclusion": "success",
-            "duration_sec": 10,
+            "duration_sec": 11,
             "failed_step": ""
           }
         ]
       },
       "recent_runs": [
+        {
+          "id": 53227780547,
+          "name": "Daily pSEO Data Sync & Deploy",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "schedule",
+          "created_at": "2027-01-02T01:11:58Z",
+          "html_url": "https://github.com/dream8837z/pseo-revenue-autopilot/actions/runs/53227780547",
+          "jobs": [
+            {
+              "name": "build-and-audit",
+              "status": "completed",
+              "conclusion": "success",
+              "duration_sec": 416,
+              "failed_step": ""
+            },
+            {
+              "name": "deploy-pages",
+              "status": "completed",
+              "conclusion": "success",
+              "duration_sec": 11,
+              "failed_step": ""
+            }
+          ]
+        },
         {
           "id": 53169267703,
           "name": "Daily pSEO Data Sync & Deploy",
@@ -504,22 +536,7 @@
           "event": "schedule",
           "created_at": "2027-01-01T16:55:29Z",
           "html_url": "https://github.com/dream8837z/pseo-revenue-autopilot/actions/runs/53169267703",
-          "jobs": [
-            {
-              "name": "build-and-audit",
-              "status": "completed",
-              "conclusion": "success",
-              "duration_sec": 418,
-              "failed_step": ""
-            },
-            {
-              "name": "deploy-pages",
-              "status": "completed",
-              "conclusion": "success",
-              "duration_sec": 10,
-              "failed_step": ""
-            }
-          ]
+          "jobs": []
         },
         {
           "id": 53068581330,
@@ -579,16 +596,6 @@
           "event": "schedule",
           "created_at": "2026-12-30T01:18:51Z",
           "html_url": "https://github.com/dream8837z/pseo-revenue-autopilot/actions/runs/52653429943",
-          "jobs": []
-        },
-        {
-          "id": 52567497989,
-          "name": "Daily pSEO Data Sync & Deploy",
-          "status": "completed",
-          "conclusion": "success",
-          "event": "schedule",
-          "created_at": "2026-12-29T16:47:48Z",
-          "html_url": "https://github.com/dream8837z/pseo-revenue-autopilot/actions/runs/52567497989",
           "jobs": []
         }
       ],
@@ -945,9 +952,9 @@
       ],
       "status_code": 200,
       "ok": true,
-      "latency_ms": 195,
+      "latency_ms": 188,
       "error": "",
-      "checked_at_kst": "2027-01-02T04:47:24+09:00"
+      "checked_at_kst": "2027-01-02T15:00:14+09:00"
     },
     {
       "name": "핀툴랩 505종 공공API 계산기",
@@ -960,9 +967,9 @@
       ],
       "status_code": 200,
       "ok": true,
-      "latency_ms": 192,
+      "latency_ms": 163,
       "error": "",
-      "checked_at_kst": "2027-01-02T04:47:24+09:00"
+      "checked_at_kst": "2027-01-02T15:00:14+09:00"
     },
     {
       "name": "ToolForge Pro 95종 DevTools",
@@ -974,9 +981,9 @@
       ],
       "status_code": 200,
       "ok": true,
-      "latency_ms": 170,
+      "latency_ms": 169,
       "error": "",
-      "checked_at_kst": "2027-01-02T04:47:24+09:00"
+      "checked_at_kst": "2027-01-02T15:00:14+09:00"
     },
     {
       "name": "WealthStack Studio 113종 (EN)",
@@ -988,9 +995,9 @@
       ],
       "status_code": 200,
       "ok": true,
-      "latency_ms": 188,
+      "latency_ms": 159,
       "error": "",
-      "checked_at_kst": "2027-01-02T04:47:24+09:00"
+      "checked_at_kst": "2027-01-02T15:00:14+09:00"
     },
     {
       "name": "B2B 숏폼 무인 에이전시",
@@ -1002,9 +1009,9 @@
       ],
       "status_code": 200,
       "ok": true,
-      "latency_ms": 139,
+      "latency_ms": 279,
       "error": "",
-      "checked_at_kst": "2027-01-02T04:47:24+09:00"
+      "checked_at_kst": "2027-01-02T15:00:15+09:00"
     },
     {
       "name": "무소음 복리 스튜디오",
@@ -1015,9 +1022,9 @@
       ],
       "status_code": 200,
       "ok": true,
-      "latency_ms": 170,
+      "latency_ms": 133,
       "error": "",
-      "checked_at_kst": "2027-01-02T04:47:24+09:00"
+      "checked_at_kst": "2027-01-02T15:00:14+09:00"
     },
     {
       "name": "KAIRA 88일 리추얼 OS",
@@ -1029,9 +1036,9 @@
       ],
       "status_code": 200,
       "ok": true,
-      "latency_ms": 81,
+      "latency_ms": 258,
       "error": "",
-      "checked_at_kst": "2027-01-02T04:47:24+09:00"
+      "checked_at_kst": "2027-01-02T15:00:14+09:00"
     },
     {
       "name": "할렐루야 찬양대 라이브 앱",
@@ -1042,9 +1049,9 @@
       ],
       "status_code": 0,
       "ok": false,
-      "latency_ms": 39,
+      "latency_ms": 74,
       "error": "<urlopen error [Errno -2] Name or service not known>",
-      "checked_at_kst": "2027-01-02T04:47:24+09:00"
+      "checked_at_kst": "2027-01-02T15:00:14+09:00"
     },
     {
       "name": "QUANT AUTOBOT v8.0 (Upbit · Binance)",
@@ -1057,9 +1064,9 @@
       ],
       "status_code": 200,
       "ok": true,
-      "latency_ms": 390,
+      "latency_ms": 456,
       "error": "",
-      "checked_at_kst": "2027-01-02T04:47:25+09:00"
+      "checked_at_kst": "2027-01-02T15:00:15+09:00"
     }
   ],
   "diagnostics": [
@@ -1071,7 +1078,7 @@
       "failed_step": "—",
       "root_cause": "최근 모든 워크플로우 및 배포 파이프라인 정상 통과",
       "remediation": "자동 스케줄 유지",
-      "actions_url": "https://github.com/dream8837z/dream8837z.github.io/actions/runs/53190152899"
+      "actions_url": "https://github.com/dream8837z/dream8837z.github.io/actions/runs/53257297437"
     },
     {
       "repo": "devtool-ai-utility-autopilot",
@@ -1087,11 +1094,11 @@
       "repo": "passive-income-microsaas-autopilot",
       "display_name": "WealthStack Studio 113종",
       "status": "OK",
-      "workflow": "Daily Kakao ops report",
+      "workflow": "Daily Micro-SaaS & Passive Income pSEO Sync & Deploy",
       "failed_step": "—",
       "root_cause": "최근 모든 워크플로우 및 배포 파이프라인 정상 통과",
       "remediation": "자동 스케줄 유지",
-      "actions_url": "https://github.com/dream8837z/passive-income-microsaas-autopilot/actions/runs/53173988461"
+      "actions_url": "https://github.com/dream8837z/passive-income-microsaas-autopilot/actions/runs/53238654033"
     },
     {
       "repo": "pseo-revenue-autopilot",
@@ -1101,7 +1108,7 @@
       "failed_step": "—",
       "root_cause": "최근 모든 워크플로우 및 배포 파이프라인 정상 통과",
       "remediation": "자동 스케줄 유지",
-      "actions_url": "https://github.com/dream8837z/pseo-revenue-autopilot/actions/runs/53169267703"
+      "actions_url": "https://github.com/dream8837z/pseo-revenue-autopilot/actions/runs/53227780547"
     },
     {
       "repo": "youtube-shorts-autopilot",
@@ -1165,17 +1172,17 @@
   },
   "learning_artifacts": {
     "shortform_policy": {
-      "policy_version": 63,
-      "generation": 62,
-      "updated_at_kst": "2027-01-02T03:59:28+09:00",
-      "tts_rate_pct": 15,
-      "caption_max_words": 4,
+      "policy_version": 64,
+      "generation": 63,
+      "updated_at_kst": "2027-01-02T12:39:29+09:00",
+      "tts_rate_pct": 14,
+      "caption_max_words": 5,
       "hook_category_weights": {
-        "loss_warning": 1.34,
-        "comparison": 1.34,
-        "info_gap": 1.33,
-        "contrarian": 1.35,
-        "authority_pro": 1.35,
+        "loss_warning": 1.33,
+        "comparison": 1.35,
+        "info_gap": 1.35,
+        "contrarian": 1.34,
+        "authority_pro": 1.34,
         "listicle_number": 0.8,
         "story_empathy": 0.8
       },
@@ -1187,8 +1194,8 @@
         "0~2.5초 패턴 인터럽트 훅 배너 + 워터마크 지연",
         "Zero-Gap 무한루프 브릿지 + 1-키워드 DM 콜아웃"
       ],
-      "dm_trigger_keyword": "비교표",
-      "last_expert_summary": "[TR-2026-Q4-02] 전문직(피부과·치과·변호사) B2B 타깃은 통념을 깨는 반전 훅과 실제 데이터 근거 제시 시 DM 전환율이 2.3배 상승함."
+      "dm_trigger_keyword": "가이드",
+      "last_expert_summary": "[TR-2026-Q4-03] 신규 리드 초기 장벽을 낮추는 파일럿 오퍼와 정보 격차 훅 결합 시 B2B 상담 전환율이 극대화됨."
     },
     "shortform_history_count": 50,
     "youtube_shorts_generation": null,
@@ -1197,11 +1204,11 @@
     "vembit_btc": {
       "platform": "Vembit",
       "symbol": "BTCUSD",
-      "updated_at_utc": "2027-01-01T12:31:05+00:00",
-      "updated_at_kst": "2027-01-01T21:31:05+09:00",
+      "updated_at_utc": "2027-01-02T01:54:30+00:00",
+      "updated_at_kst": "2027-01-02T10:54:30+09:00",
       "live_enabled_flag": false,
       "execution_mode": "HOLD",
-      "execution_reason": "Confidence 0.59 below min_confidence 0.65",
+      "execution_reason": "Counter-trend oversold RSI (20.75) blocked by EMA trend filter",
       "live_order_result": null,
       "account": {
         "cash": 3.53,
@@ -1218,24 +1225,11 @@
         ]
       },
       "ticker": {
-        "price": 49459.43,
-        "change24h": -2.9348323330037,
-        "high24h": 51234.56,
-        "low24h": 48874.01,
+        "price": 47166.5932,
+        "change24h": -4.122826777865378,
+        "high24h": 49657.06,
+        "low24h": 46411.19,
         "recent_closes": [
-          50961.61,
-          50732.0,
-          49645.02,
-          49166.69,
-          49149.89,
-          49121.04,
-          49337.65,
-          49283.0,
-          49420.54,
-          49603.87,
-          49382.95,
-          49279.47,
-          49182.73,
           49335.82,
           49224.54,
           49142.4,
@@ -1246,26 +1240,39 @@
           49511.65,
           49581.43,
           49468.14,
-          49459.31
+          49382.41,
+          49535.82,
+          48957.47,
+          49102.63,
+          49160.11,
+          49203.07,
+          49015.15,
+          49090.8,
+          48863.18,
+          47848.59,
+          47580.07,
+          47382.44,
+          46827.47,
+          47168.44
         ]
       },
       "signal": {
-        "action": "short",
-        "confidence": 0.593,
-        "entry_price": 49459.31,
-        "sl_price": 49881.11,
-        "tp_price": 48784.42,
+        "action": "hold",
+        "confidence": 0.45,
+        "entry_price": 47168.44,
+        "sl_price": null,
+        "tp_price": null,
         "rr_ratio": 1.6,
         "regime": "TREND_DOWN",
         "indicators": {
-          "ema_fast": 49437.85,
-          "ema_slow": 49516.47,
-          "ema_50": 49500.64,
-          "rsi_14": 44.81,
-          "atr_14": 210.9,
-          "ema_spread_pct": -0.159
+          "ema_fast": 47878.92,
+          "ema_slow": 48541.79,
+          "ema_50": 49025.16,
+          "rsi_14": 20.75,
+          "atr_14": 534.35,
+          "ema_spread_pct": -1.366
         },
-        "reason": "Bearish EMA(9/21/50) alignment with RSI 44.81"
+        "reason": "Counter-trend oversold RSI (20.75) blocked by EMA trend filter"
       },
       "risk_limits": {
         "hard_max_leverage": 5,
