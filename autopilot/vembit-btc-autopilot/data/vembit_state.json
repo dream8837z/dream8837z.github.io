@@ -1,11 +1,11 @@
 {
   "platform": "Vembit",
   "symbol": "BTCUSD",
-  "updated_at_utc": "2027-01-01T20:46:26+00:00",
-  "updated_at_kst": "2027-01-02T05:46:26+09:00",
+  "updated_at_utc": "2027-01-02T01:54:30+00:00",
+  "updated_at_kst": "2027-01-02T10:54:30+09:00",
   "live_enabled_flag": false,
   "execution_mode": "HOLD",
-  "execution_reason": "Confidence 0.61 below min_confidence 0.65",
+  "execution_reason": "Counter-trend oversold RSI (20.75) blocked by EMA trend filter",
   "live_order_result": null,
   "account": {
     "cash": 3.53,
@@ -22,16 +22,11 @@
     ]
   },
   "ticker": {
-    "price": 48917.50446,
-    "change24h": -0.6594452363347613,
-    "high24h": 49728.99,
-    "low24h": 48611.0,
+    "price": 47166.5932,
+    "change24h": -4.122826777865378,
+    "high24h": 49657.06,
+    "low24h": 46411.19,
     "recent_closes": [
-      49420.54,
-      49603.87,
-      49382.95,
-      49279.47,
-      49182.73,
       49335.82,
       49224.54,
       49142.4,
@@ -50,26 +45,31 @@
       49203.07,
       49015.15,
       49090.8,
-      48917.49
+      48863.18,
+      47848.59,
+      47580.07,
+      47382.44,
+      46827.47,
+      47168.44
     ]
   },
   "signal": {
-    "action": "short",
-    "confidence": 0.606,
-    "entry_price": 48917.49,
-    "sl_price": 49467.97,
-    "tp_price": 48036.73,
+    "action": "hold",
+    "confidence": 0.45,
+    "entry_price": 47168.44,
+    "sl_price": null,
+    "tp_price": null,
     "rr_ratio": 1.6,
     "regime": "TREND_DOWN",
     "indicators": {
-      "ema_fast": 49131.73,
-      "ema_slow": 49291.27,
-      "ema_50": 49396.92,
-      "rsi_14": 37.37,
-      "atr_14": 275.24,
-      "ema_spread_pct": -0.324
+      "ema_fast": 47878.92,
+      "ema_slow": 48541.79,
+      "ema_50": 49025.16,
+      "rsi_14": 20.75,
+      "atr_14": 534.35,
+      "ema_spread_pct": -1.366
     },
-    "reason": "Bearish EMA(9/21/50) alignment with RSI 37.37"
+    "reason": "Counter-trend oversold RSI (20.75) blocked by EMA trend filter"
   },
   "risk_limits": {
     "hard_max_leverage": 5,
