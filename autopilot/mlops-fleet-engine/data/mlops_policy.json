@@ -1,8 +1,8 @@
 {
-  "policy_version": 74,
-  "generation": 74,
-  "updated_at_kst": "2027-01-02T15:00:15+09:00",
-  "retry_backoff_sec": 270,
+  "policy_version": 75,
+  "generation": 75,
+  "updated_at_kst": "2027-01-02T22:35:45+09:00",
+  "retry_backoff_sec": 260,
   "stale_threshold_hours": 12,
   "health_target_pct": 99.0,
   "evolution_cadence_hours": 6,
@@ -18,5 +18,5 @@
     "fleet_health_score": 85.9,
     "total_recent_runs_sampled": 51
   },
-  "last_rationale": "전체 클라우드 파이프라인 정상 → 백오프 270s 최적화 및 목표 건강도 99.0% 상향"
+  "last_rationale": "전체 클라우드 파이프라인 정상 → 백오프 260s 최적화 및 목표 건강도 99.0% 상향"
 }
