@@ -1,11 +1,11 @@
 {
   "platform": "Vembit",
   "symbol": "BTCUSD",
-  "updated_at_utc": "2027-01-02T08:58:38+00:00",
-  "updated_at_kst": "2027-01-02T17:58:38+09:00",
+  "updated_at_utc": "2027-01-02T16:06:38+00:00",
+  "updated_at_kst": "2027-01-03T01:06:38+09:00",
   "live_enabled_flag": false,
   "execution_mode": "HOLD",
-  "execution_reason": "Counter-trend oversold RSI (20.52) blocked by EMA trend filter",
+  "execution_reason": "Confidence 0.64 below min_confidence 0.65",
   "live_order_result": null,
   "account": {
     "cash": 3.53,
@@ -22,19 +22,11 @@
     ]
   },
   "ticker": {
-    "price": 46929.37,
-    "change24h": -4.986984884568665,
-    "high24h": 49657.06,
-    "low24h": 46411.19,
+    "price": 46998.70617,
+    "change24h": -4.21840644794984,
+    "high24h": 49399.07,
+    "low24h": 46100.01,
     "recent_closes": [
-      49511.65,
-      49581.43,
-      49468.14,
-      49382.41,
-      49535.82,
-      48957.47,
-      49102.63,
-      49160.11,
       49203.07,
       49015.15,
       49090.8,
@@ -50,26 +42,34 @@
       46871.98,
       46914.14,
       46785.07,
-      46929.37
+      46950.5,
+      46938.29,
+      47174.95,
+      47174.0,
+      47005.25,
+      46898.89,
+      46684.33,
+      46930.18,
+      46999.53
     ]
   },
   "signal": {
-    "action": "hold",
-    "confidence": 0.45,
-    "entry_price": 46929.37,
-    "sl_price": null,
-    "tp_price": null,
+    "action": "short",
+    "confidence": 0.641,
+    "entry_price": 46999.53,
+    "sl_price": 47713.89,
+    "tp_price": 45856.55,
     "rr_ratio": 1.6,
     "regime": "TREND_DOWN",
     "indicators": {
-      "ema_fast": 47143.62,
-      "ema_slow": 47781.03,
-      "ema_50": 48534.02,
-      "rsi_14": 20.52,
-      "atr_14": 501.51,
-      "ema_spread_pct": -1.334
+      "ema_fast": 46981.2,
+      "ema_slow": 47344.99,
+      "ema_50": 48094.14,
+      "rsi_14": 43.88,
+      "atr_14": 357.18,
+      "ema_spread_pct": -0.768
     },
-    "reason": "Counter-trend oversold RSI (20.52) blocked by EMA trend filter"
+    "reason": "Bearish EMA(9/21/50) alignment with RSI 43.88"
   },
   "risk_limits": {
     "hard_max_leverage": 5,
